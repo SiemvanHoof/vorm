@@ -115,6 +115,7 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 | Productenoverzicht: alle producten visueel per categorie | [x] |
 | Afbeeldingen bij alle oefeningen | [x] |
 | School- en werkdagen: snel ontbijt, lunch en tussendoor om mee te nemen, herinnering de avond ervoor | [x] |
+| Upfront-producten (AH) als handige optie op school- en werkdagen | [x] |
 
 ## Werkwijze in git
 
