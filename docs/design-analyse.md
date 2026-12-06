@@ -1,0 +1,122 @@
+# Design-analyse: inspiratie voor VORM
+
+Aangeleverd: twee afbeeldingen met mockups van een donkere fitness-app (rood/bordeaux).
+**Gebruik: inspiratie, geen kopie.** We nemen sfeer, indeling en interactiepatronen over, in VORM's eigen stijl.
+Niet overnemen: merknaam/logo, teksten, en foto's van echte personen (VORM gebruikt eigen illustraties).
+De afbeeldingen zelf staan bewust niet in deze repository.
+
+Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
+
+---
+
+## 1. Algemene stijl
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Achtergrond: bijna zwart met diepe rode diagonale vlakken (zacht, groot, schuin) | Achtergrond krijgt schuine rode vlakken i.p.v. alleen ronde gloed | [ ] |
+| Kaarten: donkergrijs glas, ronde hoeken ~24px, dunne lichte rand | Hebben we al; contrast iets hoger (donkerder vlak, lichtere rand) | [ ] |
+| Primaire actie in **verzadigd rood** (Start workout, Done, Create) | Rode pill-knop als variant `btn-accent` voor de belangrijkste actie per scherm | [ ] |
+| Secundaire knop: donker glas met dunne rand | Hebben we al | [x] |
+| Status-kleuren: groen = voltooid, amber/geel = huidige, rood = gemist | Vast kleurenschema in tokens (`--done`, `--current`, `--missed`) | [ ] |
+| Kleine hoofdletter-kopjes (`QUICK STATS`, `NEXT WORKOUT`) met ruime letterafstand | Hebben we (`.eyebrow`); overal consequent gebruiken | [ ] |
+| Iconen gevuld in de navigatie, label eronder; actieve tab wit | Navigatie-iconen gevuld bij actief, lijn bij inactief | [ ] |
+
+## 2. Welkomstscherm
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Hero vult bovenste ~65% tot onder de statusbalk | Hero-illustratie groter, tot bovenrand | [ ] |
+| Subtiel raster (dunne lijnen) over de hero | Dun lijnraster over de hero | [ ] |
+| Zwevende labels op de hero ("Personalized Plans", "250+ Exercises") | Eigen labels: "Persoonlijk plan", "110+ oefeningen", "139 recepten" | [ ] |
+| Groot woordmerk-logo, slogan eronder | VORM-woordmerk groter met eigen logo | [ ] |
+| Twee knoppen onder elkaar: licht + donker glas | Hebben we | [x] |
+
+## 3. Vragenlijst (onboarding)
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Titel + uitleg gecentreerd bovenaan | Titel en uitleg centreren | [ ] |
+| Geslacht: twee grote vierkante kaarten met ♂/♀, gekozen = rood gevuld | Grote keuzekaarten met icoon | [ ] |
+| Lengte: verticale draaiwiel-kiezer, gekozen getal groot in een kader | Draaiwiel-kiezer voor lengte (en leeftijd) | [ ] |
+| Gewicht: groot getal in kader + horizontale liniaal-schuif | Liniaal-schuif voor gewicht (stappen 0,1 kg) | [ ] |
+| Doel: chips naast elkaar, gecentreerd, gekozen = rood gevuld | Doel als chips met korte uitleg eronder | [ ] |
+| Onderaan: ronde terugknop links, "Next →" pill rechts | Navigatie onderaan: ← links, Volgende → rechts | [ ] |
+| Abonnement/proefperiode-scherm | **Niet overnemen** (VORM is gratis, geen account) | — |
+
+## 4. Home
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Begroeting met avatar, naam, "Ready to train?" en bel-icoon | Begroeting met naam (optioneel invullen in Profiel) + initialen-avatar | [ ] |
+| Kaart "NEXT WORKOUT" met beeld, badge "In 2 days", chips oefeningen/minuten, naam + "Week 3 · Day 3" | Kaart volgende training met eigen illustratie, badge "Vandaag / Over 2 dagen", chips | [ ] |
+| "YOUR TRAINING SUMMARY": weekrij met dagletters en status-bolletjes (✓ groen, maan = rust, rood = gemist) | Weekoverzicht met statusbolletjes per dag (gym, voetbal, rust, gemist) | [ ] |
+| "3/4 Completed this week" + "85% On Track" | Teller workouts deze week + % op schema | [ ] |
+
+## 5. Workout vóór de start
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Hero met titel, chips (oefeningen, minuten), grote rode "Start workout"-knop | Sessie-detailscherm met hero, chips en rode startknop | [ ] |
+| "Week 3 · Day 2" | Week/dag van je schema | [ ] |
+| Lijst oefeningkaarten met afbeelding, naam, spieren, "4 sets · 8 reps · 70kg · 90s rest" | Oefeningkaarten met spierkaart-afbeelding en samenvatting | [ ] |
+| Badge "Completed" (groen) op afgeronde oefeningen | Groene badge bij afgeronde oefeningen | [ ] |
+
+## 6. Workout-logger
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Kop: ronde menuknop (⋮) links, titel, "37:12 · 38%" eronder, **witte ronde vlagknop** rechts | Kop zo indelen; vlagknop wit gevuld | [ ] |
+| Dunne gesegmenteerde voortgangsbalk (wit) | Hebben we; dunner maken | [ ] |
+| Oefeningkaart met gekleurde kopstrook: "⚡ Current" (amber) / "Completed" (groen) | Statusstrook per oefening: Bezig / Klaar | [ ] |
+| Afbeelding: figuur met rood gemarkeerde spieren | **Eigen spierkaart-illustratie** (voor/achter, primair rood, secundair lichter) | [ ] |
+| ⋮-menu per oefening | Menu met Wisselen, Uitleg, Set toevoegen | [ ] |
+| Notitie als pill met potlood-icoon en › | Notitie-pill | [ ] |
+| Kolomkoppen KG/REPS met klein trend-pijltje (groen/rood) | Trendpijl in de kolomkop t.o.v. vorige keer | [ ] |
+| Cellen als losse afgeronde vakjes; set-type als dropdown "1 WU ⌄" | Settype kiesbaar per set (WU/WRK/DS) via dropdown | [ ] |
+| Afvinkcirkel: wit gevuld met zwart vinkje als klaar | Afvink-stijl: wit gevuld | [ ] |
+| Superset-labels A1/B1 met gekleurde bolletjes | Later: supersets (optioneel) | [ ] |
+| Rust-balk: "Skip Rest" (onderstreept), grote tijd, "+15 sec" (onderstreept), pauzeknop, uitklapknop ▲ | Rust-balk zo opmaken (tekstknoppen onderstreept) | [ ] |
+| Uitgeklapt: oefening + "2/3 Sets", "8:42 Exercise" | Uitgeklapte timer met set-teller en tijd van de oefening | [ ] |
+
+## 7. Samenvatting na de workout
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Hero-kaart met terugknop, titel | Hero met eigen illustratie | [ ] |
+| Chips: ⚡ oefeningen, ⏱ minuten, 🏆 nieuwe PR's, 📈 +% volume, 🏋 totaal kg | Chips met eigen iconen | [ ] |
+| Witte balk onderaan de hero: "Completed · Nov 16" | "Voltooid · datum"-balk | [ ] |
+| "Week 3 • Day 2" | Week/dag | [ ] |
+| "QUICK STATS": horizontaal scrollende kaarten (Total Time, Total Volume + trendicoon) | Quick stats-kaarten | [ ] |
+
+## 8. Plan / trainingscyclus
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Maandkalender bovenaan met status per dag | Kalenderrij met status per dag | [ ] |
+| Kaart "Current" cyclus: naam (Hypertrophy), "Week 3 of 6", rode segmenten, "48% completed", start/eind | Cyclus-kaart: "Opbouw" met week X van 6 tot de deload, voortgang en data | [ ] |
+| Detail: Focus, Volume-trend, Intensiteit (progressie, RPE, herhalingen), Duur, Schema | Cyclus-detail met onze echte regels (RPE 7–9, 6–10 / 10–20 reps, dubbele progressie) | [ ] |
+| Lijst "All Cycles" met tabs | **Niet nodig**: VORM maakt zelf je cyclus | — |
+| "Consistency": raster weken × dagen met ✓ en 🏆 | Consistentie-raster (weken × trainingen), 🏆 bij een PR | [ ] |
+
+## 9. Oefeningenbibliotheek
+
+| Wat we zien | Wat VORM ermee doet | Status |
+|---|---|---|
+| Zoekknop + filterchips per spiergroep (All, Chest, Back…) | Zoeken + filter per spier | [ ] |
+| Alfabetische lijst met afbeelding, naam, spieren | Lijst met spierkaart-afbeelding | [ ] |
+| A–Z-index aan de rechterkant | A–Z-snelindex | [ ] |
+
+## 10. Eigen toevoegingen (verzoek van Siem)
+
+| Wat | Status |
+|---|---|
+| Kruiden en smaakmakers als producten, ook in recepten en boodschappenlijst | [ ] |
+| Afbeeldingen van alle producten (eigen illustraties, geen Jumbo-foto's) | [ ] |
+| Productenoverzicht: alle producten visueel per categorie | [ ] |
+| Afbeeldingen bij alle oefeningen | [ ] |
+
+## Werkwijze in git
+
+- Elke wijziging, hoe klein ook, is een eigen commit (`feat:`, `fix:`, `style:`, `docs:`, `test:`, `refactor:`).
+- Per onderwerp een branch (`feat/…`, `fix/…`, `docs/…`), daarna mergen in `main` met een merge-commit (`--no-ff`), zodat in de geschiedenis zichtbaar blijft wat bij elkaar hoort.
+- `main` wordt automatisch gebouwd, getest en gepubliceerd; tests moeten slagen.
