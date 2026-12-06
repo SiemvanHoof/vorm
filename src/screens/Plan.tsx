@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ExerciseSheet } from '../components/ExerciseSheet'
-import { ExerciseThumb } from '../components/ExerciseThumb'
+import { ExerciseImage } from '../components/ExerciseImage'
 import { IconBeer, IconPlan } from '../components/Icons'
 import { EmptyState, ScreenHeader } from '../components/ui'
 import { EXERCISE_BY_ID, MUSCLE_NAME, VOLUME_MUSCLES, availableFrom, injuredJoints, type Muscle } from '../logic/exercises'
@@ -59,7 +59,7 @@ export function Plan({ profile, plan, onSwap }: { profile: Profile | null; plan:
             return (
               <button key={i} className="row" onClick={() => setSheet({ session: s.name, index: i })}
                 style={{ background: 'none', border: 0, color: 'inherit', textAlign: 'left', padding: '4px 0', cursor: 'pointer', font: 'inherit', minHeight: 48 }}>
-                <ExerciseThumb pattern={ex.pattern} size={40} />
+                <ExerciseImage id={p.exerciseId} size={48} />
                 <span className="stack" style={{ gap: 2, flex: 1 }}>
                   <span style={{ fontWeight: 600 }}>{ex.name}</span>
                   <span className="muted small">{p.sets} × {p.reps.min}–{p.reps.max} · RPE {p.rpe.min}–{p.rpe.max}{p.warmupSets ? ` · ${p.warmupSets} warming-up` : ''}</span>
