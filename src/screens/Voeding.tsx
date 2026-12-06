@@ -64,7 +64,7 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
   const out = n.outPlan[date]
   const snap = n.shopping[monday]
 
-  const options = swapFor !== null && n.filters ? swapOptions(base, swapFor, n.slots, n.target, n.filters) : []
+  const options = swapFor !== null && n.filters ? swapOptions(base, swapFor, n.slots, n.target, n.filters, n.ctxFor(dayIdx)) : []
 
   const share = async () => {
     if (!snap) return
