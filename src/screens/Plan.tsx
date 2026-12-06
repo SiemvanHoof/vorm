@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import { ExerciseSheet } from '../components/ExerciseSheet'
-import { ExerciseThumb } from '../components/ExerciseThumb'
+import { ExerciseImage } from '../components/ExerciseImage'
 import { IconBeer, IconPlan } from '../components/Icons'
 import { EmptyState, ScreenHeader } from '../components/ui'
 import { EXERCISE_BY_ID, MUSCLE_NAME, VOLUME_MUSCLES, availableFrom, injuredJoints, type Muscle } from '../logic/exercises'
 import { focusMuscles, weeklyVolume, type TrainingPlan } from '../logic/plan'
 import { WEEKDAYS_LONG, type Profile } from '../logic/profile'
 import { weeklySetTarget } from '../logic/training'
+import { Oefeningen } from './Oefeningen'
 
 const SPORT_LABEL = { voetbaltraining: 'Voetbal', voetbalwedstrijd: 'Wedstrijd', tennis: 'Tennis', hardlopen: 'Hardlopen' } as const
 
 export function Plan({ profile, plan, onSwap }: { profile: Profile | null; plan: TrainingPlan | null; onSwap: (key: string, id: string) => void }) {
   const [sheet, setSheet] = useState<{ session: string; index: number } | null>(null)
+  const [view, setView] = useState<'schema' | 'oefeningen'>('schema')
   if (!profile || !plan) {
     return <div className="screen"><ScreenHeader eyebrow="Deze week" title="Plan" />
       <EmptyState icon={<IconPlan />} title="Nog geen plan" text="Vul eerst de vragenlijst in, dan staat hier je weekschema." /></div>
@@ -27,7 +29,15 @@ export function Plan({ profile, plan, onSwap }: { profile: Profile | null; plan:
 
   return (
     <div className="screen">
-      <ScreenHeader eyebrow={`Training · ${profile.daysPerWeek}× per week`} title="Plan" />
+      <ScreenHeader eyebrow={view === 'schema' ? `Training · ${profile.daysPerWeek}× per week` : 'Bibliotheek'} title="Plan" />
+      <div className="segmented" role="tablist">
+        {(['schema', 'oefeningen'] as const).map((v) => (
+          <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>
+            {v === 'schema' ? 'Schema' : 'Oefeningen'}
+          </button>
+        ))}
+      </div>
+      {view === 'oefeningen' ? <Oefeningen available={available} injured={injured} /> : <>
 
       <section className="stack" style={{ gap: 8 }}>
         {plan.week.map((d) => (
@@ -59,7 +69,7 @@ export function Plan({ profile, plan, onSwap }: { profile: Profile | null; plan:
             return (
               <button key={i} className="row" onClick={() => setSheet({ session: s.name, index: i })}
                 style={{ background: 'none', border: 0, color: 'inherit', textAlign: 'left', padding: '4px 0', cursor: 'pointer', font: 'inherit', minHeight: 48 }}>
-                <ExerciseThumb pattern={ex.pattern} size={40} />
+                <ExerciseImage id={p.exerciseId} size={48} />
                 <span className="stack" style={{ gap: 2, flex: 1 }}>
                   <span style={{ fontWeight: 600 }}>{ex.name}</span>
                   <span className="muted small">{p.sets} × {p.reps.min}–{p.reps.max} · RPE {p.rpe.min}–{p.rpe.max}{p.warmupSets ? ` · ${p.warmupSets} warming-up` : ''}</span>
@@ -94,6 +104,7 @@ export function Plan({ profile, plan, onSwap }: { profile: Profile | null; plan:
         <p className="muted small">Je traint je buik 2–3× per week als 'core'. Dat maakt je buikspieren sterker, maar of je ze <b>ziet</b> hangt af van een laag vetpercentage. Buikoefeningen verbranden geen buikvet: dat gebeurt overal tegelijk, door voeding.</p>
       </section>
 
+      </>}
       <ExerciseSheet open={!!sheet} onClose={() => setSheet(null)} exerciseId={sheetPlanned?.exerciseId ?? null}
         planned={sheetPlanned} available={available} injured={injured}
         onSwap={(id) => sheet && onSwap(`${sheet.session}#${sheet.index}`, id)} />

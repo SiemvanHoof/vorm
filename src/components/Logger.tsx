@@ -4,7 +4,7 @@ import { formatDuration, formatNumber } from '../logic/format'
 import { parseDecimal } from '../logic/profile'
 import { progress, type LoggedExercise, type LoggedSet, type SetType, type Workout } from '../logic/workout'
 import { ExerciseSheet } from './ExerciseSheet'
-import { ExerciseThumb } from './ExerciseThumb'
+import { ExerciseImage } from './ExerciseImage'
 import { IconArrowDown, IconArrowUp, IconCheck, IconFlag } from './Icons'
 import { RestTimer, type RestState } from './RestTimer'
 import { Sheet } from './Sheet'
@@ -135,7 +135,7 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
         return (
           <section key={i} className="glass stack" style={{ gap: 12 }}>
             <button className="row" onClick={() => setInfo(i)} style={{ background: 'none', border: 0, color: 'inherit', padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}>
-              <ExerciseThumb pattern={ex.pattern} />
+              <ExerciseImage id={e.exerciseId} size={64} />
               <span className="stack" style={{ gap: 2, flex: 1 }}>
                 <span className="h-s">{ex.name}</span>
                 <span className="faint small">{[...ex.primary, ...ex.secondary].map((m) => MUSCLE_NAME[m]).join(' · ')}</span>

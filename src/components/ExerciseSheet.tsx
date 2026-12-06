@@ -2,6 +2,7 @@ import { EXERCISE_BY_ID, MUSCLE_NAME, alternatives, type Available, type Joint }
 import { formatDuration } from '../logic/format'
 import type { PlannedExercise } from '../logic/plan'
 import { ExerciseThumb } from './ExerciseThumb'
+import { MuscleMap } from './MuscleMap'
 import { Sheet } from './Sheet'
 
 const EQUIP: Record<string, string> = {
@@ -24,6 +25,13 @@ export function ExerciseSheet({ open, onClose, exerciseId, planned, available, i
   const alts = alternatives(ex, available, injured).slice(0, 6)
   return (
     <Sheet open={open} title={ex.name} onClose={onClose}>
+      <div className="glass" style={{ display: 'grid', placeItems: 'center', padding: '14px 0', background: 'radial-gradient(circle at 50% 30%, #3a2a2c, #161214 85%)' }}>
+        <MuscleMap primary={ex.primary} secondary={ex.secondary} size={220} />
+        <div className="row small" style={{ gap: 14, marginTop: 6 }}>
+          <span className="row" style={{ gap: 6 }}><span style={{ width: 10, height: 10, borderRadius: 5, background: '#ff3b3b' }} /> vooral</span>
+          <span className="row" style={{ gap: 6 }}><span style={{ width: 10, height: 10, borderRadius: 5, background: '#b4484a' }} /> helpt mee</span>
+        </div>
+      </div>
       <div className="row">
         <ExerciseThumb pattern={ex.pattern} />
         <div className="stack" style={{ gap: 4 }}>
