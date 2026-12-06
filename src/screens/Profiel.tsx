@@ -3,6 +3,7 @@ import { exportAll, importAll } from '../db'
 import { IconDownload, IconUpload } from '../components/Icons'
 import { ScreenHeader } from '../components/ui'
 import { DislikePicker } from '../components/DislikePicker'
+import { DayPicker } from '../components/form'
 import { Sheet } from '../components/Sheet'
 import type { Profile } from '../logic/profile'
 import { formatNumber } from '../logic/format'
@@ -51,6 +52,23 @@ export function Profiel({ profile, onRedo, onReset, onChange }: { profile: Profi
         <p className="muted small">Alles blijft op je eigen telefoon, er is geen account.</p>
         <button className="btn btn-secondary btn-small" onClick={onRedo}>{profile ? 'Antwoorden aanpassen' : 'Vragenlijst invullen'}</button>
       </section>
+
+      {profile && (
+        <section className="glass stack" style={{ gap: 12 }}>
+          <h2 className="h-s">Mijn week</h2>
+          <p className="muted small">Op school- en werkdagen krijg je een snel ontbijt en een lunch en tussendoortjes om mee te nemen.</p>
+          <span className="small" style={{ fontWeight: 600 }}>School</span>
+          <DayPicker value={profile.schoolDays ?? []} onChange={(v) => onChange({ ...profile, schoolDays: v })} />
+          <span className="small" style={{ fontWeight: 600 }}>Werk</span>
+          <DayPicker value={profile.workDays ?? []} onChange={(v) => onChange({ ...profile, workDays: v })} />
+          <span className="small" style={{ fontWeight: 600 }}>Tijd voor ontbijt op die dagen</span>
+          <div className="chips">
+            {[2, 5, 10].map((m) => (
+              <button key={m} className={`chip chip-btn ${(profile.busyBreakfastMax ?? 5) === m ? 'on' : ''}`} onClick={() => onChange({ ...profile, busyBreakfastMax: m })}>± {m} min</button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {profile && (
         <section className="glass stack" style={{ gap: 10 }}>

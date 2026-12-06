@@ -15,9 +15,14 @@ export interface Recipe {
   level: 'basis' | 'gemiddeld' | 'goed'
   ingredients: Ingredient[]
   steps: string[]
+  /** Koud mee te nemen in een bakje/wrap, zonder opwarmen */
+  togo?: boolean
+  /** Kan (of moet) de avond ervoor klaargemaakt worden */
+  prep?: boolean
 }
 
 import { EXTRA_RECIPES } from './recipesExtra'
+import { BUSY_RECIPES } from './recipesBusy'
 
 const I = (food: string, g: number, role: Role): Ingredient => ({ food, g, role })
 
@@ -131,7 +136,7 @@ export const RECIPES: Recipe[] = [
     steps: ['Bak de tempeh in plakjes kort aan.', 'Vul de pita met hummus, tempeh en wortelreepjes.'] },
 ]
 
-RECIPES.push(...EXTRA_RECIPES)
+RECIPES.push(...EXTRA_RECIPES, ...BUSY_RECIPES)
 
 /** Kruiden die in de bereiding genoemd worden, met een gangbare hoeveelheid (gram). */
 const SPICE_RULES: [RegExp, string, number][] = [
@@ -219,5 +224,22 @@ function addSpices(r: Recipe): Recipe {
   return extra.length ? { ...r, ingredients: [...r.ingredients, ...extra] } : r
 }
 RECIPES.splice(0, RECIPES.length, ...RECIPES.map(addSpices))
+
+/** Lunches die je koud kunt meenemen. Tussendoortjes zijn allemaal mee te nemen. */
+const TOGO_LUNCH = new Set([
+  'brood-kip-hutten', 'tonijn-kikkererwt', 'couscous-kip', 'wrap-kip', 'pita-falafel', 'kipsalade-quinoa', 'wrap-tonijn', 'bagel-kip',
+  'broodje-gezond', 'couscous-falafel', 'pasta-salade-tonijn', 'linzensalade', 'wrap-falafel', 'quesadilla', 'kip-caesar', 'poke-zalm',
+  'poke-tofu', 'bulgur-salade', 'rijstwafel-zalm', 'aardappelsalade-ei', 'wrap-kalkoen', 'eiersalade', 'kip-pesto-wrap', 'salade-halloumi',
+])
+/** Gerechten die je de avond ervoor klaarmaakt. */
+const PREP = new Set([
+  'overnight-oats', 'eiwit-oats-cacao', 'couscous-kip', 'kipsalade-quinoa', 'couscous-falafel', 'pasta-salade-tonijn', 'linzensalade',
+  'poke-zalm', 'poke-tofu', 'bulgur-salade', 'aardappelsalade-ei', 'salade-halloumi', 'kip-caesar', 'eiersalade', 'smoothie-bessen',
+])
+for (const r of RECIPES) {
+  if (r.meal === 'tussendoor' || TOGO_LUNCH.has(r.id)) r.togo = true
+  if (PREP.has(r.id)) r.prep = true
+  // addSpices maakt kopieën; vlaggen uit BUSY_RECIPES blijven via de spread behouden
+}
 
 export const RECIPE: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]))

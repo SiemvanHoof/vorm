@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { getSetting, setSetting } from '../db'
 import { planFromProfile } from '../logic/energy'
 import { applyCut, cutsPerDay, defaultOutPlan, type Counts, type OutPlan } from '../logic/goingOut'
-import { addDays, buildWeek, mealSlots, mondayOf, type DayTarget, type FoodFilters, type MenuDay } from '../logic/menu'
-import type { Profile } from '../logic/profile'
+import { addDays, buildWeek, mealSlots, mondayOf, type DayContext, type DayTarget, type FoodFilters, type MenuDay } from '../logic/menu'
+import { isBusyDay, type Profile, type Weekday } from '../logic/profile'
 import { shoppingList, type ShopGroup } from '../logic/shopping'
 
 export interface ShoppingSnapshot { monday: string; createdAt: number; groups: ShopGroup[]; checked: string[] }
@@ -44,14 +44,20 @@ export function useNutrition(profile: Profile | null) {
     setSetting('outPlan', nextPlan); setSetting('outSeeded', nextSeeded)
   }, [profile, ready, seeded, outPlan])
 
+  /** Per dag van de week (0 = maandag): school/werk of niet. */
+  const ctxFor = useCallback((i: number): DayContext => ({
+    busy: profile ? isBusyDay(profile, i as Weekday) : false,
+    breakfastMax: profile?.busyBreakfastMax ?? 5,
+  }), [profile])
+
   const cuts = useMemo(() => (energy ? cutsPerDay(outPlan, energy.target.kcal, energy.rmr) : {}), [outPlan, energy])
 
   /** Weekmenu met de kleinere porties na het uitgaan al verwerkt. */
   const week = useCallback((monday: string): { base: MenuDay[]; days: MenuDay[] } | null => {
     if (!target || !filters) return null
-    const base = buildWeek(monday, slots, target, filters, swaps)
-    return { base, days: base.map((d) => applyCut(d, cuts[d.date] ?? 0)) }
-  }, [target, filters, slots, swaps, cuts])
+    const base = buildWeek(monday, slots, target, filters, swaps, ctxFor)
+    return { base, days: base.map((d) => applyCut(d, cuts[d.date] ?? 0, target.protein)) }
+  }, [target, filters, slots, swaps, cuts, ctxFor])
 
   const [menuChangedAt, setMenuChangedAt] = useState(0)
   useEffect(() => { getSetting('menuChangedAt', 0).then(setMenuChangedAt) }, [])
@@ -85,7 +91,7 @@ export function useNutrition(profile: Profile | null) {
   }
 
   return {
-    ready, energy, target, menuChangedAt, slots, filters, outPlan, cuts, shopping,
+    ready, energy, target, menuChangedAt, ctxFor, slots, filters, outPlan, cuts, shopping,
     week, seedWeek, setSwap, setOut, makeShopping, toggleChecked,
     thisMonday: mondayOf(new Date()), nextMonday: addDays(mondayOf(new Date()), 7),
   }
