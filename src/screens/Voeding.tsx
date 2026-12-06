@@ -15,6 +15,14 @@ const MEAL_LABEL = { ontbijt: 'Ontbijt', lunch: 'Lunch', avond: 'Avondeten', tus
 export const DRINK_LABEL: Record<DrinkType, string> = { bier: 'Bier (25 cl)', wijn: 'Wijn', mix: 'Mixdrankje', shot: 'Shotje' }
 const r = (n: number) => formatNumber(Math.round(n))
 
+/** Hoeveelheid zoals je hem in de keuken afmeet: stuks, tl/el voor kruiden, anders gram of ml. */
+export function displayAmount(food: string, g: number): string {
+  const f = FOOD[food]
+  if (f.unit) { const n = Math.max(1, Math.round(g / f.unit.g)); return `${n} ${n === 1 ? f.unit.name : f.unit.plural}` }
+  if (f.measure) { const n = Math.max(1, Math.round(g / f.measure.g)); return `${n} ${n === 1 ? f.measure.name : f.measure.plural}` }
+  return `${formatNumber(g)} ${food === 'melk' || food === 'sojadrink' ? 'ml' : 'g'}`
+}
+
 export function DrinkCounter({ value, onChange }: { value: Counts; onChange: (c: Counts) => void }) {
   return (
     <div className="stack" style={{ gap: 8 }}>
@@ -122,7 +130,7 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
             <div className="stack" style={{ gap: 6 }}>
               {meal.ingredients.map((i, k) => {
                 const f = FOOD[i.food]; const badge = cutBadge(i)
-                const amount = f.unit ? `${Math.round(i.g / f.unit.g)} ${Math.round(i.g / f.unit.g) === 1 ? f.unit.name : f.unit.plural}` : `${formatNumber(i.g)} ${i.food === 'melk' || i.food === 'sojadrink' ? 'ml' : 'g'}`
+                const amount = displayAmount(i.food, i.g)
                 return (
                   <div key={k} className="row between small" style={{ gap: 8 }}>
                     <span style={{ flex: 1 }}>{f.name}{i.extra && <span className="chip" style={{ minHeight: 20, fontSize: 11, marginLeft: 6 }}>extra</span>}
