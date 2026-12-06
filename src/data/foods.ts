@@ -7,11 +7,11 @@
 
 export type Afdeling =
   | 'Groente & fruit' | 'Vlees, kip & vis' | 'Zuivel & eieren' | 'Kaas & vleeswaren' | 'Brood & ontbijt'
-  | 'Pasta, rijst & wereldkeuken' | 'Conserven & sauzen' | 'Diepvries' | 'Noten & snacks' | 'Olie & smaakmakers' | 'Vega & plantaardig' | 'Kruiden & specerijen' | 'Upfront (Albert Heijn)'
+  | 'Pasta, rijst & wereldkeuken' | 'Conserven & sauzen' | 'Diepvries' | 'Noten & snacks' | 'Olie & smaakmakers' | 'Vega & plantaardig' | 'Kruiden & specerijen' | 'Upfront (AH of upfront.nl)'
 
 export const AFDELING_ORDER: Afdeling[] = [
   'Groente & fruit', 'Vlees, kip & vis', 'Vega & plantaardig', 'Zuivel & eieren', 'Kaas & vleeswaren', 'Brood & ontbijt',
-  'Pasta, rijst & wereldkeuken', 'Conserven & sauzen', 'Diepvries', 'Noten & snacks', 'Olie & smaakmakers', 'Kruiden & specerijen', 'Upfront (Albert Heijn)',
+  'Pasta, rijst & wereldkeuken', 'Conserven & sauzen', 'Diepvries', 'Noten & snacks', 'Olie & smaakmakers', 'Kruiden & specerijen', 'Upfront (AH of upfront.nl)',
 ]
 
 export type Allergen = 'Pinda' | 'Noten' | 'Gluten' | 'Lactose' | 'Melk (koemelkeiwit)' | 'Ei' | 'Soja' | 'Vis' | 'Schaaldieren' | 'Sesam' | 'Selderij' | 'Mosterd'
@@ -189,12 +189,18 @@ const ROWS: R[] = [
   ['bouillon', 'bouillonblokje', 'Jumbo Groentebouillon Blokjes', 'Kruiden & specerijen', 250, 10, 20, 15, 'smaak', ['Selderij', 'Gluten'], [], ['bouillon'], { pantry: true, unit: { name: 'blokje', plural: 'blokjes', g: 10 } }],
   // Upfront (te koop bij Albert Heijn). Waarden per 100 g van het etiket (ah.nl, december 2026).
   // Allergenen: wat het product bevat én wat het 'kan bevatten', voor de zekerheid bij allergieën.
-  ['upfront-oats', 'Upfront oats appel-kaneel', 'Upfront Oats appel kaneel smaak (AH)', 'Upfront (Albert Heijn)', 402, 24, 44, 12, 'upfront', ['Gluten', 'Melk (koemelkeiwit)', 'Lactose', 'Ei', 'Mosterd', 'Soja', 'Noten'], ['zuivel'], ['upfront', 'oats', 'havermout'], { unit: { name: 'portie (3 scoops)', plural: 'porties', g: 75 } }],
-  ['upfront-oats-choco', 'Upfront oats chocolade', 'Upfront Oats chocolade smaak (AH)', 'Upfront (Albert Heijn)', 406, 24, 41, 13, 'upfront', ['Gluten', 'Melk (koemelkeiwit)', 'Lactose'], ['zuivel'], ['upfront', 'oats', 'havermout'], { unit: { name: 'portie (3 scoops)', plural: 'porties', g: 75 } }],
-  ['upfront-granola', 'Upfront eiwit granola', 'Upfront Eiwit granola original (AH)', 'Upfront (Albert Heijn)', 506, 25, 42, 25, 'upfront', ['Gluten', 'Noten'], [], ['upfront', 'granola', 'muesli'], { step: 5 }],
-  ['upfront-rijstpudding', 'Upfront eiwit rijstpudding', 'Upfront Eiwit rijstpudding vanille smaak (AH)', 'Upfront (Albert Heijn)', 380, 27, 61, 3, 'upfront', ['Melk (koemelkeiwit)', 'Lactose', 'Gluten', 'Soja'], ['zuivel'], ['upfront', 'rijstpudding'], { unit: { name: 'portie (3 scoops)', plural: 'porties', g: 75 } }],
-  ['upfront-reep', 'Upfront eiwitreep', 'Upfront Choco eiwitreep choco zeezout (AH)', 'Upfront (Albert Heijn)', 442, 25, 35, 21, 'upfront', ['Ei', 'Noten', 'Melk (koemelkeiwit)', 'Lactose', 'Gluten', 'Soja', 'Pinda'], ['ei', 'zuivel'], ['upfront', 'eiwitreep', 'reep'], { unit: { name: 'reep', plural: 'repen', g: 50 } }],
-  ['upfront-reep-vegan', 'Upfront eiwitreep (plantaardig)', 'Upfront Eiwitreep cookie dough (AH)', 'Upfront (Albert Heijn)', 425, 25, 36, 18, 'upfront', ['Noten', 'Pinda', 'Ei', 'Gluten', 'Melk (koemelkeiwit)', 'Soja'], [], ['upfront', 'eiwitreep', 'reep'], { unit: { name: 'reep', plural: 'repen', g: 60 } }],
+  ['upfront-oats', 'Upfront oats appel-kaneel', 'Upfront Oats appel kaneel smaak (AH)', 'Upfront (AH of upfront.nl)', 402, 24, 44, 12, 'upfront', ['Gluten', 'Melk (koemelkeiwit)', 'Lactose', 'Ei', 'Mosterd', 'Soja', 'Noten'], ['zuivel'], ['upfront', 'oats', 'havermout'], { unit: { name: 'portie (3 scoops)', plural: 'porties', g: 75 } }],
+  ['upfront-oats-choco', 'Upfront oats chocolade', 'Upfront Oats chocolade smaak (AH)', 'Upfront (AH of upfront.nl)', 406, 24, 41, 13, 'upfront', ['Gluten', 'Melk (koemelkeiwit)', 'Lactose'], ['zuivel'], ['upfront', 'oats', 'havermout'], { unit: { name: 'portie (3 scoops)', plural: 'porties', g: 75 } }],
+  ['upfront-granola', 'Upfront eiwit granola', 'Upfront Eiwit granola original (AH)', 'Upfront (AH of upfront.nl)', 506, 25, 42, 25, 'upfront', ['Gluten', 'Noten'], [], ['upfront', 'granola', 'muesli'], { step: 5 }],
+  ['upfront-rijstpudding', 'Upfront eiwit rijstpudding', 'Upfront Eiwit rijstpudding vanille smaak (AH)', 'Upfront (AH of upfront.nl)', 380, 27, 61, 3, 'upfront', ['Melk (koemelkeiwit)', 'Lactose', 'Gluten', 'Soja'], ['zuivel'], ['upfront', 'rijstpudding'], { unit: { name: 'portie (3 scoops)', plural: 'porties', g: 75 } }],
+  ['upfront-reep', 'Upfront eiwitreep', 'Upfront Choco eiwitreep choco zeezout (AH)', 'Upfront (AH of upfront.nl)', 442, 25, 35, 21, 'upfront', ['Ei', 'Noten', 'Melk (koemelkeiwit)', 'Lactose', 'Gluten', 'Soja', 'Pinda'], ['ei', 'zuivel'], ['upfront', 'eiwitreep', 'reep'], { unit: { name: 'reep', plural: 'repen', g: 50 } }],
+  ['upfront-reep-vegan', 'Upfront eiwitreep (plantaardig)', 'Upfront Eiwitreep cookie dough (AH)', 'Upfront (AH of upfront.nl)', 425, 25, 36, 18, 'upfront', ['Noten', 'Pinda', 'Ei', 'Gluten', 'Melk (koemelkeiwit)', 'Soja'], [], ['upfront', 'eiwitreep', 'reep'], { unit: { name: 'reep', plural: 'repen', g: 60 } }],
+  // Extra uit de Upfront-webshop / AH (etiketwaarden per 100 g; milkshake per 100 ml, koolhydraten berekend uit kcal, eiwit en vet).
+  ['upfront-chiapudding', 'Upfront chiapudding', 'Upfront Chiapudding mango passievrucht (AH)', 'Upfront (AH of upfront.nl)', 436, 25, 42, 14, 'upfront', ['Gluten', 'Melk (koemelkeiwit)'], [], ['upfront', 'chiapudding', 'chia'], { unit: { name: 'portie', plural: 'porties', g: 50 } }],
+  ['upfront-baked-oats', 'Upfront baked eiwit oats', 'Upfront Baked eiwit oats banaan choco chip (AH)', 'Upfront (AH of upfront.nl)', 392, 32, 31, 13, 'upfront', ['Gluten', 'Noten', 'Melk (koemelkeiwit)'], ['zuivel'], ['upfront', 'baked oats', 'havermout'], { unit: { name: 'portie', plural: 'porties', g: 50 } }],
+  ['upfront-milkshake', 'Upfront eiwit milkshake', 'Upfront Eiwit milkshake vanille 330 ml (AH)', 'Upfront (AH of upfront.nl)', 66, 7.6, 5.5, 1.5, 'upfront', ['Melk (koemelkeiwit)'], ['zuivel'], ['upfront', 'milkshake', 'eiwitshake'], { unit: { name: 'flesje', plural: 'flesjes', g: 330 } }],
+  ['upfront-reep-pinda', 'Upfront eiwitreep pindakaas', 'Upfront Eiwitreep pindakaas (upfront.nl)', 'Upfront (AH of upfront.nl)', 437, 24, 32, 21, 'upfront', ['Ei', 'Pinda', 'Gluten', 'Melk (koemelkeiwit)', 'Noten', 'Soja'], ['ei'], ['upfront', 'eiwitreep', 'reep', 'pinda'], { unit: { name: 'reep', plural: 'repen', g: 60 } }],
+  ['upfront-jerky', 'Upfront beef jerky', 'Upfront Beef Jerky (upfront.nl)', 'Upfront (AH of upfront.nl)', 283, 53, 4.3, 5.7, 'upfront', ['Soja', 'Gluten', 'Selderij'], ['vlees'], ['upfront', 'jerky', 'rundvlees', 'vleessnack'], { step: 5 }],
 ]
 
 export const FOODS: Food[] = ROWS.map(([id, name, jumbo, afdeling, kcal, p, c, f, group, allergens, tags, keywords, extra]) => ({

@@ -52,7 +52,7 @@ export const BUSY_RECIPES: Recipe[] = [
   R('krentenbol-hutten', 'Krentenbol met hüttenkäse', 'tussendoor', 2, 'krentenbol 60 c, huttenkase 100 p',
     ['Snijd de krentenbol open en smeer hüttenkäse erop.'], { togo: true }),
 
-  // ---------- Upfront (Albert Heijn): alleen op school- en werkdagen ----------
+  // ---------- Upfront (AH of upfront.nl): alleen op school- en werkdagen ----------
   R('upfront-oats-banaan', 'Upfront oats appel-kaneel met banaan', 'ontbijt', 3, 'upfront-oats 75 p, banaan 115 v',
     ['Meng 75 g (3 scoops) met 90 ml kokend water, goed roeren.', 'Laat 3–5 minuten staan en eet met een banaan.'], { busyOnly: true }),
   R('upfront-oats-choco-skyr', 'Upfront oats chocolade met skyr', 'ontbijt', 3, 'upfront-oats-choco 75 p, skyr 150 p, frambozen 75 v',
@@ -67,4 +67,17 @@ export const BUSY_RECIPES: Recipe[] = [
     ['Stop een reep en een banaan in je tas.'], { togo: true, busyOnly: true }),
   R('upfront-granola-skyr', 'Skyr met Upfront granola', 'tussendoor', 2, 'skyr 150 p, upfront-granola 30 c',
     ['Skyr in een bakje, granola in een zakje erbij.'], { togo: true, busyOnly: true }),
+  // Uit de Upfront-webshop / AH
+  R('upfront-chia-overnight', 'Upfront chiapudding met banaan (avond ervoor)', 'ontbijt', 3, 'upfront-chiapudding 50 p, banaan 115 v, skyr 100 p',
+    ["'s Avonds: meng 50 g (3 scoops) met 130 ml water, roeren, 3–5 min laten staan en in een afsluitbaar bakje in de koelkast.", "'s Ochtends: skyr en banaan erop, meenemen kan ook."], { togo: true, prep: true, busyOnly: true }),
+  R('upfront-baked-oats-aardbei', 'Upfront baked oats uit de magnetron met aardbeien', 'ontbijt', 3, 'upfront-baked-oats 50 p, aardbeien 100 v, griekse-yoghurt 100 p',
+    ['Meng 50 g met 55 ml water en zet 80–90 seconden in de magnetron (600 W).', 'Yoghurt en aardbeien erop.'], { busyOnly: true }),
+  R('upfront-milkshake-banaan', 'Upfront eiwit milkshake en een banaan', 'tussendoor', 1, 'upfront-milkshake 330 p, banaan 115 v',
+    ['Flesje en banaan in je tas: direct te drinken, geen bereiding.'], { togo: true, busyOnly: true }),
+  R('upfront-jerky-appel', 'Upfront beef jerky en een appel', 'tussendoor', 1, 'upfront-jerky 25 p, appel 150 v, rijstwafel 15 c',
+    ['Zakje jerky, een appel en twee rijstwafels mee.'], { togo: true, busyOnly: true }),
+  R('upfront-reep-pinda-peer', 'Upfront eiwitreep pindakaas en een peer', 'tussendoor', 1, 'upfront-reep-pinda 60 p, peer 170 v',
+    ['Stop een reep en een peer in je tas.'], { togo: true, busyOnly: true }),
+  R('wrap-milkshake-lunch', 'Wrap met kip en sla + Upfront milkshake', 'lunch', 5, 'wrap 124 c, kipbeleg 45 p, sla 30 v, tomaat 60 v, upfront-milkshake 330 p',
+    ['Beleg de wraps met sla, kip en tomaat en rol ze op.', 'Een flesje milkshake erbij: lunch klaar in 5 minuten.'], { togo: true, busyOnly: true }),
 ]
