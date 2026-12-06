@@ -244,3 +244,17 @@ p { margin: 0; }
 /* Doorlopende voortgangsbalk */
 .progress { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
 .progress > span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #f5f3f3, var(--accent)); transition: width .35s ease; }
+
+/* Logger */
+.set-row { min-height: 48px; padding: 0 4px 0 8px; border-radius: 14px; background: rgba(255,255,255,.03); transition: background .25s; }
+.set-row.done { background: rgba(60,207,122,.10); }
+.set-input {
+  width: 100%; min-width: 0; height: 36px; padding: 0 8px; border-radius: 10px;
+  background: rgba(255,255,255,.06); border: 1px solid transparent; color: var(--text);
+  font: 600 16px var(--font-body); outline: 0;
+}
+.set-input:focus { border-color: rgba(224,48,58,.6); background: rgba(255,255,255,.1); }
+.set-input::placeholder { color: var(--text-3); font-weight: 500; }
+.set-row.done .set-input { background: transparent; }
+.note-input { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 12px; background: transparent; border: 1px dashed rgba(255,255,255,.15); color: var(--text-2); font: inherit; font-size: 14px; outline: 0; }
+.note-input:focus { border-style: solid; border-color: rgba(224,48,58,.5); color: var(--text); }

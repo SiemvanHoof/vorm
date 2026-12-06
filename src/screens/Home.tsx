@@ -29,7 +29,7 @@ export function Home({ profile, onTrain, onQuestionnaire }: { profile: Profile |
           <h2 className="h-m">Je profiel is klaar ✓</h2>
           <p className="muted small">Je dagdoel staat hieronder. Je trainingsschema en weekmenu komen in de volgende stappen.</p>
           <SegBar total={7} done={3} />
-          <button className="btn btn-primary" onClick={onTrain}><IconTrain size={20} /> Bekijk voorbeeld-training</button>
+          <button className="btn btn-primary" onClick={onTrain}><IconTrain size={20} /> Naar training</button>
         </> : <>
           <h2 className="h-m">Nog geen plan</h2>
           <p className="muted small">Beantwoord een paar vragen (± 3 minuten), dan maakt VORM een plan dat bij jou past.</p>
