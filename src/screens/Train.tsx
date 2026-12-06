@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ExerciseThumb } from '../components/ExerciseThumb'
+import { ExerciseImage } from '../components/ExerciseImage'
 import { IconTrain } from '../components/Icons'
 import { Logger } from '../components/Logger'
 import { EmptyState, ScreenHeader } from '../components/ui'
@@ -98,7 +98,7 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
           {nextSession.exercises.map((p, i) => {
             const ex = EXERCISE_BY_ID[p.exerciseId]
             return <div key={i} className="row small" style={{ gap: 10 }}>
-              <ExerciseThumb pattern={ex.pattern} size={28} />
+              <ExerciseImage id={p.exerciseId} size={44} />
               <span style={{ flex: 1 }}>{ex.name}</span>
               <span className="muted">{p.sets}×{p.reps.min}–{p.reps.max}</span>
             </div>
