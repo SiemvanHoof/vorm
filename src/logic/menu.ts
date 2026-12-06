@@ -34,6 +34,8 @@ export function foodAllowed(f: Food, fl: FoodFilters): boolean {
 
 /** Beste vervanger uit dezelfde groep met vergelijkbare macro's. */
 export function substitute(f: Food, fl: FoodFilters): Food | null {
+  // Merkproducten (Upfront) niet vervangen: dan klopt het gerecht niet meer → gerecht valt weg
+  if (f.group === 'upfront') return null
   const options = FOODS.filter((o) => o.id !== f.id && o.group === f.group && foodAllowed(o, fl))
   if (!options.length) return null
   const dist = (o: Food) => Math.abs(o.kcal - f.kcal) / 10 + Math.abs(o.p - f.p) * 2 + Math.abs(o.c - f.c) / 2 + Math.abs(o.f - f.f)
