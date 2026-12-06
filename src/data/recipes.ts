@@ -17,6 +17,8 @@ export interface Recipe {
   steps: string[]
 }
 
+import { EXTRA_RECIPES } from './recipesExtra'
+
 const I = (food: string, g: number, role: Role): Ingredient => ({ food, g, role })
 
 export const RECIPES: Recipe[] = [
@@ -128,5 +130,7 @@ export const RECIPES: Recipe[] = [
     ingredients: [I('pita', 70, 'c'), I('hummus', 40, 'f'), I('wortel', 100, 'v'), I('tempeh', 60, 'p')],
     steps: ['Bak de tempeh in plakjes kort aan.', 'Vul de pita met hummus, tempeh en wortelreepjes.'] },
 ]
+
+RECIPES.push(...EXTRA_RECIPES)
 
 export const RECIPE: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]))

@@ -48,17 +48,19 @@ export function cutsPerDay(plan: OutPlan, dayKcal: number, rmr: number, kcalPerD
 const stepOf = (i: MenuIngredient) => { const f = FOOD[i.food]; return f.unit ? f.unit.g : (f.step ?? 5) }
 
 /** Maakt porties kleiner tot `kcal` eraf is. Volgorde: vet, dan koolhydraten (rijst/pasta/aardappel), dan brood e.d. */
-export function applyCut(day: MenuDay, kcal: number): MenuDay {
+export function applyCut(day: MenuDay, kcal: number, maxProteinDrop = 4): MenuDay {
   if (kcal <= 0) return day
   const out: MenuDay = { ...day, meals: day.meals.map((m) => ({ ...m, ingredients: m.ingredients.map((i) => ({ ...i })) })) }
   const all = out.meals.flatMap((m) => m.ingredients)
   const original = new Map(all.map((i) => [i, i.g]))
   const reducible = all.filter((i) => i.role === 'f' || i.role === 'c' || (i.extra && FOOD[i.food].p < 5))
-  const rank = (i: MenuIngredient) => (FOOD[i.food].f > 50 ? 0 : FOOD[i.food].unit ? 2 : 1)
-  let removed = 0
+  // Eerst pure vetten, dan koolhydraatbronnen met het minste eiwit per kcal (rijst, aardappel) en pas daarna brood
+  const rank = (i: MenuIngredient) => (FOOD[i.food].f > 50 ? 0 : 1 + FOOD[i.food].p / Math.max(1, FOOD[i.food].kcal) * 10 + (FOOD[i.food].unit ? 1 : 0))
+  let removed = 0, proteinRemoved = 0
   for (let guard = 0; guard < 200 && removed < kcal; guard++) {
     const options = reducible
       .filter((i) => i.g - stepOf(i) >= Math.max(stepOf(i), original.get(i)! * 0.4) || (i.extra && i.g - stepOf(i) >= 0))
+      .filter((i) => proteinRemoved + (FOOD[i.food].p * stepOf(i)) / 100 <= maxProteinDrop)
       .sort((a, b) => rank(a) - rank(b) || FOOD[b.food].kcal * b.g - FOOD[a.food].kcal * a.g)
     const pick = options[0]
     if (!pick) break
@@ -67,6 +69,7 @@ export function applyCut(day: MenuDay, kcal: number): MenuDay {
     if (removed + stepKcal > kcal + stepKcal / 2 && removed > 0) break
     pick.g -= stepOf(pick)
     removed += stepKcal
+    proteinRemoved += (FOOD[pick.food].p * stepOf(pick)) / 100
   }
   for (const i of all) {
     const diff = original.get(i)! - i.g
