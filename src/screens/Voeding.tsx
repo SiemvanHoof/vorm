@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { FOOD } from '../data/foods'
 import { RECIPE } from '../data/recipes'
 import { IconBeer } from '../components/Icons'
+import { ProductArt } from '../components/ProductArt'
 import { Sheet } from '../components/Sheet'
 import { DEFAULT_DRINK_KCAL, drinksKcal, type DrinkType } from '../logic/alcohol'
 import { formatNumber } from '../logic/format'
@@ -132,7 +133,8 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
                 const f = FOOD[i.food]; const badge = cutBadge(i)
                 const amount = displayAmount(i.food, i.g)
                 return (
-                  <div key={k} className="row between small" style={{ gap: 8 }}>
+                  <div key={k} className="row between small" style={{ gap: 10 }}>
+                    <ProductArt food={i.food} size={32} />
                     <span style={{ flex: 1 }}>{f.name}{i.extra && <span className="chip" style={{ minHeight: 20, fontSize: 11, marginLeft: 6 }}>extra</span>}
                       {i.replaced && <span className="faint"> (i.p.v. {i.replaced})</span>}{open && <span className="faint" style={{ display: 'block', fontSize: 12 }}>{f.jumbo}</span>}</span>
                     {badge && <span className="chip" style={{ minHeight: 22, fontSize: 11, color: 'var(--warning)', borderColor: 'rgba(242,184,75,.4)' }}>{badge}</span>}
