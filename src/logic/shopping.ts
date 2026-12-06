@@ -10,6 +10,11 @@ const nl = (n: number, d = 0) => n.toLocaleString('nl-NL', { maximumFractionDigi
 
 export function amountLabel(food: string, g: number): string {
   const f = FOOD[food]
+  if (f.pantry) return 'check voorraad'
+  if (f.group === 'vers-kruid') {
+    const bosjes = Math.max(1, Math.ceil(g / 25))
+    return `${bosjes} ${bosjes === 1 ? 'bosje' : 'bosjes'}`
+  }
   if (f.unit) {
     const n = Math.ceil(g / f.unit.g - 1e-9)
     return `${n} ${n === 1 ? f.unit.name : f.unit.plural}`
