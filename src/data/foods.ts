@@ -7,11 +7,11 @@
 
 export type Afdeling =
   | 'Groente & fruit' | 'Vlees, kip & vis' | 'Zuivel & eieren' | 'Kaas & vleeswaren' | 'Brood & ontbijt'
-  | 'Pasta, rijst & wereldkeuken' | 'Conserven & sauzen' | 'Diepvries' | 'Noten & snacks' | 'Olie & smaakmakers' | 'Vega & plantaardig'
+  | 'Pasta, rijst & wereldkeuken' | 'Conserven & sauzen' | 'Diepvries' | 'Noten & snacks' | 'Olie & smaakmakers' | 'Vega & plantaardig' | 'Kruiden & specerijen'
 
 export const AFDELING_ORDER: Afdeling[] = [
   'Groente & fruit', 'Vlees, kip & vis', 'Vega & plantaardig', 'Zuivel & eieren', 'Kaas & vleeswaren', 'Brood & ontbijt',
-  'Pasta, rijst & wereldkeuken', 'Conserven & sauzen', 'Diepvries', 'Noten & snacks', 'Olie & smaakmakers',
+  'Pasta, rijst & wereldkeuken', 'Conserven & sauzen', 'Diepvries', 'Noten & snacks', 'Olie & smaakmakers', 'Kruiden & specerijen',
 ]
 
 export type Allergen = 'Pinda' | 'Noten' | 'Gluten' | 'Lactose' | 'Melk (koemelkeiwit)' | 'Ei' | 'Soja' | 'Vis' | 'Schaaldieren' | 'Sesam' | 'Selderij' | 'Mosterd'
@@ -20,7 +20,7 @@ export type FoodTag = 'vlees' | 'varken' | 'vis' | 'zuivel' | 'ei'
 
 export type SwapGroup =
   | 'groente' | 'fruit' | 'zuivel-eiwit' | 'wit-vlees' | 'rood-vlees' | 'vis' | 'vega-eiwit' | 'peulvrucht'
-  | 'graan' | 'knol' | 'brood' | 'vet' | 'noten' | 'kaas' | 'beleg' | 'melk' | 'smaak' | 'ei'
+  | 'graan' | 'knol' | 'brood' | 'vet' | 'noten' | 'kaas' | 'beleg' | 'melk' | 'smaak' | 'ei' | 'kruid' | 'vers-kruid'
 
 export interface Food {
   id: string
@@ -37,6 +37,10 @@ export interface Food {
   group: SwapGroup
   /** Woorden waarop 'niet lusten' matcht */
   keywords: string[]
+  /** Staat meestal in de voorraadkast (niet elke week kopen) */
+  pantry?: boolean
+  /** Weergave in recepten, bijv. 1 tl = 2,5 g */
+  measure?: { name: string; plural: string; g: number }
 }
 
 type R = [id: string, name: string, jumbo: string, afd: Afdeling, kcal: number, p: number, c: number, f: number, group: SwapGroup, allergens: Allergen[], tags: FoodTag[], keywords: string[], extra?: Partial<Food>]
@@ -77,6 +81,15 @@ const ROWS: R[] = [
   ['peer', 'peer', 'Jumbo Conference Peren', 'Groente & fruit', 55, 0.4, 12, 0.1, 'fruit', [], [], ['peer', 'peren'], { unit: { name: 'peer', plural: 'peren', g: 170 } }],
   ['kiwi', 'kiwi', 'Jumbo Kiwi', 'Groente & fruit', 55, 1, 10, 0.5, 'fruit', [], [], ['kiwi'], { unit: { name: 'kiwi', plural: "kiwi's", g: 75 } }],
   ['sinaasappel', 'sinaasappel', 'Jumbo Handsinaasappels', 'Groente & fruit', 45, 1, 9, 0.2, 'fruit', [], [], ['sinaasappel'], { unit: { name: 'sinaasappel', plural: 'sinaasappels', g: 160 } }],
+  // Verse kruiden en smaakmakers
+  ['knoflook', 'knoflook', 'Jumbo Knoflook', 'Groente & fruit', 150, 6, 30, 0.5, 'smaak', [], [], ['knoflook'], { unit: { name: 'teentje', plural: 'teentjes', g: 5 } }],
+  ['gember', 'verse gember', 'Jumbo Gemberwortel', 'Groente & fruit', 80, 1.8, 18, 0.8, 'smaak', [], [], ['gember'], { unit: { name: 'stukje', plural: 'stukjes', g: 10 } }],
+  ['citroen', 'citroen', 'Jumbo Citroenen', 'Groente & fruit', 30, 1, 3, 0.3, 'smaak', [], [], ['citroen'], { unit: { name: 'halve citroen', plural: 'halve citroenen', g: 50 } }],
+  ['peterselie', 'verse peterselie', 'Jumbo Peterselie', 'Groente & fruit', 36, 3, 6, 0.8, 'vers-kruid', [], [], ['peterselie'], { step: 5, measure: { name: 'el', plural: 'el', g: 3 } }],
+  ['basilicum', 'verse basilicum', 'Jumbo Basilicum', 'Groente & fruit', 25, 3, 2, 0.6, 'vers-kruid', [], [], ['basilicum'], { step: 5, measure: { name: 'el', plural: 'el', g: 3 } }],
+  ['bieslook', 'verse bieslook', 'Jumbo Bieslook', 'Groente & fruit', 30, 3, 2, 0.7, 'vers-kruid', [], [], ['bieslook'], { step: 5, measure: { name: 'el', plural: 'el', g: 3 } }],
+  ['munt', 'verse munt', 'Jumbo Munt', 'Groente & fruit', 45, 3.5, 5, 0.7, 'vers-kruid', [], [], ['munt'], { step: 5, measure: { name: 'el', plural: 'el', g: 3 } }],
+  ['koriander', 'verse koriander', 'Jumbo Koriander', 'Groente & fruit', 25, 2, 4, 0.5, 'vers-kruid', [], [], ['koriander'], { step: 5, measure: { name: 'el', plural: 'el', g: 3 } }],
   // Vlees, kip & vis
   ['kipfilet', 'kipfilet', 'Jumbo Kipfilet', 'Vlees, kip & vis', 108, 23.5, 0, 1.5, 'wit-vlees', [], ['vlees'], ['kip', 'kipfilet']],
   ['kipdij', 'kipdijfilet', 'Jumbo Kipdijfilet', 'Vlees, kip & vis', 165, 19, 0, 10, 'wit-vlees', [], ['vlees'], ['kip', 'kipdij']],
@@ -161,6 +174,19 @@ const ROWS: R[] = [
   ['noten', 'ongezouten notenmix', 'Jumbo Notenmix Ongezouten', 'Noten & snacks', 620, 20, 9, 54, 'noten', ['Noten'], [], ['noten', 'nootjes', 'walnoten', 'amandelen'], { step: 5 }],
   // Olie & smaakmakers
   ['olie', 'olijfolie', 'Jumbo Olijfolie', 'Olie & smaakmakers', 899, 0, 0, 100, 'vet', [], [], ['olijfolie', 'olie'], { step: 5 }],
+  // Kruiden & specerijen (gedroogd, voorraadkast)
+  ['peper', 'zwarte peper', 'Jumbo Zwarte Peper Gemalen', 'Kruiden & specerijen', 255, 10, 38, 3, 'kruid', [], [], ['peper'], { pantry: true, step: 1, measure: { name: 'snuf', plural: 'snufjes', g: 0.5 } }],
+  ['paprikapoeder', 'paprikapoeder', 'Jumbo Paprikapoeder', 'Kruiden & specerijen', 290, 14, 34, 13, 'kruid', [], [], ['paprikapoeder'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['komijn', 'komijn', 'Jumbo Komijn Gemalen', 'Kruiden & specerijen', 375, 18, 33, 22, 'kruid', [], [], ['komijn'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['kerrie', 'kerriepoeder', 'Jumbo Kerriepoeder', 'Kruiden & specerijen', 325, 14, 25, 14, 'kruid', ['Mosterd', 'Selderij'], [], ['kerrie', 'curry'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['kaneel', 'kaneel', 'Jumbo Kaneel Gemalen', 'Kruiden & specerijen', 250, 4, 50, 1, 'kruid', [], [], ['kaneel'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['kurkuma', 'kurkuma', 'Jumbo Kurkuma', 'Kruiden & specerijen', 310, 10, 45, 3, 'kruid', [], [], ['kurkuma'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['chilipoeder', 'chilipoeder', 'Jumbo Chilipoeder', 'Kruiden & specerijen', 280, 13, 30, 14, 'kruid', [], [], ['chili', 'chilipoeder', 'pittig'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['italiaanse-kruiden', 'Italiaanse kruiden', 'Jumbo Italiaanse Kruiden', 'Kruiden & specerijen', 270, 11, 40, 5, 'kruid', [], [], ['italiaanse kruiden', 'oregano', 'basilicum'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['provencaalse-kruiden', 'Provençaalse kruiden', 'Jumbo Provençaalse Kruiden', 'Kruiden & specerijen', 270, 10, 40, 5, 'kruid', [], [], ['provencaalse kruiden', 'tijm', 'rozemarijn'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['nasikruiden', 'nasi- en bamikruiden', 'Jumbo Kruidenmix Nasi', 'Kruiden & specerijen', 280, 10, 50, 5, 'kruid', ['Selderij'], [], ['nasikruiden', 'bamikruiden'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['mexicaanse-kruiden', 'Mexicaanse kruiden', 'Jumbo Kruidenmix Taco', 'Kruiden & specerijen', 300, 9, 50, 5, 'kruid', ['Selderij'], [], ['tacokruiden', 'mexicaanse kruiden'], { pantry: true, step: 1, measure: { name: 'tl', plural: 'tl', g: 2.5 } }],
+  ['bouillon', 'bouillonblokje', 'Jumbo Groentebouillon Blokjes', 'Kruiden & specerijen', 250, 10, 20, 15, 'smaak', ['Selderij', 'Gluten'], [], ['bouillon'], { pantry: true, unit: { name: 'blokje', plural: 'blokjes', g: 10 } }],
 ]
 
 export const FOODS: Food[] = ROWS.map(([id, name, jumbo, afdeling, kcal, p, c, f, group, allergens, tags, keywords, extra]) => ({
