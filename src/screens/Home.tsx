@@ -1,5 +1,7 @@
 import { IconTrain } from '../components/Icons'
 import { NumbersCard } from '../components/NumbersCard'
+import { OutCard } from '../components/OutCard'
+import type { Nutrition } from '../state/useNutrition'
 import { planFromProfile } from '../logic/energy'
 import { ScreenHeader, SegBar, StatCard } from '../components/ui'
 import type { Profile } from '../logic/profile'
@@ -13,7 +15,7 @@ function greeting() {
   return 'Goedenavond'
 }
 
-export function Home({ profile, onTrain, onQuestionnaire }: { profile: Profile | null; onTrain: () => void; onQuestionnaire: () => void }) {
+export function Home({ profile, nutrition, onTrain, onQuestionnaire }: { profile: Profile | null; nutrition: Nutrition; onTrain: () => void; onQuestionnaire: () => void }) {
   const plan = profile ? planFromProfile(profile) : null
   const today = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
@@ -27,7 +29,7 @@ export function Home({ profile, onTrain, onQuestionnaire }: { profile: Profile |
         </div>
         {profile ? <>
           <h2 className="h-m">Je profiel is klaar ✓</h2>
-          <p className="muted small">Je dagdoel staat hieronder. Je trainingsschema en weekmenu komen in de volgende stappen.</p>
+          <p className="muted small">Je trainingsschema en weekmenu staan klaar onder Plan.</p>
           <SegBar total={7} done={3} />
           <button className="btn btn-primary" onClick={onTrain}><IconTrain size={20} /> Naar training</button>
         </> : <>
@@ -38,6 +40,7 @@ export function Home({ profile, onTrain, onQuestionnaire }: { profile: Profile |
       </section>
 
       {profile && <NumbersCard profile={profile} />}
+      {profile && <OutCard n={nutrition} />}
 
       <div className="row between">
         <h2 className="h-s">Quick stats</h2>

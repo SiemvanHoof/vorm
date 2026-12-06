@@ -258,3 +258,8 @@ p { margin: 0; }
 .set-row.done .set-input { background: transparent; }
 .note-input { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 12px; background: transparent; border: 1px dashed rgba(255,255,255,.15); color: var(--text-2); font: inherit; font-size: 14px; outline: 0; }
 .note-input:focus { border-style: solid; border-color: rgba(224,48,58,.5); color: var(--text); }
+
+/* Segmented control */
+.segmented { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-border); }
+.segmented button { min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font: 600 14px var(--font-head); cursor: pointer; transition: background .2s, color .2s; }
+.segmented button.on { background: #f5f3f3; color: #141416; }

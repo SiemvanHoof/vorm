@@ -10,6 +10,7 @@ import { Questionnaire } from './screens/Questionnaire'
 import { Stats } from './screens/Stats'
 import { Train } from './screens/Train'
 import { Welcome } from './screens/Welcome'
+import { useNutrition } from './state/useNutrition'
 
 type Mode = 'welcome' | 'questionnaire' | 'app'
 
@@ -24,6 +25,7 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [draft, setDraft] = useState<{ p: Profile; step: number }>({ p: emptyProfile(), step: 0 })
   const [swaps, setSwaps] = useState<Record<string, string>>({})
+  const nutrition = useNutrition(profile)
   const plan = useMemo(() => (profile ? planFromProfileTraining(profile, swaps) : null), [profile, swaps])
   const swap = (key: string, id: string) => {
     const next = { ...swaps, [key]: id }
@@ -81,8 +83,8 @@ export default function App() {
       {mode === 'app' && (
         <>
           <main key={tab}>
-            {tab === 'home' && <Home profile={profile} onTrain={() => go('train')} onQuestionnaire={() => startQuestionnaire()} />}
-            {tab === 'plan' && <Plan profile={profile} plan={plan} onSwap={swap} />}
+            {tab === 'home' && <Home profile={profile} nutrition={nutrition} onTrain={() => go('train')} onQuestionnaire={() => startQuestionnaire()} />}
+            {tab === 'plan' && <Plan profile={profile} plan={plan} onSwap={swap} nutrition={nutrition} />}
             {tab === 'train' && <Train profile={profile} plan={plan} onSwap={swap} />}
             {tab === 'stats' && <Stats />}
             {tab === 'profiel' && <Profiel profile={profile} onRedo={() => startQuestionnaire(true)}

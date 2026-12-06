@@ -1,0 +1,195 @@
+import { useEffect, useMemo, useState } from 'react'
+import { FOOD } from '../data/foods'
+import { RECIPE } from '../data/recipes'
+import { IconBeer } from '../components/Icons'
+import { Sheet } from '../components/Sheet'
+import { DEFAULT_DRINK_KCAL, drinksKcal, type DrinkType } from '../logic/alcohol'
+import { formatNumber } from '../logic/format'
+import { OUT_CHECKLIST, cutBadge, type Counts } from '../logic/goingOut'
+import { addDays, dayMacros, macrosOf, swapOptions } from '../logic/menu'
+import { WEEKDAYS, WEEKDAYS_LONG, type Profile } from '../logic/profile'
+import { shareText } from '../logic/shopping'
+import type { Nutrition } from '../state/useNutrition'
+
+const MEAL_LABEL = { ontbijt: 'Ontbijt', lunch: 'Lunch', avond: 'Avondeten', tussendoor: 'Tussendoor' } as const
+export const DRINK_LABEL: Record<DrinkType, string> = { bier: 'Bier (25 cl)', wijn: 'Wijn', mix: 'Mixdrankje', shot: 'Shotje' }
+const r = (n: number) => formatNumber(Math.round(n))
+
+export function DrinkCounter({ value, onChange }: { value: Counts; onChange: (c: Counts) => void }) {
+  return (
+    <div className="stack" style={{ gap: 8 }}>
+      {(Object.keys(DRINK_LABEL) as DrinkType[]).map((t) => (
+        <div key={t} className="row between">
+          <span>{DRINK_LABEL[t]} <span className="faint small">· {DEFAULT_DRINK_KCAL[t]} kcal</span></span>
+          <div className="row" style={{ gap: 10 }}>
+            <button className="icon-btn" aria-label={`${DRINK_LABEL[t]} minder`} onClick={() => onChange({ ...value, [t]: Math.max(0, (value[t] ?? 0) - 1) })}>−</button>
+            <span className="head" style={{ minWidth: 28, textAlign: 'center', fontWeight: 750, fontSize: 20 }}>{value[t] ?? 0}</span>
+            <button className="icon-btn" aria-label={`${DRINK_LABEL[t]} meer`} onClick={() => onChange({ ...value, [t]: (value[t] ?? 0) + 1 })}>+</button>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
+  const [weekOffset, setWeekOffset] = useState(0)
+  const monday = weekOffset ? n.nextMonday : n.thisMonday
+  const todayIso = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+  const [dayIdx, setDayIdx] = useState(() => (new Date().getDay() + 6) % 7)
+  const [openMeal, setOpenMeal] = useState<number | null>(null)
+  const [swapFor, setSwapFor] = useState<number | null>(null)
+  const [shopOpen, setShopOpen] = useState(false)
+  const [outOpen, setOutOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => { n.seedWeek(monday) }, [monday, n])
+  const w = useMemo(() => n.week(monday), [n, monday])
+  if (!w || !n.target) return null
+
+  const date = addDays(monday, dayIdx)
+  const day = w.days[dayIdx]
+  const base = w.base[dayIdx]
+  const m = dayMacros(day)
+  const cut = n.cuts[date] ?? 0
+  const out = n.outPlan[date]
+  const snap = n.shopping[monday]
+
+  const options = swapFor !== null && n.filters ? swapOptions(base, swapFor, n.slots, n.target, n.filters) : []
+
+  const share = async () => {
+    if (!snap) return
+    const text = shareText(snap.groups, `Boodschappen week van ${new Date(monday).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })}`)
+    try {
+      if (navigator.share) await navigator.share({ text })
+      else { await navigator.clipboard.writeText(text); setCopied(true) }
+    } catch { /* gebruiker annuleerde */ }
+  }
+
+  return (
+    <div className="stack" style={{ gap: 14 }}>
+      <div className="row" style={{ gap: 8 }}>
+        {['Deze week', 'Volgende week'].map((l, i) => (
+          <button key={l} className={`chip chip-btn ${weekOffset === i ? 'on' : ''}`} onClick={() => setWeekOffset(i)}>{l}</button>
+        ))}
+      </div>
+
+      <div className="days" style={{ gap: 4 }}>
+        {WEEKDAYS.map((d, i) => {
+          const iso = addDays(monday, i)
+          return (
+            <button key={d} className={`chip chip-btn ${i === dayIdx ? 'on' : ''}`} onClick={() => setDayIdx(i)}
+              style={{ flexDirection: 'column', gap: 0, minHeight: 52, padding: 0, borderColor: iso === todayIso && i !== dayIdx ? 'rgba(255,255,255,.4)' : undefined }}>
+              <span>{d}</span>
+              <span style={{ height: 14, display: 'grid', placeItems: 'center' }}>{n.outPlan[iso] ? <IconBeer size={12} /> : (n.cuts[iso] ? <span style={{ fontSize: 10, color: 'var(--warning)' }}>−</span> : null)}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      <section className="glass stack" style={{ gap: 10 }}>
+        <div className="row between">
+          <h3 className="h-s" style={{ textTransform: 'capitalize' }}>{WEEKDAYS_LONG[dayIdx]}</h3>
+          <button className="chip chip-btn" onClick={() => setOutOpen(true)}><IconBeer size={14} /> {out ? 'Uitgaan gepland' : 'Uitgaan plannen'}</button>
+        </div>
+        <div className="row" style={{ gap: 18 }}>
+          <div><p className="faint small">kcal</p><p className="head" style={{ fontSize: 22, fontWeight: 750 }}>{r(m.kcal)} <span className="faint small">/ {r(n.target.kcal - cut)}</span></p></div>
+          <div><p className="faint small">eiwit</p><p className="head" style={{ fontSize: 22, fontWeight: 750 }}>{r(m.p)} g <span className="faint small">/ {r(n.target.protein)}</span></p></div>
+          <div><p className="faint small">kh · vet</p><p className="head" style={{ fontSize: 22, fontWeight: 750 }}>{r(m.c)} · {r(m.f)}</p></div>
+        </div>
+        {cut > 0 && <p className="info-box">Na het uitgaan: ± {r(cut)} kcal minder via iets kleinere porties (zie de labels). Je eiwit blijft gelijk en je slaat geen maaltijd over.</p>}
+        {out && <div className="stack" style={{ gap: 6 }}>
+          <p className="small muted">Verwacht: {Object.entries(out.actual ?? out.expected).filter(([, v]) => v).map(([k, v]) => `${v}× ${DRINK_LABEL[k as DrinkType].toLowerCase()}`).join(', ') || 'geen drankjes'} (± {r(drinksKcal(out.actual ?? out.expected))} kcal)</p>
+          <p className="eyebrow" style={{ marginTop: 4 }}>Checklist</p>
+          {OUT_CHECKLIST.map((c) => <p key={c} className="small">✓ {c}</p>)}
+        </div>}
+      </section>
+
+      {day.meals.map((meal, idx) => {
+        const recipe = RECIPE[meal.recipeId]
+        const mm = macrosOf(meal.ingredients)
+        const open = openMeal === idx
+        return (
+          <section key={idx} className="glass stack" style={{ gap: 10 }}>
+            <button onClick={() => setOpenMeal(open ? null : idx)} className="row between" style={{ background: 'none', border: 0, color: 'inherit', padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}>
+              <span className="stack" style={{ gap: 2 }}>
+                <span className="eyebrow">{MEAL_LABEL[meal.type]} · {recipe.minutes} min</span>
+                <span className="h-s">{recipe.name}</span>
+                <span className="faint small">{r(mm.kcal)} kcal · {r(mm.p)} g eiwit</span>
+              </span>
+              <span className="faint">{open ? '⌃' : '⌄'}</span>
+            </button>
+            <div className="stack" style={{ gap: 6 }}>
+              {meal.ingredients.map((i, k) => {
+                const f = FOOD[i.food]; const badge = cutBadge(i)
+                const amount = f.unit ? `${Math.round(i.g / f.unit.g)} ${Math.round(i.g / f.unit.g) === 1 ? f.unit.name : f.unit.plural}` : `${formatNumber(i.g)} ${i.food === 'melk' || i.food === 'sojadrink' ? 'ml' : 'g'}`
+                return (
+                  <div key={k} className="row between small" style={{ gap: 8 }}>
+                    <span style={{ flex: 1 }}>{f.name}{i.extra && <span className="chip" style={{ minHeight: 20, fontSize: 11, marginLeft: 6 }}>extra</span>}
+                      {i.replaced && <span className="faint"> (i.p.v. {i.replaced})</span>}{open && <span className="faint" style={{ display: 'block', fontSize: 12 }}>{f.jumbo}</span>}</span>
+                    {badge && <span className="chip" style={{ minHeight: 22, fontSize: 11, color: 'var(--warning)', borderColor: 'rgba(242,184,75,.4)' }}>{badge}</span>}
+                    <span className="muted" style={{ minWidth: 64, textAlign: 'right' }}>{amount}</span>
+                  </div>
+                )
+              })}
+            </div>
+            {open && <ol className="small muted" style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>{recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
+            <button className="btn btn-secondary btn-small" style={{ alignSelf: 'flex-start' }} onClick={() => setSwapFor(idx)}>Ander gerecht</button>
+          </section>
+        )
+      })}
+
+      <button className="btn btn-primary" onClick={() => { if (!snap) n.makeShopping(monday); setShopOpen(true) }}>Boodschappenlijst {weekOffset ? 'volgende week' : 'deze week'}</button>
+      <p className="faint small" style={{ textAlign: 'center' }}>Voedingswaarden: richtwaarden op basis van NEVO-online (RIVM). Producten: Jumbo-huismerk.</p>
+
+      <Sheet open={swapFor !== null} title="Ander gerecht" onClose={() => setSwapFor(null)}>
+        <p className="muted small">Alleen gerechten waarmee je dag binnen je doel blijft (±5% kcal, ±10 g eiwit).</p>
+        {options.length === 0 && <p className="muted">Geen ander gerecht past op dit moment binnen je doel.</p>}
+        {options.map((id) => (
+          <button key={id} className="option" onClick={() => { n.setSwap(date, swapFor!, id); setSwapFor(null) }}>
+            <span className="stack" style={{ gap: 2 }}>
+              <span style={{ fontWeight: 600 }}>{RECIPE[id].name}</span>
+              <span className="muted small">{RECIPE[id].minutes} min</span>
+            </span>
+          </button>
+        ))}
+      </Sheet>
+
+      <Sheet open={outOpen} title={`Uitgaan op ${WEEKDAYS_LONG[dayIdx]}`} onClose={() => setOutOpen(false)}>
+        <p className="muted small">Plan vooraf hoeveel je verwacht te drinken. De dagen erna worden een paar porties iets kleiner (max. ± 300 kcal per dag). Eiwit blijft gelijk.</p>
+        <DrinkCounter value={out?.actual ?? out?.expected ?? {}} onChange={(c) => n.setOut(date, out?.actual ? { ...out, actual: c } : { expected: c })} />
+        {out && <button className="btn btn-secondary btn-block" onClick={() => { n.setOut(date, null); setOutOpen(false) }}>Toch niet uitgaan</button>}
+        <button className="btn btn-primary btn-block" onClick={() => { if (!out) n.setOut(date, { expected: {} }); setOutOpen(false) }}>Klaar</button>
+      </Sheet>
+
+      <Sheet open={shopOpen} title="Boodschappenlijst" onClose={() => { setShopOpen(false); setCopied(false) }}>
+        {snap && <>
+          <p className="muted small">Week van {new Date(monday).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })} · gemaakt op {new Date(snap.createdAt).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'short' })}. Geplande uitgaansavonden zijn al meegerekend (kleinere porties).</p>
+          <div className="row" style={{ gap: 8 }}>
+            <button className="btn btn-primary btn-small" onClick={share}>Delen</button>
+            <button className="btn btn-secondary btn-small" onClick={() => n.makeShopping(monday)}>Opnieuw maken</button>
+          </div>
+          {copied && <p className="small" style={{ color: 'var(--success)' }}>Gekopieerd, plak hem in WhatsApp.</p>}
+          {snap.groups.map((g) => (
+            <div key={g.afdeling} className="stack" style={{ gap: 6 }}>
+              <p className="eyebrow" style={{ marginTop: 8 }}>{g.afdeling}</p>
+              {g.items.map((i) => {
+                const on = snap.checked.includes(i.food)
+                return (
+                  <button key={i.food} className="row" onClick={() => n.toggleChecked(monday, i.food)}
+                    style={{ background: 'none', border: 0, color: 'inherit', padding: '4px 0', textAlign: 'left', cursor: 'pointer', font: 'inherit', minHeight: 44, opacity: on ? 0.45 : 1 }}>
+                    <span className={`check ${on ? 'on' : ''}`} style={{ width: 26, height: 26 }}>{on && '✓'}</span>
+                    <span className="stack" style={{ gap: 0, flex: 1 }}>
+                      <span style={{ textDecoration: on ? 'line-through' : undefined }}>{i.product}</span>
+                    </span>
+                    <span className="muted small">{i.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          ))}
+        </>}
+      </Sheet>
+    </div>
+  )
+}
