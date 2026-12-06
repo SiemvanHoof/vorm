@@ -198,7 +198,7 @@ export interface DayContext { busy: boolean; breakfastMax: number }
 export const NORMAL_DAY: DayContext = { busy: false, breakfastMax: 5 }
 
 export function fitsBusyDay(r: Recipe, ctx: DayContext): boolean {
-  if (!ctx.busy) return true
+  if (!ctx.busy) return !r.busyOnly
   if (r.meal === 'ontbijt') return r.minutes <= ctx.breakfastMax || !!r.prep
   if (r.meal === 'lunch' || r.meal === 'tussendoor') return !!r.togo
   return true
@@ -209,7 +209,7 @@ export function candidatesFor(type: MealType, fl: FoodFilters, ctx: DayContext =
     .map((recipe) => ({ recipe, ings: prepareRecipe(recipe, fl) }))
     .filter((x): x is { recipe: Recipe; ings: MenuIngredient[] } => x.ings !== null)
   const busy = all.filter((x) => fitsBusyDay(x.recipe, ctx))
-  return busy.length ? busy : all // nooit een lege keuze
+  return busy.length ? busy : all.filter((x) => !x.recipe.busyOnly) // nooit een lege keuze
 }
 
 export function buildMeal(recipeId: string, fl: FoodFilters, kcal: number, protein: number): MenuMeal | null {
