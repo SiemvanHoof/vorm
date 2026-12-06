@@ -111,7 +111,7 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 | Wat | Status |
 |---|---|
 | Kruiden en smaakmakers als producten, ook in recepten en boodschappenlijst | [x] |
-| Afbeeldingen van alle producten: echte foto's (Wikimedia Commons, vrije licentie), tekening als reserve | [x] |
+| Afbeeldingen van alle producten: echte Jumbo-verpakkingen (Open Food Facts), anders Wikimedia Commons, anders tekening | [x] |
 | Productenoverzicht: alle producten visueel per categorie | [x] |
 | Afbeeldingen bij alle oefeningen | [x] |
 
