@@ -155,7 +155,7 @@ const SPICE_RULES: [RegExp, string, number][] = [
 ]
 
 /** Kruiden die bij een gerecht horen, ook als de bereiding ze niet noemt. */
-const SPICES_BY_RECIPE: Record<string, [string, number][]> = {
+export const SPICES_BY_RECIPE: Record<string, [string, number][]> = {
   'kip-rijst-broccoli': [['knoflook', 5], ['gember', 10]],
   bolognese: [['italiaanse-kruiden', 2.5], ['knoflook', 5], ['basilicum', 6]],
   'zalm-aardappel': [['citroen', 50], ['peterselie', 6]],
