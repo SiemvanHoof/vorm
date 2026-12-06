@@ -15,22 +15,22 @@ const T = (...p: (Pattern | [Pattern, number])[]): Slot[] => p.map((x) => (Array
 const TEMPLATES: Record<string, Slot[]> = {
   'Full body A': T('squat', 'borst_druk', 'rug_roeien', 'schouder_zij', 'ham_iso', 'biceps', 'triceps', 'kuiten', 'buik'),
   'Full body B': T('hinge', 'rug_verticaal', ['borst_druk', 1], 'schouder_druk', 'quads_iso', ['triceps', 1], ['biceps', 1], ['kuiten', 1]),
-  'Full body C': T(['squat', 1], ['borst_druk', 2], ['rug_roeien', 1], 'schouder_achter', 'billen', ['biceps', 2], ['triceps', 2], ['kuiten', 2], 'buik'),
+  'Full body C': T(['squat', 1], ['borst_druk', 2], ['rug_roeien', 1], 'schouder_achter', ['biceps', 2], ['triceps', 2], ['kuiten', 2], 'buik'),
   'Upper A': T('borst_druk', 'rug_roeien', 'schouder_druk', 'rug_verticaal', 'schouder_zij', 'biceps', 'triceps'),
   'Lower A': T('squat', 'hinge', 'quads_iso', 'ham_iso', 'kuiten', 'buik'),
   'Upper B': T('rug_verticaal', ['borst_druk', 1], ['rug_roeien', 1], 'borst_iso', ['schouder_zij', 1], 'schouder_achter', ['triceps', 1], ['biceps', 1]),
-  'Lower B': T(['hinge', 1], ['squat', 1], 'billen', ['ham_iso', 1], 'kuiten', 'buik'),
+  'Lower B': T(['hinge', 1], ['squat', 1], ['quads_iso', 1], ['ham_iso', 1], 'kuiten', 'buik'),
   Upper: T('borst_druk', 'rug_roeien', 'schouder_druk', 'rug_verticaal', 'schouder_zij', 'biceps', 'triceps'),
   Lower: T('squat', 'hinge', 'quads_iso', 'ham_iso', 'kuiten', 'buik'),
   Push: T(['borst_druk', 1], ['schouder_druk', 1], 'borst_iso', ['schouder_zij', 1], ['triceps', 1]),
   Pull: T(['rug_verticaal', 1], ['rug_roeien', 1], 'schouder_achter', ['biceps', 1], 'buik'),
-  Legs: T(['squat', 1], ['hinge', 1], 'billen', ['ham_iso', 1], 'kuiten'),
+  Legs: T(['squat', 1], ['hinge', 1], ['quads_iso', 1], ['ham_iso', 1], 'kuiten'),
   'Push A': T('borst_druk', 'schouder_druk', 'borst_iso', 'schouder_zij', 'triceps'),
   'Pull A': T('rug_verticaal', 'rug_roeien', 'schouder_achter', 'biceps', 'buik'),
   'Legs A': T('squat', 'hinge', 'quads_iso', 'ham_iso', 'kuiten'),
   'Push B': T(['borst_druk', 1], ['schouder_druk', 1], ['borst_iso', 1], ['schouder_zij', 1], ['triceps', 1]),
   'Pull B': T(['rug_roeien', 1], ['rug_verticaal', 1], ['schouder_achter', 1], ['biceps', 1], 'buik'),
-  'Legs B': T(['hinge', 1], ['squat', 1], 'billen', ['ham_iso', 1], 'kuiten', 'buik'),
+  'Legs B': T(['hinge', 1], ['squat', 1], ['quads_iso', 1], ['ham_iso', 1], 'kuiten', 'buik'),
 }
 
 export const isLegSession = (name: string) => /Lower|Legs/.test(name)
@@ -92,12 +92,15 @@ export function buildSessions(input: BuildInput): Session[] {
   const names = SPLITS[input.daysPerWeek] ?? SPLITS[3]
   const usedWeek = new Set<string>()
   const wantForearms = input.focus.includes('onderarmen')
+  const wantGlutes = input.focus.includes('billen')
 
   // 1. Oefeningen kiezen
   const raw = names.map((name) => {
     const used = new Set<string>()
     const slots = [...TEMPLATES[name]]
-    if (wantForearms && /Pull|Upper/.test(name)) slots.push({ pattern: 'onderarm' })
+    // Extra plekken alleen voor gekozen focus-spieren
+    if (wantForearms && /Pull|Upper|Full body/.test(name)) slots.push({ pattern: 'onderarm' })
+    if (wantGlutes && /Lower|Legs|Full body/.test(name)) slots.push({ pattern: 'billen' })
     const ex = slots.map((s) => {
       const e = pick(s.pattern, s.variant ?? 0, input.available, input.injured, new Set([...used, ...(s.pattern === 'buik' ? [] : usedWeek)]))
       if (e) { used.add(e.id); usedWeek.add(e.id) }
@@ -304,7 +307,9 @@ export function planFromProfileTraining(p: Profile, swaps: Record<string, string
     ...s,
     exercises: s.exercises.map((e, i) => {
       const swap = swaps[`${s.name}#${i}`]
-      return swap && EXERCISE_BY_ID[swap] ? { ...e, exerciseId: swap } : e
+      // Alleen toepassen als de wissel nog bij dezelfde spier hoort (sjablonen kunnen veranderen)
+      const ok = swap && EXERCISE_BY_ID[swap] && EXERCISE_BY_ID[swap].primary[0] === EXERCISE_BY_ID[e.exerciseId].primary[0]
+      return ok ? { ...e, exerciseId: swap } : e
     }),
   }))
   const outDays = p.outFrequency && p.outFrequency !== 'nooit' ? p.outDays : []

@@ -57,6 +57,26 @@ describe('sessies', () => {
   })
 })
 
+describe('focus', () => {
+  const pattern = (id: string) => EXERCISE_BY_ID[id].pattern
+  for (const days of [2, 3, 4, 5, 6]) {
+    it(`${days} dagen: geen aparte billen-oefening als billen geen focus is`, () => {
+      const s = buildSessions({ daysPerWeek: days, experience: 'beginner', focus: ['borst', 'biceps'], available: gym, injured: [] })
+      expect(s.flatMap((x) => x.exercises).some((e) => pattern(e.exerciseId) === 'billen')).toBe(false)
+    })
+    it(`${days} dagen: onderarmen als focus → eigen oefeningen in ≥ 2 sessies en weekdoel gehaald`, () => {
+      const s = buildSessions({ daysPerWeek: days, experience: 'beginner', focus: ['onderarmen'], available: gym, injured: [] })
+      const withForearm = s.filter((x) => x.exercises.some((e) => pattern(e.exerciseId) === 'onderarm')).length
+      expect(withForearm).toBeGreaterThanOrEqual(Math.min(2, days))
+      expect(weeklyVolume(s).onderarmen ?? 0).toBeGreaterThanOrEqual(weeklySetTarget('beginner', true))
+    })
+    it(`${days} dagen: billen als focus → eigen billen-oefeningen`, () => {
+      const s = buildSessions({ daysPerWeek: days, experience: 'beginner', focus: ['billen'], available: gym, injured: [] })
+      expect(s.flatMap((x) => x.exercises).some((e) => pattern(e.exerciseId) === 'billen')).toBe(true)
+    })
+  }
+})
+
 describe('weekschema', () => {
   // Voetbal di + do, wedstrijd za, uitgaan za
   const sports = { ...noSports, voetbaltraining: [1, 3] as Weekday[], voetbalwedstrijd: [5] as Weekday[] }
