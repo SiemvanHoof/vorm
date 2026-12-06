@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { BodyFatArt } from '../components/BodyFatArt'
-import { ChipInput, DayPicker, MultiChips, NumberField, Options, Stepper } from '../components/form'
+import { DayPicker, MultiChips, NumberField, Options, Stepper } from '../components/form'
+import { DislikePicker } from '../components/DislikePicker'
 import { setSetting } from '../db'
 import {
   BODY_FAT_RANGES, MAX_AGE, MIN_AGE, WEEKDAYS_LONG, bmi, deficitAllowed, inRange,
@@ -24,11 +25,6 @@ const EQUIPMENT = ['Dumbbells', 'Halterstang + rek', 'Bank', 'Optrekstang', 'Ela
 const INJURIES = ['Geen', 'Schouder', 'Elleboog', 'Pols', 'Nek', 'Onderrug', 'Heup', 'Knie', 'Enkel']
 const DRINKS = ['Bier', 'Wijn', 'Mixdrankjes', 'Shotjes']
 const ALLERGIES = ['Geen', 'Pinda', 'Noten', 'Gluten', 'Lactose', 'Melk (koemelkeiwit)', 'Ei', 'Soja', 'Vis', 'Schaaldieren', 'Sesam', 'Selderij', 'Mosterd']
-const DISLIKE_SUGGESTIONS = [
-  'broccoli', 'spinazie', 'spruitjes', 'champignons', 'paprika', 'ui', 'tomaat', 'komkommer', 'bloemkool', 'courgette',
-  'kwark', 'skyr', 'cottage cheese', 'tonijn', 'zalm', 'kip', 'eieren', 'linzen', 'kikkererwten', 'bonen',
-  'tofu', 'havermout', 'zilvervliesrijst', 'volkorenpasta', 'zoete aardappel', 'avocado', 'pindakaas', 'banaan', 'olijven', 'koriander',
-]
 const SPORTS: { type: SportType; label: string }[] = [
   { type: 'voetbaltraining', label: 'Voetbaltraining' },
   { type: 'voetbalwedstrijd', label: 'Voetbalwedstrijd' },
@@ -202,8 +198,8 @@ const STEPS: Step[] = [
   },
   {
     id: 'dislikes', title: 'Wat lust je niet?',
-    help: 'Dit komt nooit in je menu. Typ zelf iets of tik op een suggestie. Tik op een gekozen item om het weer weg te halen.',
-    render: (p, set) => <ChipInput value={p.dislikes} onChange={(v) => set('dislikes', v)} suggestions={DISLIKE_SUGGESTIONS} placeholder="Bijv. vis" />,
+    help: 'Vink aan wat je niet lust. Het komt nooit in je menu: de app kiest automatisch iets vergelijkbaars. Later aan te passen onder Profiel.',
+    render: (p, set) => <DislikePicker value={p.dislikes} onChange={(v) => set('dislikes', v)} />,
   },
   {
     id: 'allergies', title: 'Heb je allergieën?',

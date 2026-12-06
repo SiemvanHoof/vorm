@@ -2,10 +2,13 @@ import { useRef, useState } from 'react'
 import { exportAll, importAll } from '../db'
 import { IconDownload, IconUpload } from '../components/Icons'
 import { ScreenHeader } from '../components/ui'
+import { DislikePicker } from '../components/DislikePicker'
+import { Sheet } from '../components/Sheet'
 import type { Profile } from '../logic/profile'
 import { formatNumber } from '../logic/format'
 
-export function Profiel({ profile, onRedo, onReset }: { profile: Profile | null; onRedo: () => void; onReset: () => void }) {
+export function Profiel({ profile, onRedo, onReset, onChange }: { profile: Profile | null; onRedo: () => void; onReset: () => void; onChange: (p: Profile) => void }) {
+  const [dislikeOpen, setDislikeOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
 
@@ -48,6 +51,19 @@ export function Profiel({ profile, onRedo, onReset }: { profile: Profile | null;
         <p className="muted small">Alles blijft op je eigen telefoon, er is geen account.</p>
         <button className="btn btn-secondary btn-small" onClick={onRedo}>{profile ? 'Antwoorden aanpassen' : 'Vragenlijst invullen'}</button>
       </section>
+
+      {profile && (
+        <section className="glass stack" style={{ gap: 10 }}>
+          <h2 className="h-s">Lust ik niet</h2>
+          <p className="muted small">{profile.dislikes.length ? profile.dislikes.join(', ') : 'Nog niks gekozen.'}</p>
+          <button className="btn btn-secondary btn-small" style={{ alignSelf: 'flex-start' }} onClick={() => setDislikeOpen(true)}>Lijst aanpassen</button>
+          <Sheet open={dislikeOpen} title="Lust ik niet" onClose={() => setDislikeOpen(false)}>
+            <p className="muted small">Vink aan wat je niet lust. Je weekmenu past zich meteen aan.</p>
+            <DislikePicker value={profile.dislikes} onChange={(v) => onChange({ ...profile, dislikes: v })} />
+            <button className="btn btn-primary btn-block" onClick={() => setDislikeOpen(false)}>Klaar</button>
+          </Sheet>
+        </section>
+      )}
 
       <section className="glass stack" style={{ gap: 12 }}>
         <h2 className="h-s">Back-up</h2>

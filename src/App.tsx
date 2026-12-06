@@ -90,6 +90,7 @@ export default function App() {
             {tab === 'train' && <Train profile={profile} plan={plan} onSwap={swap} />}
             {tab === 'stats' && <Stats />}
             {tab === 'profiel' && <Profiel profile={profile} onRedo={() => startQuestionnaire(true)}
+              onChange={(p) => { setProfile(p); setSetting('profile', p) }}
               onReset={async () => { await setSetting('welcomed', false); setMode('welcome') }} />}
           </main>
           <TabBar active={tab} onChange={go} />
