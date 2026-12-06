@@ -42,6 +42,12 @@ export interface Profile {
   mealsPerDay: number
   cookingLevel: CookingLevel | null
   budget: Budget | null
+  /** Dagen met school (0 = maandag) */
+  schoolDays?: Weekday[]
+  /** Dagen met werk */
+  workDays?: Weekday[]
+  /** Max. minuten voor ontbijt op school-/werkdagen */
+  busyBreakfastMax?: number
   completedAt?: string
 }
 
@@ -60,6 +66,7 @@ export function emptyProfile(): Profile {
     injuries: [], injuryNote: '', sleepHours: 7.5,
     outFrequency: null, outDays: [], outDrinks: 4, outDrinkTypes: [],
     dislikes: [], allergies: [], diet: 'geen', mealsPerDay: 4, cookingLevel: null, budget: null,
+    schoolDays: [], workDays: [], busyBreakfastMax: 5,
   }
 }
 
@@ -105,4 +112,9 @@ export function parseDecimal(input: string): number | null {
 
 export function inRange(v: number | null, min: number, max: number): boolean {
   return v !== null && v >= min && v <= max
+}
+
+/** Drukke dag = school of werk: snel ontbijt, lunch en tussendoor om mee te nemen. */
+export function isBusyDay(p: Pick<Profile, 'schoolDays' | 'workDays'>, day: Weekday): boolean {
+  return (p.schoolDays ?? []).includes(day) || (p.workDays ?? []).includes(day)
 }
