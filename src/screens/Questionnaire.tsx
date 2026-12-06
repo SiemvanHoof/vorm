@@ -156,6 +156,26 @@ const STEPS: Step[] = [
     </div>,
   },
   {
+    id: 'schoolwork', title: 'Wanneer heb je school of werk?',
+    help: 'Op die dagen krijg je een snel ontbijt en een lunch en tussendoortjes die je makkelijk meeneemt. Geen school of werk? Ga gewoon door.',
+    render: (p, set) => <div className="stack" style={{ gap: 14 }}>
+      <div className="glass stack" style={{ gap: 10, padding: 14 }}>
+        <span style={{ fontWeight: 600 }}>School</span>
+        <DayPicker value={p.schoolDays ?? []} onChange={(v) => set('schoolDays', v)} />
+      </div>
+      <div className="glass stack" style={{ gap: 10, padding: 14 }}>
+        <span style={{ fontWeight: 600 }}>Werk</span>
+        <DayPicker value={p.workDays ?? []} onChange={(v) => set('workDays', v)} />
+      </div>
+      <p className="h-s" style={{ marginTop: 4 }}>Hoeveel tijd heb je dan 's ochtends voor je ontbijt?</p>
+      <Options value={p.busyBreakfastMax ?? 5} onChange={(v) => set('busyBreakfastMax', v)} options={[
+        { value: 2, label: 'Bijna geen (± 2 min)', desc: 'Pakken en gaan, of de avond ervoor klaarzetten' },
+        { value: 5, label: 'Even (± 5 min)', desc: 'Snel iets in een kom of op brood' },
+        { value: 10, label: 'Rustig (± 10 min)', desc: 'Ook een eitje bakken lukt' },
+      ]} />
+    </div>,
+  },
+  {
     id: 'injuries', title: 'Heb je blessures of pijntjes?',
     help: 'De app kiest dan oefeningen die die plek ontzien. Bij echte pijn: eerst naar een fysio.',
     valid: (p) => p.injuries.length > 0,
@@ -246,6 +266,7 @@ function Summary({ p }: { p: Profile }) {
     ['Focus', p.focus.join(', ')],
     ['Training', `${p.daysPerWeek}× per week · ${p.minutesPerSession} min · ${p.location === 'gym' ? 'sportschool' : 'thuis'} · ${p.experience}`],
     ['Andere sporten', sportsTxt],
+    ['School / werk', [(p.schoolDays ?? []).length ? `school: ${(p.schoolDays ?? []).map((d) => WEEKDAYS_LONG[d]).join(', ')}` : '', (p.workDays ?? []).length ? `werk: ${(p.workDays ?? []).map((d) => WEEKDAYS_LONG[d]).join(', ')}` : ''].filter(Boolean).join(' · ') || 'Geen'],
     ['Blessures', p.injuries.join(', ')],
     ['Slaap', `${formatNumber(p.sleepHours, p.sleepHours % 1 ? 1 : 0)} uur`],
     ['Uitgaan', p.outFrequency === 'nooit' ? 'Bijna nooit' : `${p.outDays.map((d) => WEEKDAYS_LONG[d]).join(', ')} · ~${p.outDrinks} drankjes (${p.outDrinkTypes.join(', ').toLowerCase()})`],
