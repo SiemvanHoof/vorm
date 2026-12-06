@@ -7,11 +7,11 @@
 
 export type Afdeling =
   | 'Groente & fruit' | 'Vlees, kip & vis' | 'Zuivel & eieren' | 'Kaas & vleeswaren' | 'Brood & ontbijt'
-  | 'Pasta, rijst & wereldkeuken' | 'Conserven & sauzen' | 'Diepvries' | 'Noten & snacks' | 'Olie & smaakmakers' | 'Vega & plantaardig'
+  | 'Pasta, rijst & wereldkeuken' | 'Conserven & sauzen' | 'Diepvries' | 'Noten & snacks' | 'Olie & smaakmakers' | 'Vega & plantaardig' | 'Kruiden & specerijen'
 
 export const AFDELING_ORDER: Afdeling[] = [
   'Groente & fruit', 'Vlees, kip & vis', 'Vega & plantaardig', 'Zuivel & eieren', 'Kaas & vleeswaren', 'Brood & ontbijt',
-  'Pasta, rijst & wereldkeuken', 'Conserven & sauzen', 'Diepvries', 'Noten & snacks', 'Olie & smaakmakers',
+  'Pasta, rijst & wereldkeuken', 'Conserven & sauzen', 'Diepvries', 'Noten & snacks', 'Olie & smaakmakers', 'Kruiden & specerijen',
 ]
 
 export type Allergen = 'Pinda' | 'Noten' | 'Gluten' | 'Lactose' | 'Melk (koemelkeiwit)' | 'Ei' | 'Soja' | 'Vis' | 'Schaaldieren' | 'Sesam' | 'Selderij' | 'Mosterd'
@@ -20,7 +20,7 @@ export type FoodTag = 'vlees' | 'varken' | 'vis' | 'zuivel' | 'ei'
 
 export type SwapGroup =
   | 'groente' | 'fruit' | 'zuivel-eiwit' | 'wit-vlees' | 'rood-vlees' | 'vis' | 'vega-eiwit' | 'peulvrucht'
-  | 'graan' | 'knol' | 'brood' | 'vet' | 'noten' | 'kaas' | 'beleg' | 'melk' | 'smaak' | 'ei'
+  | 'graan' | 'knol' | 'brood' | 'vet' | 'noten' | 'kaas' | 'beleg' | 'melk' | 'smaak' | 'ei' | 'kruid' | 'vers-kruid'
 
 export interface Food {
   id: string
@@ -37,6 +37,10 @@ export interface Food {
   group: SwapGroup
   /** Woorden waarop 'niet lusten' matcht */
   keywords: string[]
+  /** Staat meestal in de voorraadkast (niet elke week kopen) */
+  pantry?: boolean
+  /** Weergave in recepten, bijv. 1 tl = 2,5 g */
+  measure?: { name: string; plural: string; g: number }
 }
 
 type R = [id: string, name: string, jumbo: string, afd: Afdeling, kcal: number, p: number, c: number, f: number, group: SwapGroup, allergens: Allergen[], tags: FoodTag[], keywords: string[], extra?: Partial<Food>]
