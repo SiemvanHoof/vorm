@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { AFDELING_ORDER, FOOD, FOODS, type Afdeling } from '../data/foods'
 import { RECIPES } from '../data/recipes'
-import { ProductPhoto } from '../components/ProductPhoto'
-import { usePhotoProgress, usePhotos } from '../state/photos'
+import { ProductArt } from '../components/ProductArt'
 import { Sheet } from '../components/Sheet'
 import { formatNumber } from '../logic/format'
 import { isDisliked } from '../logic/menu'
@@ -30,20 +29,10 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
   })).filter((g) => g.items.length)
 
   const f = open ? FOOD[open] : null
-  const photos = usePhotos()
-  const progress = usePhotoProgress()
-  const credit = f ? photos[f.id] : undefined
   const disliked = f ? isDisliked(f, dislikes) : false
 
   return (
     <div className="stack" style={{ gap: 14 }}>
-      {progress.running && (
-        <div className="glass stack" style={{ gap: 8, padding: 12 }}>
-          <p className="small">Foto's van echte producten ophalen… {progress.done} van {progress.total}</p>
-          <div className="progress"><span style={{ width: `${(progress.done / progress.total) * 100}%` }} /></div>
-          <p className="faint" style={{ fontSize: 11 }}>Dit gebeurt één keer en gaat door zolang de app open is. Daarna staan ze op je telefoon.</p>
-        </div>
-      )}
       <input className="text-input" placeholder={`Zoek in ${FOODS.length} producten…`} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="hscroll" style={{ gap: 8 }}>
         {(['alle', ...AFDELING_ORDER] as const).map((a) => (
@@ -59,7 +48,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
           <div className="product-grid">
             {g.items.map((p) => (
               <button key={p.id} className="product-tile" onClick={() => setOpen(p.id)}>
-                <ProductPhoto food={p.id} fill />
+                <div className="product-art-fill"><ProductArt food={p.id} fluid /></div>
                 <span className="small" style={{ lineHeight: 1.2, opacity: isDisliked(p, dislikes) ? 0.45 : 1, textDecoration: isDisliked(p, dislikes) ? 'line-through' : undefined }}>{cap(p.name)}</span>
               </button>
             ))}
@@ -70,8 +59,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
 
       <Sheet open={!!f} title={f ? cap(f.name) : ''} onClose={() => setOpen(null)}>
         {f && <>
-          <div style={{ display: 'grid', placeItems: 'center' }}><div style={{ width: 'min(260px, 75vw)' }}><ProductPhoto food={f.id} fill /></div></div>
-          {credit && <p className="faint" style={{ textAlign: 'center', fontSize: 11, marginTop: -6 }}>Foto: {credit.artist} · <a href={credit.page} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{credit.license}, {credit.source === 'off' ? 'Open Food Facts' : 'Wikimedia Commons'}</a></p>}
+          <div style={{ display: 'grid', placeItems: 'center' }}><div className="product-art-fill" style={{ width: 'min(240px, 70vw)' }}><ProductArt food={f.id} fluid /></div></div>
           <p className="muted" style={{ textAlign: 'center' }}>{f.jumbo}</p>
           <div className="glass" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, padding: 14, textAlign: 'center' }}>
             {[['kcal', f.kcal], ['eiwit', f.p], ['koolh.', f.c], ['vet', f.f]].map(([l, v]) => (
