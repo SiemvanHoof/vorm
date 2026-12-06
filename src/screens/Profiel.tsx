@@ -83,7 +83,7 @@ export function Profiel({ profile, onRedo, onReset, onChange }: { profile: Profi
 
       <section className="glass stack" style={{ gap: 10 }}>
         <h2 className="h-s">Fotoverantwoording</h2>
-        <p className="muted small">Productfoto's komen van Wikimedia Commons, met een vrije licentie. {Object.keys(photos).length ? `${Object.keys(photos).length} foto's geladen.` : 'Ze worden geladen zodra je online bent.'}</p>
+        <p className="muted small">Productfoto's komen van Open Food Facts (echte verpakkingen) en Wikimedia Commons, allemaal met een vrije licentie. {Object.keys(photos).length ? `${Object.keys(photos).length} foto's geladen.` : 'Ze worden geladen zodra je online bent.'}</p>
         <button className="btn btn-secondary btn-small" style={{ alignSelf: 'flex-start' }} onClick={() => setCreditsOpen(true)}>Bekijk makers en licenties</button>
         <Sheet open={creditsOpen} title="Fotoverantwoording" onClose={() => setCreditsOpen(false)}>
           {Object.entries(photos).sort(([a], [b]) => (FOOD[a]?.name ?? a).localeCompare(FOOD[b]?.name ?? b)).map(([id, p]) => (

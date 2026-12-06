@@ -71,7 +71,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
       <Sheet open={!!f} title={f ? cap(f.name) : ''} onClose={() => setOpen(null)}>
         {f && <>
           <div style={{ display: 'grid', placeItems: 'center' }}><div style={{ width: 'min(260px, 75vw)' }}><ProductPhoto food={f.id} fill /></div></div>
-          {credit && <p className="faint" style={{ textAlign: 'center', fontSize: 11, marginTop: -6 }}>Foto: {credit.artist} · <a href={credit.page} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{credit.license}, Wikimedia Commons</a></p>}
+          {credit && <p className="faint" style={{ textAlign: 'center', fontSize: 11, marginTop: -6 }}>Foto: {credit.artist} · <a href={credit.page} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{credit.license}, {credit.source === 'off' ? 'Open Food Facts' : 'Wikimedia Commons'}</a></p>}
           <p className="muted" style={{ textAlign: 'center' }}>{f.jumbo}</p>
           <div className="glass" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, padding: 14, textAlign: 'center' }}>
             {[['kcal', f.kcal], ['eiwit', f.p], ['koolh.', f.c], ['vet', f.f]].map(([l, v]) => (
