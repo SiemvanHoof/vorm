@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { AFDELING_ORDER, FOOD, FOODS, type Afdeling } from '../data/foods'
 import { RECIPES } from '../data/recipes'
-import { ProductArt } from '../components/ProductArt'
+import { ProductPhoto } from '../components/ProductPhoto'
+import { usePhotos } from '../state/photos'
 import { Sheet } from '../components/Sheet'
 import { formatNumber } from '../logic/format'
 import { isDisliked } from '../logic/menu'
@@ -29,6 +30,8 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
   })).filter((g) => g.items.length)
 
   const f = open ? FOOD[open] : null
+  const photos = usePhotos()
+  const credit = f ? photos[f.id] : undefined
   const disliked = f ? isDisliked(f, dislikes) : false
 
   return (
@@ -48,7 +51,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
           <div className="product-grid">
             {g.items.map((p) => (
               <button key={p.id} className="product-tile" onClick={() => setOpen(p.id)}>
-                <ProductArt food={p.id} size={72} />
+                <ProductPhoto food={p.id} size={72} />
                 <span className="small" style={{ lineHeight: 1.2, opacity: isDisliked(p, dislikes) ? 0.45 : 1, textDecoration: isDisliked(p, dislikes) ? 'line-through' : undefined }}>{cap(p.name)}</span>
               </button>
             ))}
@@ -59,7 +62,8 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
 
       <Sheet open={!!f} title={f ? cap(f.name) : ''} onClose={() => setOpen(null)}>
         {f && <>
-          <div style={{ display: 'grid', placeItems: 'center' }}><ProductArt food={f.id} size={140} rounded={0.22} /></div>
+          <div style={{ display: 'grid', placeItems: 'center' }}><ProductPhoto food={f.id} size={180} rounded={0.12} /></div>
+          {credit && <p className="faint" style={{ textAlign: 'center', fontSize: 11, marginTop: -6 }}>Foto: {credit.artist} · <a href={credit.page} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{credit.license}, Wikimedia Commons</a></p>}
           <p className="muted" style={{ textAlign: 'center' }}>{f.jumbo}</p>
           <div className="glass" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, padding: 14, textAlign: 'center' }}>
             {[['kcal', f.kcal], ['eiwit', f.p], ['koolh.', f.c], ['vet', f.f]].map(([l, v]) => (
