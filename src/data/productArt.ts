@@ -164,5 +164,10 @@ export const ART: Record<string, Art> = {
   'upfront-rijstpudding': { kind: 'bag', color: '#f5f0e6', accent: '#d8b050', label: 'PUDDING', tile: Y },
   'upfront-reep': { kind: 'bar', color: '#3a2a24', accent: '#e8c070', label: 'EIWIT', tile: N },
   'upfront-reep-vegan': { kind: 'bar', color: '#e8d8b0', accent: '#5a8a3a', label: 'EIWIT', tile: G },
+  'upfront-chiapudding': { kind: 'bag', color: '#f2b23a', accent: '#5a8a3a', label: 'CHIA', tile: Y },
+  'upfront-baked-oats': { kind: 'bag', color: '#f2d24a', accent: '#5a3a2a', label: 'BAKED', tile: Y },
+  'upfront-milkshake': { kind: 'bottle', color: '#f2ede4', accent: '#c8402a', label: 'SHAKE', tile: N },
+  'upfront-reep-pinda': { kind: 'bar', color: '#b8783a', accent: '#f2e2c0', label: 'EIWIT', tile: N },
+  'upfront-jerky': { kind: 'bag', color: '#3a2420', accent: '#c8402a', label: 'JERKY', tile: R },
   bouillon: { kind: 'cube', color: '#c8901e', accent: '#3f9a3a', label: 'BOUILLON', tile: Y },
 }
