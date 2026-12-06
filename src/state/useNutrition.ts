@@ -53,9 +53,15 @@ export function useNutrition(profile: Profile | null) {
     return { base, days: base.map((d) => applyCut(d, cuts[d.date] ?? 0)) }
   }, [target, filters, slots, swaps, cuts])
 
-  const setSwap = (date: string, idx: number, recipeId: string) => {
-    const next = { ...swaps, [`${date}#${idx}`]: recipeId }
+  const [menuChangedAt, setMenuChangedAt] = useState(0)
+  useEffect(() => { getSetting('menuChangedAt', 0).then(setMenuChangedAt) }, [])
+
+  /** Wissel één gerecht. De andere gerechten van die dag blijven staan; alleen hun porties passen zich aan. */
+  const setSwap = (day: MenuDay, idx: number, recipeId: string) => {
+    const next = { ...swaps }
+    day.meals.forEach((m, i) => { next[`${day.date}#${i}`] = i === idx ? recipeId : m.recipeId })
     setSwaps(next); setSetting('mealSwaps', next)
+    const t = Date.now(); setMenuChangedAt(t); setSetting('menuChangedAt', t)
   }
 
   const setOut = (date: string, entry: { expected: Counts; actual?: Counts } | null) => {
@@ -79,7 +85,7 @@ export function useNutrition(profile: Profile | null) {
   }
 
   return {
-    ready, energy, target, slots, filters, outPlan, cuts, shopping,
+    ready, energy, target, menuChangedAt, slots, filters, outPlan, cuts, shopping,
     week, seedWeek, setSwap, setOut, makeShopping, toggleChecked,
     thisMonday: mondayOf(new Date()), nextMonday: addDays(mondayOf(new Date()), 7),
   }

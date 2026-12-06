@@ -143,10 +143,10 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
       <p className="faint small" style={{ textAlign: 'center' }}>Voedingswaarden: richtwaarden op basis van NEVO-online (RIVM). Producten: Jumbo-huismerk.</p>
 
       <Sheet open={swapFor !== null} title="Ander gerecht" onClose={() => setSwapFor(null)}>
-        <p className="muted small">Alleen gerechten waarmee je dag binnen je doel blijft (±5% kcal, ±10 g eiwit).</p>
+        <p className="muted small">Alleen gerechten waarmee je dag binnen je doel blijft (±5% kcal, ±10 g eiwit). De andere gerechten van vandaag blijven staan; hun porties passen zich automatisch aan.</p>
         {options.length === 0 && <p className="muted">Geen ander gerecht past op dit moment binnen je doel.</p>}
         {options.map((id) => (
-          <button key={id} className="option" onClick={() => { n.setSwap(date, swapFor!, id); setSwapFor(null) }}>
+          <button key={id} className="option" onClick={() => { n.setSwap(base, swapFor!, id); setSwapFor(null) }}>
             <span className="stack" style={{ gap: 2 }}>
               <span style={{ fontWeight: 600 }}>{RECIPE[id].name}</span>
               <span className="muted small">{RECIPE[id].minutes} min</span>
@@ -165,6 +165,7 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
       <Sheet open={shopOpen} title="Boodschappenlijst" onClose={() => { setShopOpen(false); setCopied(false) }}>
         {snap && <>
           <p className="muted small">Week van {new Date(monday).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })} · gemaakt op {new Date(snap.createdAt).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'short' })}. Geplande uitgaansavonden zijn al meegerekend (kleinere porties).</p>
+          {n.menuChangedAt > snap.createdAt && <p className="info-box">Je hebt na het maken van deze lijst gerechten gewisseld. Tik op 'Opnieuw maken' als de boodschappen nog niet gedaan zijn.</p>}
           <div className="row" style={{ gap: 8 }}>
             <button className="btn btn-primary btn-small" onClick={share}>Delen</button>
             <button className="btn btn-secondary btn-small" onClick={() => n.makeShopping(monday)}>Opnieuw maken</button>

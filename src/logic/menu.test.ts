@@ -68,6 +68,18 @@ describe('filters', () => {
 })
 
 describe("'Ander gerecht'", () => {
+  it('na wisselen: andere gerechten blijven, porties passen zich aan, dag blijft binnen de marge', () => {
+    const t = { kcal: 2800, protein: 150 }
+    const slots = mealSlots(4)
+    const day = buildWeek(monday, slots, t, none)[2]
+    const newId = swapOptions(day, 3, slots, t, none)[0]
+    const fixed: Record<string, string> = {}
+    day.meals.forEach((m, i) => { fixed[`${day.date}#${i}`] = i === 3 ? newId : m.recipeId })
+    const after = buildWeek(monday, slots, t, none, fixed)[2]
+    expect(after.meals.map((m) => m.recipeId)).toEqual(day.meals.map((m, i) => (i === 3 ? newId : m.recipeId)))
+    expect(withinMargin(after, t)).toBe(true)
+  })
+
   it('alle opties houden de dag binnen de marge', () => {
     const t = { kcal: 3000, protein: 150 }
     const slots = mealSlots(4)
