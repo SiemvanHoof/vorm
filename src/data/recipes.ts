@@ -133,4 +133,34 @@ export const RECIPES: Recipe[] = [
 
 RECIPES.push(...EXTRA_RECIPES)
 
+/** Kruiden die in de bereiding genoemd worden, met een gangbare hoeveelheid (gram). */
+const SPICE_RULES: [RegExp, string, number][] = [
+  [/paprikapoeder/i, 'paprikapoeder', 2.5],
+  [/komijn/i, 'komijn', 2.5],
+  [/kerrie|curry|tikka/i, 'kerrie', 5],
+  [/kaneel/i, 'kaneel', 2.5],
+  [/kurkuma/i, 'kurkuma', 1],
+  [/chilipoeder/i, 'chilipoeder', 2.5],
+  [/italiaanse kruiden/i, 'italiaanse-kruiden', 2.5],
+  [/provençaalse kruiden|provencaalse kruiden/i, 'provencaalse-kruiden', 2.5],
+  [/nasikruiden|bamikruiden/i, 'nasikruiden', 5],
+  [/mexicaanse kruiden|taco-kruiden|tacokruiden/i, 'mexicaanse-kruiden', 7.5],
+  [/bouillon/i, 'bouillon', 10],
+  [/knoflook/i, 'knoflook', 5],
+  [/gember/i, 'gember', 10],
+  [/citroen|limoen/i, 'citroen', 50],
+  [/munt/i, 'munt', 6],
+  [/bieslook/i, 'bieslook', 6],
+  [/peper/i, 'peper', 0.5],
+]
+
+function addSpices(r: Recipe): Recipe {
+  const text = r.steps.join(' ')
+  const have = new Set(r.ingredients.map((i) => i.food))
+  const extra = SPICE_RULES.filter(([re, food]) => re.test(text) && !have.has(food))
+    .map(([, food, g]) => ({ food, g, role: 'x' as Role }))
+  return extra.length ? { ...r, ingredients: [...r.ingredients, ...extra] } : r
+}
+RECIPES.splice(0, RECIPES.length, ...RECIPES.map(addSpices))
+
 export const RECIPE: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]))
