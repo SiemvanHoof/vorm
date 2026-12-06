@@ -1,0 +1,25 @@
+import type { SVGProps } from 'react'
+
+type P = SVGProps<SVGSVGElement> & { size?: number }
+
+function Base({ size = 24, children, ...rest }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden {...rest}>
+      {children}
+    </svg>
+  )
+}
+
+export const IconHome = (p: P) => <Base {...p}><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></Base>
+export const IconPlan = (p: P) => <Base {...p}><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M3 9h18M8 2v4M16 2v4" /></Base>
+export const IconTrain = (p: P) => <Base {...p}><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11" /></Base>
+export const IconStats = (p: P) => <Base {...p}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></Base>
+export const IconUser = (p: P) => <Base {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></Base>
+export const IconCheck = (p: P) => <Base {...p} strokeWidth={3}><path d="m5 12.5 4.5 4.5L19 7.5" /></Base>
+export const IconArrowUp = (p: P) => <Base {...p}><path d="M12 19V5M6 11l6-6 6 6" /></Base>
+export const IconArrowDown = (p: P) => <Base {...p}><path d="M12 5v14M6 13l6 6 6-6" /></Base>
+export const IconFlag = (p: P) => <Base {...p}><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></Base>
+export const IconDownload = (p: P) => <Base {...p}><path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></Base>
+export const IconUpload = (p: P) => <Base {...p}><path d="M12 21V9M7 14l5-5 5 5M4 3h16" /></Base>
+export const IconBeer = (p: P) => <Base {...p}><path d="M6 8h10v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 3-4c1 0 1.5.5 2 1 .5-.5 1.5-1 2.5-1A2.5 2.5 0 0 1 16 8" /></Base>
