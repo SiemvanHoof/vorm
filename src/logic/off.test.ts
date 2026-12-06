@@ -28,3 +28,17 @@ describe('Open Food Facts', () => {
     expect(pickOffProduct({}, 'Broccoli')).toBeNull()
   })
 })
+
+describe('searchOff bij fouten', () => {
+  it('netwerkfout → undefined (opnieuw proberen), niets gevonden → null', async () => {
+    const { searchOff } = await import('./off')
+    const orig = globalThis.fetch
+    globalThis.fetch = (() => Promise.reject(new Error('offline'))) as typeof fetch
+    expect(await searchOff('Jumbo Broccoli')).toBeUndefined()
+    globalThis.fetch = (() => Promise.resolve(new Response('{}', { status: 503 }))) as typeof fetch
+    expect(await searchOff('Jumbo Broccoli')).toBeUndefined()
+    globalThis.fetch = (() => Promise.resolve(new Response(JSON.stringify({ products: [] })))) as typeof fetch
+    expect(await searchOff('Jumbo Broccoli')).toBeNull()
+    globalThis.fetch = orig
+  })
+})
