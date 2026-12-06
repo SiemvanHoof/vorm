@@ -2,7 +2,7 @@
 export type ArtKind =
   | 'carton' | 'cup' | 'jar' | 'spice' | 'bag' | 'can' | 'bottle' | 'tray' | 'bread' | 'slice' | 'flat' | 'bun' | 'egg'
   | 'cheese' | 'block' | 'round' | 'pear' | 'banana' | 'tree' | 'leafy' | 'herb' | 'long' | 'pepper' | 'onion' | 'mushroom'
-  | 'potato' | 'berries' | 'avocado' | 'nuts' | 'shrimp' | 'cube' | 'stack' | 'garlic' | 'lemon' | 'pumpkin'
+  | 'potato' | 'berries' | 'avocado' | 'nuts' | 'shrimp' | 'cube' | 'stack' | 'garlic' | 'lemon' | 'pumpkin' | 'bar'
 
 export interface Art {
   kind: ArtKind
@@ -157,5 +157,12 @@ export const ART: Record<string, Art> = {
   'provencaalse-kruiden': { kind: 'spice', color: '#6a8a3a', label: 'PROVENCE', tile: G },
   nasikruiden: { kind: 'spice', color: '#b8602a', label: 'NASI', tile: N },
   'mexicaanse-kruiden': { kind: 'spice', color: '#c84a1e', label: 'TACO', tile: R },
+  // Upfront
+  'upfront-oats': { kind: 'bag', color: '#f2ede4', accent: '#c8402a', label: 'OATS', tile: N },
+  'upfront-oats-choco': { kind: 'bag', color: '#5a3a2a', accent: '#f2ede4', label: 'OATS', tile: N },
+  'upfront-granola': { kind: 'bag', color: '#e8d8b8', accent: '#3a6a3a', label: 'GRANOLA', tile: Y },
+  'upfront-rijstpudding': { kind: 'bag', color: '#f5f0e6', accent: '#d8b050', label: 'PUDDING', tile: Y },
+  'upfront-reep': { kind: 'bar', color: '#3a2a24', accent: '#e8c070', label: 'EIWIT', tile: N },
+  'upfront-reep-vegan': { kind: 'bar', color: '#e8d8b0', accent: '#5a8a3a', label: 'EIWIT', tile: G },
   bouillon: { kind: 'cube', color: '#c8901e', accent: '#3f9a3a', label: 'BOUILLON', tile: Y },
 }

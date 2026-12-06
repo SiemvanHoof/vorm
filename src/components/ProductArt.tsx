@@ -80,6 +80,8 @@ function Shape({ a }: { a: Art }) {
       return <g><ellipse cx="32" cy="36" rx="20" ry="15" fill={c} /><circle cx="14" cy="36" r="3" fill={c} /><circle cx="50" cy="36" r="3" fill={c} /><ellipse cx="26" cy="30" rx="6" ry="3" fill="#fff" opacity=".35" /></g>
     case 'pumpkin':
       return <g><ellipse cx="32" cy="38" rx="22" ry="16" fill={c} /><path d="M32 22 Q24 38 32 54 M32 22 Q40 38 32 54 M20 26 Q14 38 20 50 M44 26 Q50 38 44 50" stroke={d} strokeWidth="1.5" fill="none" /><path d="M32 22 V14" stroke="#3d7a3a" strokeWidth="3" /></g>
+    case 'bar':
+      return <g><path d="M8 26 L12 24 L52 24 L56 26 L56 42 L52 44 L12 44 L8 42 Z" fill={c} /><path d="M8 26 L12 24 V44 L8 42 Z M56 26 L52 24 V44 L56 42 Z" fill={d} opacity=".7" /><rect x="18" y="29" width="28" height="10" rx="2" fill={d} />{label(36.5, 5.5, c)}</g>
     default:
       return <circle cx="32" cy="34" r="18" fill={c} />
   }

@@ -19,6 +19,8 @@ export interface Recipe {
   togo?: boolean
   /** Kan (of moet) de avond ervoor klaargemaakt worden */
   prep?: boolean
+  /** Handig kant-en-klaar product (bijv. Upfront): alleen op school- en werkdagen in het menu */
+  busyOnly?: boolean
 }
 
 import { EXTRA_RECIPES } from './recipesExtra'

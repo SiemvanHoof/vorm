@@ -1,7 +1,7 @@
 /** Gerechten voor school- en werkdagen: snel ontbijt, lunch en tussendoor om mee te nemen. */
 import type { Ingredient, MealType, Recipe, Role } from './recipes'
 
-function R(id: string, name: string, meal: MealType, minutes: number, ings: string, steps: string[], flags: { togo?: boolean; prep?: boolean } = {}): Recipe {
+function R(id: string, name: string, meal: MealType, minutes: number, ings: string, steps: string[], flags: { togo?: boolean; prep?: boolean; busyOnly?: boolean } = {}): Recipe {
   const ingredients: Ingredient[] = ings.split(',').map((part) => {
     const [food, g, role] = part.trim().split(/\s+/)
     return { food, g: Number(g), role: role as Role }
@@ -51,4 +51,20 @@ export const BUSY_RECIPES: Recipe[] = [
     ['Doe alles in een bakje met deksel.'], { togo: true }),
   R('krentenbol-hutten', 'Krentenbol met hüttenkäse', 'tussendoor', 2, 'krentenbol 60 c, huttenkase 100 p',
     ['Snijd de krentenbol open en smeer hüttenkäse erop.'], { togo: true }),
+
+  // ---------- Upfront (Albert Heijn): alleen op school- en werkdagen ----------
+  R('upfront-oats-banaan', 'Upfront oats appel-kaneel met banaan', 'ontbijt', 3, 'upfront-oats 75 p, banaan 115 v',
+    ['Meng 75 g (3 scoops) met 90 ml kokend water, goed roeren.', 'Laat 3–5 minuten staan en eet met een banaan.'], { busyOnly: true }),
+  R('upfront-oats-choco-skyr', 'Upfront oats chocolade met skyr', 'ontbijt', 3, 'upfront-oats-choco 75 p, skyr 150 p, frambozen 75 v',
+    ['Meng 75 g met 75 ml kokend water en dek 3 minuten af.', 'Skyr en frambozen erbij.'], { busyOnly: true }),
+  R('upfront-granola-yoghurt', 'Griekse yoghurt met Upfront eiwit granola', 'ontbijt', 2, 'griekse-yoghurt 200 p, upfront-granola 50 c, bessen 75 v',
+    ['Doe de yoghurt in een bakje, granola en bessen erop. Granola apart meenemen blijft knapperig.'], { togo: true, busyOnly: true }),
+  R('upfront-rijstpudding', 'Upfront eiwit rijstpudding met banaan', 'ontbijt', 5, 'upfront-rijstpudding 75 p, banaan 115 v',
+    ['Bereid 75 g (3 scoops) volgens de verpakking.', 'Banaan in plakjes erop. Fijn vóór een training: veel snelle koolhydraten.'], { busyOnly: true }),
+  R('upfront-reep-appel', 'Upfront eiwitreep en een appel', 'tussendoor', 1, 'upfront-reep 50 p, appel 150 v',
+    ['Stop een reep en een appel in je tas.'], { togo: true, busyOnly: true }),
+  R('upfront-reep-vegan-banaan', 'Upfront plantaardige eiwitreep en een banaan', 'tussendoor', 1, 'upfront-reep-vegan 60 p, banaan 115 v',
+    ['Stop een reep en een banaan in je tas.'], { togo: true, busyOnly: true }),
+  R('upfront-granola-skyr', 'Skyr met Upfront granola', 'tussendoor', 2, 'skyr 150 p, upfront-granola 30 c',
+    ['Skyr in een bakje, granola in een zakje erbij.'], { togo: true, busyOnly: true }),
 ]

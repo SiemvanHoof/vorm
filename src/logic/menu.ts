@@ -34,6 +34,8 @@ export function foodAllowed(f: Food, fl: FoodFilters): boolean {
 
 /** Beste vervanger uit dezelfde groep met vergelijkbare macro's. */
 export function substitute(f: Food, fl: FoodFilters): Food | null {
+  // Merkproducten (Upfront) niet vervangen: dan klopt het gerecht niet meer → gerecht valt weg
+  if (f.group === 'upfront') return null
   const options = FOODS.filter((o) => o.id !== f.id && o.group === f.group && foodAllowed(o, fl))
   if (!options.length) return null
   const dist = (o: Food) => Math.abs(o.kcal - f.kcal) / 10 + Math.abs(o.p - f.p) * 2 + Math.abs(o.c - f.c) / 2 + Math.abs(o.f - f.f)
@@ -198,7 +200,7 @@ export interface DayContext { busy: boolean; breakfastMax: number }
 export const NORMAL_DAY: DayContext = { busy: false, breakfastMax: 5 }
 
 export function fitsBusyDay(r: Recipe, ctx: DayContext): boolean {
-  if (!ctx.busy) return true
+  if (!ctx.busy) return !r.busyOnly
   if (r.meal === 'ontbijt') return r.minutes <= ctx.breakfastMax || !!r.prep
   if (r.meal === 'lunch' || r.meal === 'tussendoor') return !!r.togo
   return true
@@ -209,7 +211,7 @@ export function candidatesFor(type: MealType, fl: FoodFilters, ctx: DayContext =
     .map((recipe) => ({ recipe, ings: prepareRecipe(recipe, fl) }))
     .filter((x): x is { recipe: Recipe; ings: MenuIngredient[] } => x.ings !== null)
   const busy = all.filter((x) => fitsBusyDay(x.recipe, ctx))
-  return busy.length ? busy : all // nooit een lege keuze
+  return busy.length ? busy : all.filter((x) => !x.recipe.busyOnly) // nooit een lege keuze
 }
 
 export function buildMeal(recipeId: string, fl: FoodFilters, kcal: number, protein: number): MenuMeal | null {
