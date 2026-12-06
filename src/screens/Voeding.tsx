@@ -62,6 +62,11 @@ export function Voeding({ profile, n }: { profile: Profile; n: Nutrition }) {
   const busy = isSchool || isWork
   const day = w.days[dayIdx]
   const base = w.base[dayIdx]
+  // Herinnering: wat moet vanavond al klaar voor morgen? (zondag → maandag van de week erna)
+  const nextIdx = (dayIdx + 1) % 7
+  const nextBusy = (profile.schoolDays ?? []).includes(nextIdx as Weekday) || (profile.workDays ?? []).includes(nextIdx as Weekday)
+  const nextDay = dayIdx < 6 ? w.days[dayIdx + 1] : (nextBusy ? n.week(addDays(monday, 7))?.days[0] : undefined)
+  const prepTonight = nextBusy && nextDay ? nextDay.meals.filter((m) => RECIPE[m.recipeId].prep).map((m) => RECIPE[m.recipeId].name) : []
   const m = dayMacros(day)
   const cut = n.cuts[date] ?? 0
   const out = n.outPlan[date]
@@ -113,6 +118,7 @@ export function Voeding({ profile, n }: { profile: Profile; n: Nutrition }) {
             <div key={l}><p className="faint small">{l}</p><p className="head" style={{ fontSize: 20, fontWeight: 750, whiteSpace: 'nowrap' }}>{v}</p><p className="faint small">{d}</p></div>
           ))}
         </div>
+        {prepTonight.length > 0 && <p className="info-box">🌙 Vanavond alvast klaarmaken voor morgen: <b>{prepTonight.join(', ')}</b></p>}
         {busy && <p className="small muted">Druk dagje: snel ontbijt (max. ± {profile.busyBreakfastMax ?? 5} min), lunch en tussendoor om mee te nemen.</p>}
         {cut > 0 && <p className="info-box">Na het uitgaan: ± {r(cut)} kcal minder via iets kleinere porties (zie de labels). Je eiwit blijft gelijk en je slaat geen maaltijd over.</p>}
         {out && <div className="stack" style={{ gap: 6 }}>
