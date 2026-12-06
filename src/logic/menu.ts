@@ -193,10 +193,23 @@ export function hashStr(s: string): number {
   return h >>> 0
 }
 
-export function candidatesFor(type: MealType, fl: FoodFilters): { recipe: Recipe; ings: MenuIngredient[] }[] {
-  return RECIPES.filter((r) => r.meal === type)
+/** Drukke dag (school/werk): snel ontbijt, lunch en tussendoor om mee te nemen. */
+export interface DayContext { busy: boolean; breakfastMax: number }
+export const NORMAL_DAY: DayContext = { busy: false, breakfastMax: 5 }
+
+export function fitsBusyDay(r: Recipe, ctx: DayContext): boolean {
+  if (!ctx.busy) return true
+  if (r.meal === 'ontbijt') return r.minutes <= ctx.breakfastMax || !!r.prep
+  if (r.meal === 'lunch' || r.meal === 'tussendoor') return !!r.togo
+  return true
+}
+
+export function candidatesFor(type: MealType, fl: FoodFilters, ctx: DayContext = NORMAL_DAY): { recipe: Recipe; ings: MenuIngredient[] }[] {
+  const all = RECIPES.filter((r) => r.meal === type)
     .map((recipe) => ({ recipe, ings: prepareRecipe(recipe, fl) }))
     .filter((x): x is { recipe: Recipe; ings: MenuIngredient[] } => x.ings !== null)
+  const busy = all.filter((x) => fitsBusyDay(x.recipe, ctx))
+  return busy.length ? busy : all // nooit een lege keuze
 }
 
 export function buildMeal(recipeId: string, fl: FoodFilters, kcal: number, protein: number): MenuMeal | null {
@@ -243,11 +256,11 @@ function addExtras(d: MenuDay, t: DayTarget, fl: FoodFilters): MenuDay {
   return day
 }
 
-function buildDayOnce(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters, prev: MenuDay | undefined, fixed: Record<number, string>, attempt: number, weekUsed: Set<string>): MenuDay {
+function buildDayOnce(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters, prev: MenuDay | undefined, fixed: Record<number, string>, attempt: number, weekUsed: Set<string>, ctx: DayContext): MenuDay {
   const usedToday = new Set<string>()
   const pPerSlot = t.protein / slots.length
   const meals = slots.map((s, idx) => {
-    const cands = candidatesFor(s.type, fl)
+    const cands = candidatesFor(s.type, fl, ctx)
     let recipeId = fixed[idx] && cands.some((c) => c.recipe.id === fixed[idx]) ? fixed[idx] : ''
     if (!recipeId && cands.length) {
       const start = (hashStr(`${date}#${idx}`) + attempt * (idx + 1)) % cands.length
@@ -268,11 +281,11 @@ function buildDayOnce(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters
 }
 
 /** Probeert een paar combinaties en kiest de beste: binnen de marges, met zo min mogelijk aanvullingen. */
-export function buildDay(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters, prev?: MenuDay, fixed: Record<number, string> = {}, weekUsed: Set<string> = new Set()): MenuDay {
+export function buildDay(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters, prev?: MenuDay, fixed: Record<number, string> = {}, weekUsed: Set<string> = new Set(), ctx: DayContext = NORMAL_DAY): MenuDay {
   const allFixed = slots.every((_, i) => fixed[i])
   let best: { day: MenuDay; score: number } | null = null
   for (let attempt = 0; attempt < (allFixed ? 1 : 6); attempt++) {
-    const day = buildDayOnce(date, slots, t, fl, prev, fixed, attempt, weekUsed)
+    const day = buildDayOnce(date, slots, t, fl, prev, fixed, attempt, weekUsed, ctx)
     const m = dayMacros(day)
     const extras = day.meals.flatMap((x) => x.ingredients).filter((i) => i.extra).length
     const score = (withinMargin(day, t) ? 0 : 1000) + extras * 10 + Math.abs(m.kcal - t.kcal) / 50 + Math.abs(m.p - t.protein)
@@ -292,25 +305,25 @@ export function mondayOf(d: Date): string {
   return x.toISOString().slice(0, 10)
 }
 
-/** Weekmenu vanaf maandag. `fixed` = gekozen gerechten per 'datum#moment'. */
-export function buildWeek(monday: string, slots: Slot[], t: DayTarget, fl: FoodFilters, fixed: Record<string, string> = {}): MenuDay[] {
+/** Weekmenu vanaf maandag. `fixed` = gekozen gerechten per 'datum#moment'. `ctxFor` = drukke dag of niet, per dag (0 = maandag). */
+export function buildWeek(monday: string, slots: Slot[], t: DayTarget, fl: FoodFilters, fixed: Record<string, string> = {}, ctxFor: (dayIndex: number) => DayContext = () => NORMAL_DAY): MenuDay[] {
   const days: MenuDay[] = []
   for (let i = 0; i < 7; i++) {
     const date = addDays(monday, i)
     const fx: Record<number, string> = {}
     slots.forEach((_, idx) => { if (fixed[`${date}#${idx}`]) fx[idx] = fixed[`${date}#${idx}`] })
     const weekUsed = new Set(days.flatMap((d) => d.meals.map((m) => m.recipeId)))
-    days.push(buildDay(date, slots, t, fl, days[i - 1], fx, weekUsed))
+    days.push(buildDay(date, slots, t, fl, days[i - 1], fx, weekUsed, ctxFor(i)))
   }
   return days
 }
 
 /** Gerechten die op dit moment kunnen zonder dat de dag buiten de marge valt. */
-export function swapOptions(day: MenuDay, idx: number, slots: Slot[], t: DayTarget, fl: FoodFilters): string[] {
+export function swapOptions(day: MenuDay, idx: number, slots: Slot[], t: DayTarget, fl: FoodFilters, ctx: DayContext = NORMAL_DAY): string[] {
   const type = day.meals[idx].type
-  return candidatesFor(type, fl).map((c) => c.recipe.id).filter((id) => id !== day.meals[idx].recipeId).filter((id) => {
+  return candidatesFor(type, fl, ctx).map((c) => c.recipe.id).filter((id) => id !== day.meals[idx].recipeId).filter((id) => {
     const fx: Record<number, string> = {}
     day.meals.forEach((m, i) => { fx[i] = i === idx ? id : m.recipeId })
-    return withinMargin(buildDay(day.date, slots, t, fl, undefined, fx), t)
+    return withinMargin(buildDay(day.date, slots, t, fl, undefined, fx, new Set(), ctx), t)
   })
 }
