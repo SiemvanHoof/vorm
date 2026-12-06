@@ -51,7 +51,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
           <div className="product-grid">
             {g.items.map((p) => (
               <button key={p.id} className="product-tile" onClick={() => setOpen(p.id)}>
-                <ProductPhoto food={p.id} size={72} />
+                <ProductPhoto food={p.id} fill />
                 <span className="small" style={{ lineHeight: 1.2, opacity: isDisliked(p, dislikes) ? 0.45 : 1, textDecoration: isDisliked(p, dislikes) ? 'line-through' : undefined }}>{cap(p.name)}</span>
               </button>
             ))}
@@ -62,7 +62,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
 
       <Sheet open={!!f} title={f ? cap(f.name) : ''} onClose={() => setOpen(null)}>
         {f && <>
-          <div style={{ display: 'grid', placeItems: 'center' }}><ProductPhoto food={f.id} size={180} rounded={0.12} /></div>
+          <div style={{ display: 'grid', placeItems: 'center' }}><div style={{ width: 'min(260px, 75vw)' }}><ProductPhoto food={f.id} fill /></div></div>
           {credit && <p className="faint" style={{ textAlign: 'center', fontSize: 11, marginTop: -6 }}>Foto: {credit.artist} · <a href={credit.page} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{credit.license}, Wikimedia Commons</a></p>}
           <p className="muted" style={{ textAlign: 'center' }}>{f.jumbo}</p>
           <div className="glass" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, padding: 14, textAlign: 'center' }}>
