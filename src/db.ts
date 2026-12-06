@@ -48,3 +48,9 @@ export async function importAll(json: unknown) {
     }
   })
 }
+
+/** Opruimen van oude gegevens die de app niet meer gebruikt (bijv. opgehaalde productfoto's). */
+export async function cleanupOldData() {
+  await db.settings.bulkDelete(['productPhotos', 'offPhotos'])
+  try { if ('caches' in window) await caches.delete('productfotos') } catch { /* geen cache-API */ }
+}
