@@ -1,4 +1,6 @@
 import { IconTrain } from '../components/Icons'
+import { NumbersCard } from '../components/NumbersCard'
+import { planFromProfile } from '../logic/energy'
 import { ScreenHeader, SegBar, StatCard } from '../components/ui'
 import type { Profile } from '../logic/profile'
 import { formatNumber } from '../logic/format'
@@ -12,6 +14,7 @@ function greeting() {
 }
 
 export function Home({ profile, onTrain, onQuestionnaire }: { profile: Profile | null; onTrain: () => void; onQuestionnaire: () => void }) {
+  const plan = profile ? planFromProfile(profile) : null
   const today = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
     <div className="screen">
@@ -24,8 +27,8 @@ export function Home({ profile, onTrain, onQuestionnaire }: { profile: Profile |
         </div>
         {profile ? <>
           <h2 className="h-m">Je profiel is klaar ✓</h2>
-          <p className="muted small">Je persoonlijke trainings- en voedingsplan wordt in de volgende stappen gebouwd. Dan zie je hier je workout, kcal en eiwit voor vandaag.</p>
-          <SegBar total={7} done={2} />
+          <p className="muted small">Je dagdoel staat hieronder. Je trainingsschema en weekmenu komen in de volgende stappen.</p>
+          <SegBar total={7} done={3} />
           <button className="btn btn-primary" onClick={onTrain}><IconTrain size={20} /> Bekijk voorbeeld-training</button>
         </> : <>
           <h2 className="h-m">Nog geen plan</h2>
@@ -34,14 +37,16 @@ export function Home({ profile, onTrain, onQuestionnaire }: { profile: Profile |
         </>}
       </section>
 
+      {profile && <NumbersCard profile={profile} />}
+
       <div className="row between">
         <h2 className="h-s">Quick stats</h2>
         <span className="faint small">deze week</span>
       </div>
       <div className="hscroll">
         <StatCard label="Gewicht" value={profile?.weightKg ? formatNumber(profile.weightKg, 1) : '—'} unit="kg" />
-        <StatCard label="Kcal vandaag" value="—" />
-        <StatCard label="Eiwit" value="—" unit="g" />
+        <StatCard label="Kcal-doel" value={plan ? formatNumber(Math.round(plan.target.kcal)) : '—'} />
+        <StatCard label="Eiwit-doel" value={plan ? formatNumber(Math.round(plan.macros.proteinG)) : '—'} unit="g" />
         <StatCard label="Workouts" value="0" unit="/ —" />
       </div>
     </div>
