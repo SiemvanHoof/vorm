@@ -22,6 +22,7 @@ export interface Recipe {
 }
 
 import { EXTRA_RECIPES } from './recipesExtra'
+import { BUSY_RECIPES } from './recipesBusy'
 
 const I = (food: string, g: number, role: Role): Ingredient => ({ food, g, role })
 
@@ -135,7 +136,7 @@ export const RECIPES: Recipe[] = [
     steps: ['Bak de tempeh in plakjes kort aan.', 'Vul de pita met hummus, tempeh en wortelreepjes.'] },
 ]
 
-RECIPES.push(...EXTRA_RECIPES)
+RECIPES.push(...EXTRA_RECIPES, ...BUSY_RECIPES)
 
 /** Kruiden die in de bereiding genoemd worden, met een gangbare hoeveelheid (gram). */
 const SPICE_RULES: [RegExp, string, number][] = [
@@ -238,6 +239,7 @@ const PREP = new Set([
 for (const r of RECIPES) {
   if (r.meal === 'tussendoor' || TOGO_LUNCH.has(r.id)) r.togo = true
   if (PREP.has(r.id)) r.prep = true
+  // addSpices maakt kopieën; vlaggen uit BUSY_RECIPES blijven via de spread behouden
 }
 
 export const RECIPE: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]))
