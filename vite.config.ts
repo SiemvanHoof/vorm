@@ -38,7 +38,7 @@ export default defineConfig({
         runtimeCaching: [
           {
             // Productfoto's van Wikimedia Commons: één keer laden, daarna offline
-            urlPattern: ({ url }) => url.hostname === 'upload.wikimedia.org',
+            urlPattern: ({ url }) => url.hostname === 'upload.wikimedia.org' || url.hostname === 'images.openfoodfacts.org',
             handler: 'CacheFirst',
             options: { cacheName: 'productfotos', expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 }, cacheableResponse: { statuses: [0, 200] } },
           },

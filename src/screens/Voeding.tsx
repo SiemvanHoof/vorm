@@ -134,7 +134,7 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
                 const amount = displayAmount(i.food, i.g)
                 return (
                   <div key={k} className="row between small" style={{ gap: 10 }}>
-                    <ProductPhoto food={i.food} size={32} />
+                    <ProductPhoto food={i.food} size={48} />
                     <span style={{ flex: 1 }}>{f.name}{i.extra && <span className="chip" style={{ minHeight: 20, fontSize: 11, marginLeft: 6 }}>extra</span>}
                       {i.replaced && <span className="faint"> (i.p.v. {i.replaced})</span>}{open && <span className="faint" style={{ display: 'block', fontSize: 12 }}>{f.jumbo}</span>}</span>
                     {badge && <span className="chip" style={{ minHeight: 22, fontSize: 11, color: 'var(--warning)', borderColor: 'rgba(242,184,75,.4)' }}>{badge}</span>}
@@ -190,7 +190,7 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
                   <button key={i.food} className="row" onClick={() => n.toggleChecked(monday, i.food)}
                     style={{ background: 'none', border: 0, color: 'inherit', padding: '4px 0', textAlign: 'left', cursor: 'pointer', font: 'inherit', minHeight: 44, opacity: on ? 0.45 : 1 }}>
                     <span className={`check ${on ? 'on' : ''}`} style={{ width: 26, height: 26 }}>{on && '✓'}</span>
-                    <ProductPhoto food={i.food} size={40} />
+                    <ProductPhoto food={i.food} size={52} />
                     <span className="stack" style={{ gap: 0, flex: 1 }}>
                       <span style={{ textDecoration: on ? 'line-through' : undefined }}>{i.product}</span>
                     </span>
