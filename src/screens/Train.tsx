@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { IconArrowDown, IconArrowUp, IconCheck, IconFlag } from '../components/Icons'
+import { Sheet } from '../components/Sheet'
 import { SegBar } from '../components/ui'
 import { formatDuration } from '../logic/format'
 
@@ -24,12 +25,43 @@ function Delta({ now, prev }: { now: number; prev: number }) {
 }
 
 const typeColor: Record<SetType, string> = { WU: 'var(--warning)', WRK: 'var(--text)', DS: 'var(--accent)' }
+const typeName: Record<SetType, string> = { WU: 'warming-up', WRK: 'werkset', DS: 'dropset' }
+
+function UitlegSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <Sheet open={open} title="Wat betekent alles?" onClose={onClose}>
+      <p className="eyebrow">Soort set (eerste kolom)</p>
+      <dl className="def">
+        <dt style={{ color: typeColor.WU }}>WU</dt>
+        <dd><b>Warming-up.</b> Lichte set om in te komen: spieren en gewrichten opwarmen en de beweging oefenen. Telt níet mee voor je volume en je records.</dd>
+        <dt>WRK</dt>
+        <dd><b>Werkset.</b> De echte, zware set. Deze tellen mee voor je groei, je volume per spier en je persoonlijke records (PR's).</dd>
+        <dt style={{ color: typeColor.DS }}>DS</dt>
+        <dd><b>Dropset.</b> Direct na een werkset, zonder rust, het gewicht ~20–30% lichter maken en doorgaan. Extra prikkel voor de spier, kost weinig tijd.</dd>
+      </dl>
+      <p className="eyebrow">Kolommen</p>
+      <dl className="def">
+        <dt>SET</dt><dd>Het soort set (zie hierboven).</dd>
+        <dt>KG</dt><dd>Het gewicht dat je gebruikt. Bij een halter is dat het totaal: stang + schijven.</dd>
+        <dt>REPS</dt><dd>Herhalingen: hoe vaak je de beweging achter elkaar doet.</dd>
+        <dt>RPE</dt><dd>Hoe zwaar het voelde, van 1 tot 10. Simpel gezegd: <b>10 min. het aantal herhalingen dat je nog had gekund.</b> RPE 10 = echt niks meer over, RPE 9 = nog 1, RPE 8 = nog 2, RPE 7 = nog 3.</dd>
+      </dl>
+      <p className="eyebrow">Tekens</p>
+      <dl className="def">
+        <dt style={{ color: 'var(--success)' }}>↑</dt><dd>Meer dan vorige keer (gewicht of herhalingen). Zo groei je.</dd>
+        <dt style={{ color: 'var(--accent)' }}>↓</dt><dd>Minder dan vorige keer. Eén keer is normaal; gebeurt het twee keer achter elkaar, dan stelt de app een stap lichter voor.</dd>
+        <dt>◯</dt><dd>Tik op het rondje als je de set gedaan hebt. De rust-timer start dan vanzelf.</dd>
+      </dl>
+    </Sheet>
+  )
+}
 
 export function Train() {
   const [done, setDone] = useState<boolean[]>(DEMO.map(() => false))
   const [elapsed, setElapsed] = useState(0)
   const [rest, setRest] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
+  const [uitleg, setUitleg] = useState(false)
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -82,13 +114,15 @@ export function Train() {
         <div role="table" className="stack" style={{ gap: 6 }}>
           <div role="row" className="row faint small" style={{ fontWeight: 600, letterSpacing: '.06em' }}>
             <span style={{ width: 44 }}>SET</span><span style={{ flex: 1 }}>KG</span>
-            <span style={{ flex: 1 }}>REPS</span><span style={{ width: 40 }}>RPE</span><span style={{ width: 32 }} />
+            <span style={{ flex: 1 }}>REPS</span><span style={{ width: 40 }}>RPE</span>
+            <button className="icon-btn" style={{ width: 32, height: 32, fontSize: 14, fontWeight: 700 }}
+              onClick={() => setUitleg(true)} aria-label="Uitleg over de kolommen">?</button>
           </div>
           {DEMO.map((s, i) => (
             <div role="row" key={i} className="row"
               style={{ minHeight: 48, padding: '0 4px', borderRadius: 14,
                 background: done[i] ? 'rgba(60,207,122,.10)' : 'rgba(255,255,255,.03)', transition: 'background .25s' }}>
-              <span className="head small" style={{ width: 40, fontWeight: 700, color: typeColor[s.type] }}>{s.type}</span>
+              <span className="head small" style={{ width: 40, fontWeight: 700, color: typeColor[s.type] }} title={typeName[s.type]}>{s.type}</span>
               <span className="row" style={{ flex: 1, gap: 4 }}>{s.kg.toString().replace('.', ',')}<Delta now={s.kg} prev={s.prevKg} /></span>
               <span className="row" style={{ flex: 1, gap: 4 }}>{s.reps}<Delta now={s.reps} prev={s.prevReps} /></span>
               <span className="muted" style={{ width: 40 }}>{s.rpe ?? '–'}</span>
@@ -98,6 +132,13 @@ export function Train() {
             </div>
           ))}
         </div>
+        <button className="row small faint" onClick={() => setUitleg(true)}
+          style={{ background: 'none', border: 0, padding: '4px 0', gap: 10, flexWrap: 'wrap', cursor: 'pointer', textAlign: 'left', minHeight: 44 }}>
+          <span><b style={{ color: typeColor.WU }}>WU</b> warming-up</span>
+          <span><b style={{ color: 'var(--text)' }}>WRK</b> werkset</span>
+          <span><b style={{ color: typeColor.DS }}>DS</b> dropset</span>
+          <span style={{ textDecoration: 'underline' }}>meer uitleg</span>
+        </button>
       </section>
 
       {rest !== null && (
@@ -114,6 +155,7 @@ export function Train() {
           </div>
         </div>
       )}
+      <UitlegSheet open={uitleg} onClose={() => setUitleg(false)} />
     </div>
   )
 }

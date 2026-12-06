@@ -2,8 +2,10 @@ import { useRef, useState } from 'react'
 import { exportAll, importAll } from '../db'
 import { IconDownload, IconUpload } from '../components/Icons'
 import { ScreenHeader } from '../components/ui'
+import type { Profile } from '../logic/profile'
+import { formatNumber } from '../logic/format'
 
-export function Profiel({ onReset }: { onReset: () => void }) {
+export function Profiel({ profile, onRedo, onReset }: { profile: Profile | null; onRedo: () => void; onReset: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
 
@@ -33,7 +35,18 @@ export function Profiel({ onReset }: { onReset: () => void }) {
 
       <section className="glass stack">
         <h2 className="h-s">Je gegevens</h2>
-        <p className="muted small">Je profiel uit de vragenlijst komt hier. Alles blijft op je eigen telefoon — er is geen account.</p>
+        {profile ? (
+          <div className="chips">
+            <span className="chip">{profile.age} jaar</span>
+            <span className="chip">{profile.heightCm} cm</span>
+            <span className="chip">{formatNumber(profile.weightKg ?? 0, 1)} kg</span>
+            <span className="chip accent">{{ spiermassa: 'Spiermassa', vetverlies: 'Vet verliezen', recomp: 'Recomp' }[profile.goal ?? 'spiermassa']}</span>
+            <span className="chip">{profile.daysPerWeek}× per week</span>
+            {profile.focus.map((f) => <span key={f} className="chip">{f}</span>)}
+          </div>
+        ) : <p className="muted small">Nog niet ingevuld.</p>}
+        <p className="muted small">Alles blijft op je eigen telefoon, er is geen account.</p>
+        <button className="btn btn-secondary btn-small" onClick={onRedo}>{profile ? 'Antwoorden aanpassen' : 'Vragenlijst invullen'}</button>
       </section>
 
       <section className="glass stack" style={{ gap: 12 }}>

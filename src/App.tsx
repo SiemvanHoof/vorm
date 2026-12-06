@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
 import { TabBar, TABS, type TabId } from './components/TabBar'
 import { getSetting, setSetting } from './db'
+import { emptyProfile, type Profile } from './logic/profile'
 import { Home } from './screens/Home'
 import { Plan } from './screens/Plan'
 import { Profiel } from './screens/Profiel'
+import { Questionnaire } from './screens/Questionnaire'
 import { Stats } from './screens/Stats'
 import { Train } from './screens/Train'
 import { Welcome } from './screens/Welcome'
+
+type Mode = 'welcome' | 'questionnaire' | 'app'
 
 function tabFromHash(): TabId {
   const h = location.hash.replace('#', '') as TabId
@@ -14,12 +18,21 @@ function tabFromHash(): TabId {
 }
 
 export default function App() {
-  const [ready, setReady] = useState(false)
-  const [welcomed, setWelcomed] = useState(false)
+  const [mode, setMode] = useState<Mode | null>(null)
   const [tab, setTab] = useState<TabId>(tabFromHash)
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [draft, setDraft] = useState<{ p: Profile; step: number }>({ p: emptyProfile(), step: 0 })
 
   useEffect(() => {
-    getSetting('welcomed', false).then((v) => { setWelcomed(v); setReady(true) })
+    (async () => {
+      const prof = await getSetting<Profile | null>('profile', null)
+      const welcomed = await getSetting('welcomed', false)
+      const d = await getSetting<Profile | null>('profileDraft', null)
+      const step = await getSetting('qStep', 0)
+      setProfile(prof)
+      if (d) setDraft({ p: { ...emptyProfile(), ...d }, step })
+      setMode(prof || welcomed ? 'app' : 'welcome')
+    })()
     const onHash = () => setTab(tabFromHash())
     addEventListener('hashchange', onHash)
     return () => removeEventListener('hashchange', onHash)
@@ -27,24 +40,43 @@ export default function App() {
 
   const go = (t: TabId) => { location.hash = t; setTab(t); scrollTo({ top: 0 }) }
 
-  const enter = async (t: TabId) => { await setSetting('welcomed', true); setWelcomed(true); go(t) }
+  const startQuestionnaire = (fromStart = false) => {
+    if (fromStart) setDraft({ p: profile ?? draft.p, step: 0 })
+    setMode('questionnaire')
+  }
 
-  if (!ready) return <div className="app-bg" />
+  const finish = async (p: Profile) => {
+    await setSetting('profile', p)
+    await setSetting('welcomed', true)
+    await setSetting('qStep', 0)
+    setProfile(p)
+    setDraft({ p, step: 0 })
+    setMode('app')
+    go('home')
+  }
+
+  if (mode === null) return <div className="app-bg" />
 
   return (
     <>
       <div className="app-bg" />
-      {!welcomed ? (
-        // 'Start' gaat in stap 2 naar de vragenlijst
-        <Welcome onStart={() => enter('home')} onHavePlan={() => enter('profiel')} />
-      ) : (
+      {mode === 'welcome' && (
+        <Welcome onStart={() => startQuestionnaire()}
+          onHavePlan={async () => { await setSetting('welcomed', true); setMode('app'); go('profiel') }} />
+      )}
+      {mode === 'questionnaire' && (
+        <Questionnaire initial={draft.p} startStep={draft.step} onDone={finish}
+          onExit={() => setMode(profile ? 'app' : 'welcome')} />
+      )}
+      {mode === 'app' && (
         <>
           <main key={tab}>
-            {tab === 'home' && <Home onTrain={() => go('train')} />}
+            {tab === 'home' && <Home profile={profile} onTrain={() => go('train')} onQuestionnaire={() => startQuestionnaire()} />}
             {tab === 'plan' && <Plan />}
             {tab === 'train' && <Train />}
             {tab === 'stats' && <Stats />}
-            {tab === 'profiel' && <Profiel onReset={async () => { await setSetting('welcomed', false); setWelcomed(false) }} />}
+            {tab === 'profiel' && <Profiel profile={profile} onRedo={() => startQuestionnaire(true)}
+              onReset={async () => { await setSetting('welcomed', false); setMode('welcome') }} />}
           </main>
           <TabBar active={tab} onChange={go} />
         </>

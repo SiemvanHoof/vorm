@@ -1,5 +1,7 @@
 import { IconTrain } from '../components/Icons'
 import { ScreenHeader, SegBar, StatCard } from '../components/ui'
+import type { Profile } from '../logic/profile'
+import { formatNumber } from '../logic/format'
 
 function greeting() {
   const h = new Date().getHours()
@@ -9,7 +11,7 @@ function greeting() {
   return 'Goedenavond'
 }
 
-export function Home({ onTrain }: { onTrain: () => void }) {
+export function Home({ profile, onTrain, onQuestionnaire }: { profile: Profile | null; onTrain: () => void; onQuestionnaire: () => void }) {
   const today = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
     <div className="screen">
@@ -20,10 +22,16 @@ export function Home({ onTrain }: { onTrain: () => void }) {
           <span className="chip accent">Vandaag</span>
           <span className="faint small">Week 1 · Dag 1</span>
         </div>
-        <h2 className="h-m">Nog geen plan</h2>
-        <p className="muted small">Na de vragenlijst zie je hier je workout, je kcal en je eiwit voor vandaag.</p>
-        <SegBar total={6} done={0} />
-        <button className="btn btn-primary" onClick={onTrain}><IconTrain size={20} /> Naar training</button>
+        {profile ? <>
+          <h2 className="h-m">Je profiel is klaar ✓</h2>
+          <p className="muted small">Je persoonlijke trainings- en voedingsplan wordt in de volgende stappen gebouwd. Dan zie je hier je workout, kcal en eiwit voor vandaag.</p>
+          <SegBar total={7} done={2} />
+          <button className="btn btn-primary" onClick={onTrain}><IconTrain size={20} /> Bekijk voorbeeld-training</button>
+        </> : <>
+          <h2 className="h-m">Nog geen plan</h2>
+          <p className="muted small">Beantwoord een paar vragen (± 3 minuten), dan maakt VORM een plan dat bij jou past.</p>
+          <button className="btn btn-primary" onClick={onQuestionnaire}>Vragenlijst invullen</button>
+        </>}
       </section>
 
       <div className="row between">
@@ -31,7 +39,7 @@ export function Home({ onTrain }: { onTrain: () => void }) {
         <span className="faint small">deze week</span>
       </div>
       <div className="hscroll">
-        <StatCard label="Gewicht (7d gem.)" value="—" unit="kg" />
+        <StatCard label="Gewicht" value={profile?.weightKg ? formatNumber(profile.weightKg, 1) : '—'} unit="kg" />
         <StatCard label="Kcal vandaag" value="—" />
         <StatCard label="Eiwit" value="—" unit="g" />
         <StatCard label="Workouts" value="0" unit="/ —" />
