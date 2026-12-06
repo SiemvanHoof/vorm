@@ -243,7 +243,7 @@ function addExtras(d: MenuDay, t: DayTarget, fl: FoodFilters): MenuDay {
   return day
 }
 
-function buildDayOnce(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters, prev: MenuDay | undefined, fixed: Record<number, string>, attempt: number): MenuDay {
+function buildDayOnce(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters, prev: MenuDay | undefined, fixed: Record<number, string>, attempt: number, weekUsed: Set<string>): MenuDay {
   const usedToday = new Set<string>()
   const pPerSlot = t.protein / slots.length
   const meals = slots.map((s, idx) => {
@@ -251,9 +251,13 @@ function buildDayOnce(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters
     let recipeId = fixed[idx] && cands.some((c) => c.recipe.id === fixed[idx]) ? fixed[idx] : ''
     if (!recipeId && cands.length) {
       const start = (hashStr(`${date}#${idx}`) + attempt * (idx + 1)) % cands.length
-      for (let k = 0; k < cands.length; k++) {
-        const c = cands[(start + k) % cands.length].recipe.id
-        if (!usedToday.has(c) && prev?.meals[idx]?.recipeId !== c) { recipeId = c; break }
+      // Eerst iets wat deze week nog niet op het menu stond, anders alleen niet vandaag/gisteren
+      for (const strict of [true, false]) {
+        for (let k = 0; k < cands.length && !recipeId; k++) {
+          const c = cands[(start + k) % cands.length].recipe.id
+          if (!usedToday.has(c) && prev?.meals[idx]?.recipeId !== c && (!strict || !weekUsed.has(c))) recipeId = c
+        }
+        if (recipeId) break
       }
       recipeId ||= cands[start].recipe.id
     }
@@ -264,11 +268,11 @@ function buildDayOnce(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters
 }
 
 /** Probeert een paar combinaties en kiest de beste: binnen de marges, met zo min mogelijk aanvullingen. */
-export function buildDay(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters, prev?: MenuDay, fixed: Record<number, string> = {}): MenuDay {
+export function buildDay(date: string, slots: Slot[], t: DayTarget, fl: FoodFilters, prev?: MenuDay, fixed: Record<number, string> = {}, weekUsed: Set<string> = new Set()): MenuDay {
   const allFixed = slots.every((_, i) => fixed[i])
   let best: { day: MenuDay; score: number } | null = null
   for (let attempt = 0; attempt < (allFixed ? 1 : 6); attempt++) {
-    const day = buildDayOnce(date, slots, t, fl, prev, fixed, attempt)
+    const day = buildDayOnce(date, slots, t, fl, prev, fixed, attempt, weekUsed)
     const m = dayMacros(day)
     const extras = day.meals.flatMap((x) => x.ingredients).filter((i) => i.extra).length
     const score = (withinMargin(day, t) ? 0 : 1000) + extras * 10 + Math.abs(m.kcal - t.kcal) / 50 + Math.abs(m.p - t.protein)
@@ -295,7 +299,8 @@ export function buildWeek(monday: string, slots: Slot[], t: DayTarget, fl: FoodF
     const date = addDays(monday, i)
     const fx: Record<number, string> = {}
     slots.forEach((_, idx) => { if (fixed[`${date}#${idx}`]) fx[idx] = fixed[`${date}#${idx}`] })
-    days.push(buildDay(date, slots, t, fl, days[i - 1], fx))
+    const weekUsed = new Set(days.flatMap((d) => d.meals.map((m) => m.recipeId)))
+    days.push(buildDay(date, slots, t, fl, days[i - 1], fx, weekUsed))
   }
   return days
 }

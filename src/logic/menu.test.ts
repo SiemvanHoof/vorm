@@ -37,6 +37,14 @@ describe('marges', () => {
   }
 })
 
+describe('afwisseling', () => {
+  it('geen enkel gerecht twee keer in dezelfde week', () => {
+    const w = buildWeek(monday, mealSlots(4), { kcal: 2800, protein: 150 }, none)
+    const ids = w.flatMap((d) => d.meals.map((m) => m.recipeId))
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+})
+
 describe('filters', () => {
   const t = { kcal: 2800, protein: 150 }
   const foodsIn = (fl: FoodFilters) => buildWeek(monday, mealSlots(4), t, fl).flatMap((d) => d.meals.flatMap((m) => m.ingredients.map((i) => FOOD[i.food])))
