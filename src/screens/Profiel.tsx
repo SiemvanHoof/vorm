@@ -4,15 +4,11 @@ import { IconDownload, IconUpload } from '../components/Icons'
 import { ScreenHeader } from '../components/ui'
 import { DislikePicker } from '../components/DislikePicker'
 import { Sheet } from '../components/Sheet'
-import { FOOD } from '../data/foods'
-import { usePhotos } from '../state/photos'
 import type { Profile } from '../logic/profile'
 import { formatNumber } from '../logic/format'
 
 export function Profiel({ profile, onRedo, onReset, onChange }: { profile: Profile | null; onRedo: () => void; onReset: () => void; onChange: (p: Profile) => void }) {
   const [dislikeOpen, setDislikeOpen] = useState(false)
-  const [creditsOpen, setCreditsOpen] = useState(false)
-  const photos = usePhotos()
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
 
@@ -79,17 +75,6 @@ export function Profiel({ profile, onRedo, onReset, onChange }: { profile: Profi
             onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])} />
         </div>
         {msg && <p className="small" style={{ color: 'var(--success)' }}>{msg}</p>}
-      </section>
-
-      <section className="glass stack" style={{ gap: 10 }}>
-        <h2 className="h-s">Fotoverantwoording</h2>
-        <p className="muted small">Productfoto's komen van Open Food Facts (echte verpakkingen) en Wikimedia Commons, allemaal met een vrije licentie. {Object.keys(photos).length ? `${Object.keys(photos).length} foto's geladen.` : 'Ze worden geladen zodra je online bent.'}</p>
-        <button className="btn btn-secondary btn-small" style={{ alignSelf: 'flex-start' }} onClick={() => setCreditsOpen(true)}>Bekijk makers en licenties</button>
-        <Sheet open={creditsOpen} title="Fotoverantwoording" onClose={() => setCreditsOpen(false)}>
-          {Object.entries(photos).sort(([a], [b]) => (FOOD[a]?.name ?? a).localeCompare(FOOD[b]?.name ?? b)).map(([id, p]) => (
-            <p key={id} className="small"><b>{FOOD[id]?.name ?? id}</b>: {p.artist} · <a href={p.page} target="_blank" rel="noreferrer" style={{ color: 'var(--text-2)' }}>{p.license}</a></p>
-          ))}
-        </Sheet>
       </section>
 
       <button className="btn btn-secondary" onClick={onReset}>Welkomstscherm opnieuw tonen</button>
