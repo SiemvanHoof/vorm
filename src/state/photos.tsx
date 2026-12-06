@@ -60,6 +60,7 @@ export function PhotoProvider({ children }: { children: ReactNode }) {
       for (const f of todo) {
         if (!alive || !navigator.onLine) break
         const hit = await searchOff(f.jumbo)
+        if (hit === undefined) break // geen verbinding of server bezet: volgende keer verder
         store[f.id] = hit ?? { none: true, at: Date.now() }
         setOff({ ...store })
         await setSetting('offPhotos', store)

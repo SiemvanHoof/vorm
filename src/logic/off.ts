@@ -47,11 +47,17 @@ export function pickOffProduct(res: OffSearchResponse, term: string): OffPhoto |
 
 export const offProductPage = (code: string) => `https://world.openfoodfacts.org/product/${code}`
 
-/** Zoekt één product. Gooit niet: bij een fout of niets gevonden → null. */
-export async function searchOff(jumboName: string): Promise<OffPhoto | null> {
+/**
+ * Zoekt één product.
+ * - foto gevonden → OffPhoto
+ * - niets passends gevonden → null (dan Wikipedia of tekening)
+ * - netwerk- of serverfout → undefined (later opnieuw proberen, niet onthouden als 'geen foto')
+ */
+export async function searchOff(jumboName: string): Promise<OffPhoto | null | undefined> {
   const term = offTerm(jumboName)
   try {
-    const res = await fetch(offSearchUrl(term)).then((r) => (r.ok ? r.json() : {}))
-    return pickOffProduct(res, term)
-  } catch { return null }
+    const r = await fetch(offSearchUrl(term))
+    if (!r.ok) return undefined
+    return pickOffProduct(await r.json(), term)
+  } catch { return undefined }
 }
