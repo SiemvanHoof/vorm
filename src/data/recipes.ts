@@ -154,11 +154,68 @@ const SPICE_RULES: [RegExp, string, number][] = [
   [/peper/i, 'peper', 0.5],
 ]
 
+/** Kruiden die bij een gerecht horen, ook als de bereiding ze niet noemt. */
+const SPICES_BY_RECIPE: Record<string, [string, number][]> = {
+  'kip-rijst-broccoli': [['knoflook', 5], ['gember', 10]],
+  bolognese: [['italiaanse-kruiden', 2.5], ['knoflook', 5], ['basilicum', 6]],
+  'zalm-aardappel': [['citroen', 50], ['peterselie', 6]],
+  'wok-bief': [['knoflook', 5], ['gember', 10]],
+  chili: [['knoflook', 5], ['koriander', 6]],
+  'zoete-aardappel-kalkoen': [['paprikapoeder', 2.5], ['provencaalse-kruiden', 2.5]],
+  'kabeljauw-couscous': [['citroen', 50], ['peterselie', 6]],
+  'tofu-wok': [['knoflook', 5], ['gember', 10]],
+  linzencurry: [['knoflook', 5], ['koriander', 6]],
+  varkenshaas: [['provencaalse-kruiden', 2.5]],
+  'pasta-kip-spinazie': [['knoflook', 5], ['basilicum', 6]],
+  'kipdij-traybake': [['paprikapoeder', 2.5], ['knoflook', 5]],
+  'tonijn-kikkererwt': [['peterselie', 6]],
+  'couscous-kip': [['peterselie', 6], ['munt', 6]],
+  linzensoep: [['komijn', 2.5]],
+  'omelet-brood': [['bieslook', 6]],
+  'roerei-toast': [['bieslook', 6]],
+  'tomatensoep': [['basilicum', 6], ['knoflook', 5]],
+  'pasta-salade-tonijn': [['basilicum', 6]],
+  'linzensalade': [['peterselie', 6]],
+  'kip-caesar': [['knoflook', 5]],
+  'poke-zalm': [['gember', 10], ['koriander', 6]],
+  'poke-tofu': [['gember', 10], ['koriander', 6]],
+  'noedelsoep': [['koriander', 6]],
+  hutspot: [['peterselie', 6]],
+  'kipsate': [['knoflook', 5]],
+  'kip-curry': [['knoflook', 5], ['gember', 10], ['koriander', 6]],
+  'garnalen-wok': [['knoflook', 5], ['gember', 10]],
+  'wrap-pizza': [['italiaanse-kruiden', 2.5], ['basilicum', 6]],
+  'ovenschotel-gnocchi': [['italiaanse-kruiden', 2.5], ['basilicum', 6]],
+  'kalkoen-spitskool': [['knoflook', 5]],
+  'witvis-puree': [['citroen', 50], ['peterselie', 6]],
+  'gehaktbal-sperzie': [['paprikapoeder', 2.5]],
+  'zalm-oven': [['citroen', 50], ['peterselie', 6]],
+  'makreel-salade': [['bieslook', 6]],
+  'biefstuk-gnocchi': [['knoflook', 5]],
+  'ovenschotel-zoete-aardappel': [['italiaanse-kruiden', 2.5]],
+  'mosselen-stijl-garnalen': [['knoflook', 5], ['citroen', 50], ['peterselie', 6]],
+  'halloumi-bulgur': [['munt', 6], ['citroen', 50]],
+  'kip-ananas': [['knoflook', 5], ['gember', 10]],
+  'kipgehakt-pasta': [['knoflook', 5], ['italiaanse-kruiden', 2.5]],
+  'kabeljauw-spinazie': [['citroen', 50]],
+  'wraps-garnaal': [['koriander', 6]],
+  'kip-pompoen-oven': [['provencaalse-kruiden', 2.5]],
+  'quinoa-bowl-kip': [['peterselie', 6]],
+  'eiersalade': [['bieslook', 6]],
+  'kipsalade-quinoa': [['munt', 6], ['citroen', 50]],
+}
+
 function addSpices(r: Recipe): Recipe {
   const text = r.steps.join(' ')
   const have = new Set(r.ingredients.map((i) => i.food))
-  const extra = SPICE_RULES.filter(([re, food]) => re.test(text) && !have.has(food))
-    .map(([, food, g]) => ({ food, g, role: 'x' as Role }))
+  const fromSteps: [string, number][] = SPICE_RULES.filter(([re]) => re.test(text)).map(([, food, g]) => [food, g])
+  const all = [...fromSteps, ...(SPICES_BY_RECIPE[r.id] ?? [])]
+  const extra: Ingredient[] = []
+  for (const [food, g] of all) {
+    if (have.has(food) || g <= 0) continue
+    have.add(food)
+    extra.push({ food, g, role: 'x' })
+  }
   return extra.length ? { ...r, ingredients: [...r.ingredients, ...extra] } : r
 }
 RECIPES.splice(0, RECIPES.length, ...RECIPES.map(addSpices))
