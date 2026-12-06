@@ -114,6 +114,7 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 | Afbeeldingen van alle producten: eigen getekende icoontjes, groot en duidelijk (foto's geprobeerd, op verzoek teruggedraaid) | [x] |
 | Productenoverzicht: alle producten visueel per categorie | [x] |
 | Afbeeldingen bij alle oefeningen | [x] |
+| School- en werkdagen: snel ontbijt, lunch en tussendoor om mee te nemen, herinnering de avond ervoor | [x] |
 
 ## Werkwijze in git
 
