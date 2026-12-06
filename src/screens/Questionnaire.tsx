@@ -238,15 +238,6 @@ const STEPS: Step[] = [
       { value: 'goed', label: 'Goed', desc: 'Ik vind koken leuk, mag wat uitgebreider' },
     ]} />,
   },
-  {
-    id: 'budget', title: 'Wat is je budget voor boodschappen?',
-    valid: (p) => p.budget !== null,
-    render: (p, set) => <Options value={p.budget} onChange={(v) => set('budget', v)} options={[
-      { value: 'krap', label: 'Krap', desc: 'Vooral huismerk en goedkope eiwitbronnen' },
-      { value: 'gemiddeld', label: 'Gemiddeld', desc: 'Gewone supermarktboodschappen' },
-      { value: 'ruim', label: 'Ruim', desc: 'Mag af en toe wat duurder' },
-    ]} />,
-  },
 ]
 
 function Summary({ p }: { p: Profile }) {
@@ -264,7 +255,7 @@ function Summary({ p }: { p: Profile }) {
     ['Uitgaan', p.outFrequency === 'nooit' ? 'Bijna nooit' : `${p.outDays.map((d) => WEEKDAYS_LONG[d]).join(', ')} · ~${p.outDrinks} drankjes (${p.outDrinkTypes.join(', ').toLowerCase()})`],
     ['Lust niet', p.dislikes.join(', ') || 'Niks'],
     ['Allergieën', p.allergies.join(', ')],
-    ['Eten', `${p.diet === 'geen' ? 'Alles' : p.diet} · ${p.mealsPerDay}× per dag · koken: ${p.cookingLevel} · budget: ${p.budget}`],
+    ['Eten', `${p.diet === 'geen' ? 'Alles' : p.diet} · ${p.mealsPerDay}× per dag · koken: ${p.cookingLevel}`],
   ]
   return (
     <div className="stack" style={{ gap: 10 }}>
