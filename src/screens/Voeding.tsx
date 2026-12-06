@@ -8,7 +8,7 @@ import { DEFAULT_DRINK_KCAL, drinksKcal, type DrinkType } from '../logic/alcohol
 import { formatNumber } from '../logic/format'
 import { OUT_CHECKLIST, cutBadge, type Counts } from '../logic/goingOut'
 import { addDays, dayMacros, macrosOf, swapOptions } from '../logic/menu'
-import { WEEKDAYS, WEEKDAYS_LONG, type Profile } from '../logic/profile'
+import { WEEKDAYS, WEEKDAYS_LONG, type Profile, type Weekday } from '../logic/profile'
 import { shareText } from '../logic/shopping'
 import type { Nutrition } from '../state/useNutrition'
 
@@ -41,7 +41,7 @@ export function DrinkCounter({ value, onChange }: { value: Counts; onChange: (c:
   )
 }
 
-export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
+export function Voeding({ profile, n }: { profile: Profile; n: Nutrition }) {
   const [weekOffset, setWeekOffset] = useState(0)
   const monday = weekOffset ? n.nextMonday : n.thisMonday
   const todayIso = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
@@ -57,6 +57,9 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
   if (!w || !n.target) return null
 
   const date = addDays(monday, dayIdx)
+  const isSchool = (profile.schoolDays ?? []).includes(dayIdx as Weekday)
+  const isWork = (profile.workDays ?? []).includes(dayIdx as Weekday)
+  const busy = isSchool || isWork
   const day = w.days[dayIdx]
   const base = w.base[dayIdx]
   const m = dayMacros(day)
@@ -98,7 +101,11 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
 
       <section className="glass stack" style={{ gap: 10 }}>
         <div className="row between">
-          <h3 className="h-s" style={{ textTransform: 'capitalize' }}>{WEEKDAYS_LONG[dayIdx]}</h3>
+          <span className="row" style={{ gap: 8 }}>
+            <h3 className="h-s" style={{ textTransform: 'capitalize' }}>{WEEKDAYS_LONG[dayIdx]}</h3>
+            {isSchool && <span className="chip" style={{ minHeight: 24, fontSize: 12 }}>School</span>}
+            {isWork && <span className="chip" style={{ minHeight: 24, fontSize: 12 }}>Werk</span>}
+          </span>
           <button className="chip chip-btn" onClick={() => setOutOpen(true)}><IconBeer size={14} /> {out ? 'Uitgaan gepland' : 'Uitgaan plannen'}</button>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
@@ -106,6 +113,7 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
             <div key={l}><p className="faint small">{l}</p><p className="head" style={{ fontSize: 20, fontWeight: 750, whiteSpace: 'nowrap' }}>{v}</p><p className="faint small">{d}</p></div>
           ))}
         </div>
+        {busy && <p className="small muted">Druk dagje: snel ontbijt (max. ± {profile.busyBreakfastMax ?? 5} min), lunch en tussendoor om mee te nemen.</p>}
         {cut > 0 && <p className="info-box">Na het uitgaan: ± {r(cut)} kcal minder via iets kleinere porties (zie de labels). Je eiwit blijft gelijk en je slaat geen maaltijd over.</p>}
         {out && <div className="stack" style={{ gap: 6 }}>
           <p className="small muted">Verwacht: {Object.entries(out.actual ?? out.expected).filter(([, v]) => v).map(([k, v]) => `${v}× ${DRINK_LABEL[k as DrinkType].toLowerCase()}`).join(', ') || 'geen drankjes'} (± {r(drinksKcal(out.actual ?? out.expected))} kcal)</p>
@@ -122,7 +130,11 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
           <section key={idx} className="glass stack" style={{ gap: 10 }}>
             <button onClick={() => setOpenMeal(open ? null : idx)} className="row between" style={{ background: 'none', border: 0, color: 'inherit', padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}>
               <span className="stack" style={{ gap: 2 }}>
-                <span className="eyebrow">{MEAL_LABEL[meal.type]} · {recipe.minutes} min</span>
+                <span className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                  <span className="eyebrow">{MEAL_LABEL[meal.type]} · {recipe.minutes} min</span>
+                  {busy && recipe.togo && meal.type !== 'avond' && <span className="chip" style={{ minHeight: 20, fontSize: 11, borderColor: 'rgba(60,207,122,.5)' }}>Meenemen</span>}
+                  {busy && recipe.prep && <span className="chip" style={{ minHeight: 20, fontSize: 11, borderColor: 'rgba(242,184,75,.5)' }}>Avond ervoor</span>}
+                </span>
                 <span className="h-s">{recipe.name}</span>
                 <span className="faint small">{r(mm.kcal)} kcal · {r(mm.p)} g eiwit</span>
               </span>
