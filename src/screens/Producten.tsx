@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { AFDELING_ORDER, FOOD, FOODS, type Afdeling } from '../data/foods'
 import { RECIPES } from '../data/recipes'
-import { ProductPhoto } from '../components/ProductPhoto'
+import { ProductArt } from '../components/ProductArt'
 import { usePhotoProgress, usePhotos } from '../state/photos'
 import { Sheet } from '../components/Sheet'
 import { formatNumber } from '../logic/format'
@@ -59,7 +59,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
           <div className="product-grid">
             {g.items.map((p) => (
               <button key={p.id} className="product-tile" onClick={() => setOpen(p.id)}>
-                <ProductPhoto food={p.id} fill />
+                <div className="product-art-fill"><ProductArt food={p.id} fluid /></div>
                 <span className="small" style={{ lineHeight: 1.2, opacity: isDisliked(p, dislikes) ? 0.45 : 1, textDecoration: isDisliked(p, dislikes) ? 'line-through' : undefined }}>{cap(p.name)}</span>
               </button>
             ))}
@@ -70,7 +70,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
 
       <Sheet open={!!f} title={f ? cap(f.name) : ''} onClose={() => setOpen(null)}>
         {f && <>
-          <div style={{ display: 'grid', placeItems: 'center' }}><div style={{ width: 'min(260px, 75vw)' }}><ProductPhoto food={f.id} fill /></div></div>
+          <div style={{ display: 'grid', placeItems: 'center' }}><div className="product-art-fill" style={{ width: 'min(240px, 70vw)' }}><ProductArt food={f.id} fluid /></div></div>
           {credit && <p className="faint" style={{ textAlign: 'center', fontSize: 11, marginTop: -6 }}>Foto: {credit.artist} · <a href={credit.page} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{credit.license}, {credit.source === 'off' ? 'Open Food Facts' : 'Wikimedia Commons'}</a></p>}
           <p className="muted" style={{ textAlign: 'center' }}>{f.jumbo}</p>
           <div className="glass" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, padding: 14, textAlign: 'center' }}>

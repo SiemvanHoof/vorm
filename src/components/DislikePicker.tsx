@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AFDELING_ORDER, FOODS, type Food } from '../data/foods'
 import { isDisliked } from '../logic/menu'
-import { ProductPhoto } from './ProductPhoto'
+import { ProductArt } from './ProductArt'
 
 const norm = (s: string) => s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
@@ -43,7 +43,7 @@ export function DislikePicker({ value, onChange }: { value: string[]; onChange: 
               <button key={f.id} className="row" onClick={() => toggle(f)} aria-pressed={on}
                 style={{ background: 'none', border: 0, color: 'inherit', padding: '6px 0', textAlign: 'left', cursor: 'pointer', font: 'inherit', minHeight: 44 }}>
                 <span className={`check ${on ? 'on' : ''}`} style={{ width: 26, height: 26, flexShrink: 0, background: on ? 'var(--accent)' : undefined, borderColor: on ? 'var(--accent)' : undefined, color: '#fff' }}>{on && '✕'}</span>
-                <ProductPhoto food={f.id} size={52} />
+                <ProductArt food={f.id} size={52} />
                 <span className="stack" style={{ gap: 0, flex: 1 }}>
                   <span style={{ textDecoration: on ? 'line-through' : undefined, opacity: on ? 0.6 : 1 }}>{f.name.charAt(0).toUpperCase() + f.name.slice(1)}</span>
                   <span className="faint" style={{ fontSize: 12 }}>{f.jumbo}</span>

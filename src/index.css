@@ -276,3 +276,6 @@ p { margin: 0; }
 /* A–Z-index */
 .az-index { position: fixed; right: 4px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; z-index: 30; }
 .az-index button { background: none; border: 0; color: var(--accent); font: 700 11px var(--font-body); padding: 2px 6px; min-width: 24px; cursor: pointer; }
+
+/* Getekend productbeeld dat de tegel vult */
+.product-art-fill { width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; }
