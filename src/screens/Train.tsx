@@ -72,7 +72,7 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
         <section className="glass hero stack" style={{ gap: 8, animation: 'fade-in .4s ease both' }}>
           <span className="chip accent" style={{ alignSelf: 'flex-start' }}>Voltooid ✓</span>
           <h2 className="h-m">{justDone.session}</h2>
-          <p className="muted small">{progress(justDone).done} sets · {formatNumber(workoutVolume(justDone))} kg volume · {formatDuration((justDone.finishedAt! - justDone.startedAt) / 1000)}</p>
+          <p className="muted small">{progress(justDone).done} {progress(justDone).done === 1 ? 'set' : 'sets'} · {formatNumber(workoutVolume(justDone))} kg volume · {formatDuration((justDone.finishedAt! - justDone.startedAt) / 1000)}</p>
         </section>
       )}
 

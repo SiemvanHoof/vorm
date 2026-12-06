@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { formatDuration } from '../logic/format'
 
 export interface RestState { endsAt: number | null; pausedLeft: number | null; total: number }
@@ -44,9 +45,9 @@ export function RestTimer({ rest, onChange, nextLabel }: { rest: RestState; onCh
     </div>
   )
 
-  return big ? (
+  return createPortal(big ? (
     <div className="sheet-backdrop" style={{ alignItems: 'center' }} onClick={() => setBig(false)}>
-      <div className="glass strong stack" style={{ width: 'min(360px, 90vw)', alignItems: 'center', gap: 18, padding: 28, borderRadius: 32 }} onClick={(e) => e.stopPropagation()}>
+      <div className="glass strong stack" style={{ width: 'min(360px, 90vw)', alignItems: 'center', gap: 18, padding: 28, borderRadius: 32, background: 'linear-gradient(180deg, #2a1214, #141011)' }} onClick={(e) => e.stopPropagation()}>
         <p className="eyebrow">Rust</p>
         <div style={{ position: 'relative', width: 220, height: 220 }}>
           <svg width="220" height="220" viewBox="0 0 220 220" style={{ transform: 'rotate(-90deg)' }}>
@@ -78,5 +79,5 @@ export function RestTimer({ rest, onChange, nextLabel }: { rest: RestState; onCh
         {controls}
       </div>
     </div>
-  )
+  ), document.body)
 }
