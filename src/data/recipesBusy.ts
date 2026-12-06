@@ -52,7 +52,7 @@ export const BUSY_RECIPES: Recipe[] = [
   R('krentenbol-hutten', 'Krentenbol met hüttenkäse', 'tussendoor', 2, 'krentenbol 60 c, huttenkase 100 p',
     ['Snijd de krentenbol open en smeer hüttenkäse erop.'], { togo: true }),
 
-  // ---------- Upfront (Albert Heijn): alleen op school- en werkdagen ----------
+  // ---------- Upfront (AH of upfront.nl): alleen op school- en werkdagen ----------
   R('upfront-oats-banaan', 'Upfront oats appel-kaneel met banaan', 'ontbijt', 3, 'upfront-oats 75 p, banaan 115 v',
     ['Meng 75 g (3 scoops) met 90 ml kokend water, goed roeren.', 'Laat 3–5 minuten staan en eet met een banaan.'], { busyOnly: true }),
   R('upfront-oats-choco-skyr', 'Upfront oats chocolade met skyr', 'ontbijt', 3, 'upfront-oats-choco 75 p, skyr 150 p, frambozen 75 v',
