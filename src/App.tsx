@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { TabBar, TABS, type TabId } from './components/TabBar'
 import { getSetting, setSetting } from './db'
+import { planFromProfileTraining } from './logic/plan'
 import { emptyProfile, type Profile } from './logic/profile'
 import { Home } from './screens/Home'
 import { Plan } from './screens/Plan'
@@ -22,6 +23,13 @@ export default function App() {
   const [tab, setTab] = useState<TabId>(tabFromHash)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [draft, setDraft] = useState<{ p: Profile; step: number }>({ p: emptyProfile(), step: 0 })
+  const [swaps, setSwaps] = useState<Record<string, string>>({})
+  const plan = useMemo(() => (profile ? planFromProfileTraining(profile, swaps) : null), [profile, swaps])
+  const swap = (key: string, id: string) => {
+    const next = { ...swaps, [key]: id }
+    setSwaps(next)
+    setSetting('swaps', next)
+  }
 
   useEffect(() => {
     (async () => {
@@ -30,6 +38,7 @@ export default function App() {
       const d = await getSetting<Profile | null>('profileDraft', null)
       const step = await getSetting('qStep', 0)
       setProfile(prof)
+      setSwaps(await getSetting<Record<string, string>>('swaps', {}))
       if (d) setDraft({ p: { ...emptyProfile(), ...d }, step })
       setMode(prof || welcomed ? 'app' : 'welcome')
     })()
@@ -49,6 +58,7 @@ export default function App() {
     await setSetting('profile', p)
     await setSetting('welcomed', true)
     await setSetting('qStep', 0)
+    if (!(await getSetting<number | null>('planStart', null))) await setSetting('planStart', Date.now())
     setProfile(p)
     setDraft({ p, step: 0 })
     setMode('app')
@@ -72,8 +82,8 @@ export default function App() {
         <>
           <main key={tab}>
             {tab === 'home' && <Home profile={profile} onTrain={() => go('train')} onQuestionnaire={() => startQuestionnaire()} />}
-            {tab === 'plan' && <Plan />}
-            {tab === 'train' && <Train />}
+            {tab === 'plan' && <Plan profile={profile} plan={plan} onSwap={swap} />}
+            {tab === 'train' && <Train profile={profile} plan={plan} onSwap={swap} />}
             {tab === 'stats' && <Stats />}
             {tab === 'profiel' && <Profiel profile={profile} onRedo={() => startQuestionnaire(true)}
               onReset={async () => { await setSetting('welcomed', false); setMode('welcome') }} />}
