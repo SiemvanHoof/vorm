@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
+import type { Workout } from './logic/workout'
 
 /** Losse instellingen (sleutel → waarde). Volgende stappen voegen tabellen toe (profiel, workouts, gewicht, ...). */
 export interface Setting {
@@ -8,10 +9,15 @@ export interface Setting {
 
 export const db = new Dexie('vorm') as Dexie & {
   settings: EntityTable<Setting, 'key'>
+  workouts: EntityTable<Workout, 'id'>
 }
 
 db.version(1).stores({
   settings: 'key',
+})
+db.version(2).stores({
+  settings: 'key',
+  workouts: '++id, session, startedAt',
 })
 
 export async function getSetting<T>(key: string, fallback: T): Promise<T> {
