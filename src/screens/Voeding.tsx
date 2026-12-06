@@ -111,7 +111,7 @@ export function Voeding({ profile, n }: { profile: Profile; n: Nutrition }) {
             {isSchool && <span className="chip" style={{ minHeight: 24, fontSize: 12 }}>School</span>}
             {isWork && <span className="chip" style={{ minHeight: 24, fontSize: 12 }}>Werk</span>}
           </span>
-          <button className="chip chip-btn" onClick={() => setOutOpen(true)}><IconBeer size={14} /> {out ? 'Uitgaan gepland' : 'Uitgaan plannen'}</button>
+          <button className="chip chip-btn" style={{ whiteSpace: 'nowrap' }} onClick={() => setOutOpen(true)}><IconBeer size={14} /> {out ? 'Uitgaan ✓' : 'Uitgaan'}</button>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
           {[['kcal', r(m.kcal), `doel ${r(n.target.kcal - cut)}`], ['eiwit', `${r(m.p)} g`, `doel ${r(n.target.protein)} g`], ['kh / vet', `${r(m.c)} / ${r(m.f)}`, 'gram']].map(([l, v, d]) => (
