@@ -92,10 +92,10 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
           <h3 className="h-s" style={{ textTransform: 'capitalize' }}>{WEEKDAYS_LONG[dayIdx]}</h3>
           <button className="chip chip-btn" onClick={() => setOutOpen(true)}><IconBeer size={14} /> {out ? 'Uitgaan gepland' : 'Uitgaan plannen'}</button>
         </div>
-        <div className="row" style={{ gap: 18 }}>
-          <div><p className="faint small">kcal</p><p className="head" style={{ fontSize: 22, fontWeight: 750 }}>{r(m.kcal)} <span className="faint small">/ {r(n.target.kcal - cut)}</span></p></div>
-          <div><p className="faint small">eiwit</p><p className="head" style={{ fontSize: 22, fontWeight: 750 }}>{r(m.p)} g <span className="faint small">/ {r(n.target.protein)}</span></p></div>
-          <div><p className="faint small">kh · vet</p><p className="head" style={{ fontSize: 22, fontWeight: 750 }}>{r(m.c)} · {r(m.f)}</p></div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
+          {[['kcal', r(m.kcal), `doel ${r(n.target.kcal - cut)}`], ['eiwit', `${r(m.p)} g`, `doel ${r(n.target.protein)} g`], ['kh / vet', `${r(m.c)} / ${r(m.f)}`, 'gram']].map(([l, v, d]) => (
+            <div key={l}><p className="faint small">{l}</p><p className="head" style={{ fontSize: 20, fontWeight: 750, whiteSpace: 'nowrap' }}>{v}</p><p className="faint small">{d}</p></div>
+          ))}
         </div>
         {cut > 0 && <p className="info-box">Na het uitgaan: ± {r(cut)} kcal minder via iets kleinere porties (zie de labels). Je eiwit blijft gelijk en je slaat geen maaltijd over.</p>}
         {out && <div className="stack" style={{ gap: 6 }}>
