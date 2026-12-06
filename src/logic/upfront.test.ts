@@ -10,7 +10,7 @@ const upfront = RECIPES.filter((r) => r.busyOnly).map((r) => r.id)
 
 describe('Upfront', () => {
   it('etiketwaarden kloppen met de kcal (4·E + 4·K + 9·V binnen 10%)', () => {
-    for (const id of ['upfront-oats', 'upfront-oats-choco', 'upfront-granola', 'upfront-rijstpudding', 'upfront-reep', 'upfront-reep-vegan']) {
+    for (const id of ['upfront-oats', 'upfront-oats-choco', 'upfront-granola', 'upfront-rijstpudding', 'upfront-reep', 'upfront-reep-vegan', 'upfront-chiapudding', 'upfront-baked-oats', 'upfront-milkshake', 'upfront-reep-pinda', 'upfront-jerky']) {
       const f = FOOD[id]
       expect(Math.abs(f.p * 4 + f.c * 4 + f.f * 9 - f.kcal) / f.kcal, id).toBeLessThan(0.1)
     }
@@ -34,6 +34,9 @@ describe('Upfront', () => {
     const t = { kcal: 2800, protein: 150 }
     const week = buildWeek('2027-01-04', mealSlots(4), t, none, {}, (i) => (i < 5 ? busy : free))
     for (const d of week) expect(withinMargin(d, t)).toBe(true)
+  })
+  it('webshopproducten staan met hun winkel in de naam', () => {
+    for (const f of Object.values(FOOD).filter((x) => x.group === 'upfront')) expect(f.jumbo).toMatch(/\((AH|upfront\.nl)\)$/)
   })
   it('Upfront-ontbijt is snel (≤ 5 min)', () => {
     for (const id of upfront) if (RECIPE[id].meal === 'ontbijt') expect(RECIPE[id].minutes).toBeLessThanOrEqual(5)
