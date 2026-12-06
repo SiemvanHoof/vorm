@@ -5,7 +5,7 @@
  */
 import { FOOD } from '../data/foods'
 import { DEFAULT_DRINK_KCAL, HIGH_DRINK_COUNT, drinksKcal, rebalance, totalDrinks, type DrinkType } from './alcohol'
-import { addDays, type MenuDay, type MenuIngredient } from './menu'
+import { PROTEIN_MARGIN_G, addDays, dayMacros, type MenuDay, type MenuIngredient } from './menu'
 import type { Profile } from './profile'
 
 export type Counts = Partial<Record<DrinkType, number>>
@@ -47,9 +47,13 @@ export function cutsPerDay(plan: OutPlan, dayKcal: number, rmr: number, kcalPerD
 
 const stepOf = (i: MenuIngredient) => { const f = FOOD[i.food]; return f.unit ? f.unit.g : (f.step ?? 5) }
 
-/** Maakt porties kleiner tot `kcal` eraf is. Volgorde: vet, dan koolhydraten (rijst/pasta/aardappel), dan brood e.d. */
-export function applyCut(day: MenuDay, kcal: number, maxProteinDrop = 4): MenuDay {
+/**
+ * Maakt porties kleiner tot `kcal` eraf is. Volgorde: vet, dan koolhydraten (rijst/pasta/aardappel), dan brood e.d.
+ * Eiwit blijft binnen de marge van je doel: met `targetProtein` mag het eiwit zakken tot net boven (doel − 10 g).
+ */
+export function applyCut(day: MenuDay, kcal: number, targetProtein?: number): MenuDay {
   if (kcal <= 0) return day
+  const maxProteinDrop = targetProtein === undefined ? 4 : Math.max(2, dayMacros(day).p - (targetProtein - PROTEIN_MARGIN_G) - 1)
   const out: MenuDay = { ...day, meals: day.meals.map((m) => ({ ...m, ingredients: m.ingredients.map((i) => ({ ...i })) })) }
   const all = out.meals.flatMap((m) => m.ingredients)
   const original = new Map(all.map((i) => [i, i.g]))
