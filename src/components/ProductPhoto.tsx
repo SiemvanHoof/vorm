@@ -13,7 +13,7 @@ export function ProductPhoto({ food, size = 48, rounded = 0.24, fill = false }: 
   const box = fill ? { width: '100%', aspectRatio: '1 / 1', borderRadius: 18 } : { width: size, height: size, borderRadius: size * rounded }
   if (!photo || failed) {
     return fill
-      ? <div style={{ ...box, display: 'grid', placeItems: 'center', overflow: 'hidden' }}><ProductArt food={food} size={160} rounded={0} /></div>
+      ? <div style={{ ...box, overflow: 'hidden' }}><ProductArt food={food} fluid /></div>
       : <ProductArt food={food} size={size} rounded={rounded} />
   }
   const pack = photo.source === 'off'

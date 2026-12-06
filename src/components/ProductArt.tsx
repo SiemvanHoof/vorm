@@ -85,12 +85,12 @@ function Shape({ a }: { a: Art }) {
   }
 }
 
-export function ProductArt({ food, size = 48, rounded = 0.3 }: { food: string; size?: number; rounded?: number }) {
+export function ProductArt({ food, size = 48, rounded = 0.3, fluid = false }: { food: string; size?: number; rounded?: number; fluid?: boolean }) {
   const a = ART[food]
   return (
-    <div aria-hidden style={{ width: size, height: size, borderRadius: size * rounded, flexShrink: 0, overflow: 'hidden',
+    <div aria-hidden style={{ width: fluid ? '100%' : size, height: fluid ? '100%' : size, borderRadius: fluid ? 'inherit' : size * rounded, flexShrink: 0, overflow: 'hidden',
       background: `radial-gradient(circle at 30% 25%, ${a?.tile ?? '#3a2a2b'}, #1b1415 90%)`, border: '1px solid rgba(255,255,255,.08)' }}>
-      <svg viewBox="0 0 64 64" width={size} height={size}>{a ? <Shape a={a} /> : <circle cx="32" cy="32" r="14" fill="#666" />}</svg>
+      <svg viewBox="0 0 64 64" width={fluid ? '100%' : size} height={fluid ? '100%' : size}>{a ? <Shape a={a} /> : <circle cx="32" cy="32" r="14" fill="#666" />}</svg>
     </div>
   )
 }
