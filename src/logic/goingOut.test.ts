@@ -26,24 +26,24 @@ describe('bijsturen na het uitgaan', () => {
   })
   it('alleen porties kleiner: zelfde gerechten, geen nieuwe ingrediënten', () => {
     const day = week[6]
-    const cut = applyCut(day, 300)
+    const cut = applyCut(day, 300, t.protein)
     expect(cut.meals.map((m) => m.recipeId)).toEqual(day.meals.map((m) => m.recipeId))
     expect(cut.meals.flatMap((m) => m.ingredients.map((i) => i.food))).toEqual(day.meals.flatMap((m) => m.ingredients.map((i) => i.food)))
     cut.meals.flatMap((m) => m.ingredients).forEach((i, k) => expect(i.g).toBeLessThanOrEqual(day.meals.flatMap((m) => m.ingredients)[k].g))
   })
   it('haalt ongeveer de gevraagde kcal eraf', () => {
     const before = dayMacros(week[6]).kcal
-    const after = dayMacros(applyCut(week[6], 300)).kcal
+    const after = dayMacros(applyCut(week[6], 300, t.protein)).kcal
     expect(before - after).toBeGreaterThan(220)
     expect(before - after).toBeLessThan(380)
   })
   it('eiwit blijft op doel (±10 g)', () => {
     for (const d of week) {
-      expect(Math.abs(dayMacros(applyCut(d, 300)).p - t.protein)).toBeLessThanOrEqual(10)
+      expect(Math.abs(dayMacros(applyCut(d, 300, t.protein)).p - t.protein)).toBeLessThanOrEqual(10)
     }
   })
   it('alleen koolhydraat- en vetbronnen worden kleiner', () => {
-    const cut = applyCut(week[2], 300)
+    const cut = applyCut(week[2], 300, t.protein)
     for (const i of cut.meals.flatMap((m) => m.ingredients)) if (i.cut) expect(['c', 'f', 'x']).toContain(i.role)
   })
   it('badge-tekst', () => {

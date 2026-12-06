@@ -56,7 +56,7 @@ export function useNutrition(profile: Profile | null) {
   const week = useCallback((monday: string): { base: MenuDay[]; days: MenuDay[] } | null => {
     if (!target || !filters) return null
     const base = buildWeek(monday, slots, target, filters, swaps, ctxFor)
-    return { base, days: base.map((d) => applyCut(d, cuts[d.date] ?? 0)) }
+    return { base, days: base.map((d) => applyCut(d, cuts[d.date] ?? 0, target.protein)) }
   }, [target, filters, slots, swaps, cuts, ctxFor])
 
   const [menuChangedAt, setMenuChangedAt] = useState(0)
