@@ -190,6 +190,7 @@ export function Voeding({ n }: { profile: Profile; n: Nutrition }) {
                   <button key={i.food} className="row" onClick={() => n.toggleChecked(monday, i.food)}
                     style={{ background: 'none', border: 0, color: 'inherit', padding: '4px 0', textAlign: 'left', cursor: 'pointer', font: 'inherit', minHeight: 44, opacity: on ? 0.45 : 1 }}>
                     <span className={`check ${on ? 'on' : ''}`} style={{ width: 26, height: 26 }}>{on && '✓'}</span>
+                    <ProductArt food={i.food} size={40} />
                     <span className="stack" style={{ gap: 0, flex: 1 }}>
                       <span style={{ textDecoration: on ? 'line-through' : undefined }}>{i.product}</span>
                     </span>
