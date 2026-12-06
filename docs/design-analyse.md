@@ -102,9 +102,9 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Zoekknop + filterchips per spiergroep (All, Chest, Back…) | Zoeken + filter per spier | [ ] |
-| Alfabetische lijst met afbeelding, naam, spieren | Lijst met spierkaart-afbeelding | [ ] |
-| A–Z-index aan de rechterkant | A–Z-snelindex | [ ] |
+| Zoekknop + filterchips per spiergroep (All, Chest, Back…) | Zoeken + filter per spier | [x] |
+| Alfabetische lijst met afbeelding, naam, spieren | Lijst met spierkaart-afbeelding | [x] |
+| A–Z-index aan de rechterkant | A–Z-snelindex | [x] |
 
 ## 10. Eigen toevoegingen (verzoek van Siem)
 
@@ -113,7 +113,7 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 | Kruiden en smaakmakers als producten, ook in recepten en boodschappenlijst | [x] |
 | Afbeeldingen van alle producten (eigen illustraties, geen Jumbo-foto's) | [x] |
 | Productenoverzicht: alle producten visueel per categorie | [x] |
-| Afbeeldingen bij alle oefeningen | [ ] |
+| Afbeeldingen bij alle oefeningen | [x] |
 
 ## Werkwijze in git
 
