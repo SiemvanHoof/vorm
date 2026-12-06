@@ -3,6 +3,7 @@ import { TabBar, TABS, type TabId } from './components/TabBar'
 import { getSetting, setSetting } from './db'
 import { planFromProfileTraining } from './logic/plan'
 import { emptyProfile, type Profile } from './logic/profile'
+import { Eten } from './screens/Eten'
 import { Home } from './screens/Home'
 import { Plan } from './screens/Plan'
 import { Profiel } from './screens/Profiel'
@@ -84,7 +85,8 @@ export default function App() {
         <>
           <main key={tab}>
             {tab === 'home' && <Home profile={profile} nutrition={nutrition} onTrain={() => go('train')} onQuestionnaire={() => startQuestionnaire()} />}
-            {tab === 'plan' && <Plan profile={profile} plan={plan} onSwap={swap} nutrition={nutrition} />}
+            {tab === 'plan' && <Plan profile={profile} plan={plan} onSwap={swap} />}
+            {tab === 'eten' && <Eten profile={profile} nutrition={nutrition} />}
             {tab === 'train' && <Train profile={profile} plan={plan} onSwap={swap} />}
             {tab === 'stats' && <Stats />}
             {tab === 'profiel' && <Profiel profile={profile} onRedo={() => startQuestionnaire(true)}

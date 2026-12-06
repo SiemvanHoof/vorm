@@ -29,7 +29,7 @@ export function Home({ profile, nutrition, onTrain, onQuestionnaire }: { profile
         </div>
         {profile ? <>
           <h2 className="h-m">Je profiel is klaar ✓</h2>
-          <p className="muted small">Je trainingsschema en weekmenu staan klaar onder Plan.</p>
+          <p className="muted small">Je trainingsschema staat onder Plan, je weekmenu onder Eten.</p>
           <SegBar total={7} done={3} />
           <button className="btn btn-primary" onClick={onTrain}><IconTrain size={20} /> Naar training</button>
         </> : <>

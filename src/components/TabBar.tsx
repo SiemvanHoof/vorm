@@ -1,11 +1,12 @@
-import { IconHome, IconPlan, IconStats, IconTrain, IconUser } from './Icons'
+import { IconFood, IconHome, IconPlan, IconStats, IconTrain, IconUser } from './Icons'
 
-export type TabId = 'home' | 'plan' | 'train' | 'stats' | 'profiel'
+export type TabId = 'home' | 'plan' | 'train' | 'eten' | 'stats' | 'profiel'
 
 export const TABS: { id: TabId; label: string; Icon: typeof IconHome }[] = [
   { id: 'home', label: 'Home', Icon: IconHome },
   { id: 'plan', label: 'Plan', Icon: IconPlan },
   { id: 'train', label: 'Train', Icon: IconTrain },
+  { id: 'eten', label: 'Eten', Icon: IconFood },
   { id: 'stats', label: 'Stats', Icon: IconStats },
   { id: 'profiel', label: 'Profiel', Icon: IconUser },
 ]
