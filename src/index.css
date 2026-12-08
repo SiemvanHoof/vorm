@@ -193,7 +193,6 @@ p { margin: 0; }
 .tab.active { color: var(--text); background: rgba(255, 255, 255, 0.08); }
 /* Actieve tab: icoon gevuld in oranje, zoals in het design */
 .tab.active svg { color: var(--accent); fill: rgba(var(--accent-rgb), .28); }
-.tab.active svg { color: var(--accent); }
 
 /* Lege-staat */
 .empty { text-align: center; padding: 28px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
