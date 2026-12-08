@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { ExerciseImage } from '../components/ExerciseImage'
+import { SessionView } from '../components/SessionView'
 import { IconTrain } from '../components/Icons'
 import { Logger } from '../components/Logger'
 import { EmptyState, ScreenHeader } from '../components/ui'
 import { db, getSetting, setSetting } from '../db'
-import { EXERCISE_BY_ID, availableFrom, injuredJoints } from '../logic/exercises'
+import { availableFrom, injuredJoints } from '../logic/exercises'
 import { formatNumber } from '../logic/format'
 import type { Session, TrainingPlan } from '../logic/plan'
-import { WEEKDAYS_LONG, type Profile } from '../logic/profile'
+import type { Profile } from '../logic/profile'
+import { nextWorkout, weekStart } from '../logic/home'
+import { planWeek } from '../logic/stats'
 import { createWorkout, deloadSuggested, summarize, workoutVolume, type Workout } from '../logic/workout'
 import { WorkoutSummaryView } from '../components/WorkoutSummaryView'
 
@@ -20,6 +22,7 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
   const [since, setSince] = useState(Date.now())
   const [viewing, setViewing] = useState<Workout | null>(null)
   const [planStart, setPlanStart] = useState(Date.now())
+  const [picked, setPicked] = useState<string | null>(null)
 
   useEffect(() => {
     (async () => {
@@ -42,7 +45,7 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
   const injured = injuredJoints(profile.injuries)
 
   const save = (w: Workout | null) => { setActive(w); setSetting('activeWorkout', w) }
-  const start = (s: Session) => { setViewing(null); save(createWorkout(s, history, Date.now() < deloadUntil)) }
+  const start = (s: Session) => { setViewing(null); setPicked(null); save(createWorkout(s, history, Date.now() < deloadUntil)) }
 
   if (active) {
     return <Logger workout={active} onChange={save} available={available} injured={injured}
@@ -62,12 +65,17 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
     return <div className="screen"><WorkoutSummaryView workout={viewing} s={summarize(viewing, history.filter((h) => h.id !== viewing.id), planStart)} onClose={() => setViewing(null)} /></div>
   }
 
-  const todayIdx = (new Date().getDay() + 6) % 7
-  // Eerstvolgende geplande sessie vanaf vandaag
-  let nextDay = -1
-  for (let k = 0; k < 7; k++) if (plan.week[(todayIdx + k) % 7].session) { nextDay = (todayIdx + k) % 7; break }
-  const nextSession = nextDay >= 0 ? plan.sessions.find((s) => s.name === plan.week[nextDay].session)! : plan.sessions[0]
-  const isToday = nextDay === todayIdx
+  const now = new Date()
+  const finished = history.filter((w) => w.finishedAt)
+  const next = nextWorkout(plan, finished, now)
+  const nextSession = (picked && plan.sessions.find((x) => x.name === picked)) || next?.session || plan.sessions[0]
+  const isNext = !picked || picked === next?.session.name
+  const monday = weekStart(now)
+  const doneThisWeek = finished.filter((w) => w.startedAt >= monday).length
+  const sessionDate = isNext && next ? next.date : now.getTime()
+  const dayNr = sessionDate < monday + 7 * DAY_MS ? doneThisWeek + 1 : 1
+  const todayStart = new Date(now).setHours(0, 0, 0, 0)
+  const doneToday = new Set(finished.filter((w) => w.startedAt >= todayStart && w.session === nextSession.name).flatMap((w) => w.exercises.map((e) => e.exerciseId)))
   const deloadActive = Date.now() < deloadUntil
   const suggestDeload = !deloadActive && deloadSuggested(since, history, nextSession.name)
   const recent = [...history].reverse().slice(0, 5)
@@ -89,29 +97,14 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
         </section>
       )}
 
-      <section className="glass hero stack" style={{ gap: 12 }}>
-        <div className="row between">
-          <span className="chip accent">{isToday ? 'Vandaag' : nextDay >= 0 ? `Volgende: ${WEEKDAYS_LONG[nextDay]}` : 'Volgende'}</span>
-          <span className="faint small">± {nextSession.estMinutes} min{deloadActive ? ' · deload' : ''}</span>
-        </div>
-        <h2 className="h-l">{nextSession.name}</h2>
-        <div className="stack" style={{ gap: 6 }}>
-          {nextSession.exercises.map((p, i) => {
-            const ex = EXERCISE_BY_ID[p.exerciseId]
-            return <div key={i} className="row small" style={{ gap: 10 }}>
-              <ExerciseImage id={p.exerciseId} size={44} />
-              <span style={{ flex: 1 }}>{ex.name}</span>
-              <span className="muted">{p.sets}×{p.reps.min}–{p.reps.max}</span>
-            </div>
-          })}
-        </div>
-        <button className="btn btn-accent" onClick={() => start(nextSession)}><IconTrain size={20} /> Start workout</button>
-      </section>
+      {picked && <button className="btn btn-secondary btn-small" style={{ alignSelf: 'flex-start' }} onClick={() => setPicked(null)}>← Terug naar je volgende workout</button>}
+      <SessionView session={nextSession} inDays={isNext && next ? next.inDays : null} week={planWeek(planStart, sessionDate)} day={dayNr}
+        history={finished} doneToday={doneToday} deload={deloadActive} onStart={() => start(nextSession)} />
 
-      <h2 className="h-s">Andere sessie starten</h2>
+      <h2 className="h-s">Andere sessie bekijken</h2>
       <div className="stack" style={{ gap: 8 }}>
         {plan.sessions.filter((s) => s !== nextSession).map((s) => (
-          <button key={s.name} className="option" onClick={() => start(s)}>
+          <button key={s.name} className="option" onClick={() => { setPicked(s.name); scrollTo({ top: 0, behavior: 'smooth' }) }}>
             <span className="stack" style={{ gap: 2, flex: 1 }}>
               <span style={{ fontWeight: 600 }}>{s.name}</span>
               <span className="muted small">{s.exercises.length} oefeningen · ± {s.estMinutes} min</span>
