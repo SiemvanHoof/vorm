@@ -24,7 +24,7 @@ export function StrengthCard({ workouts }: { workouts: Workout[] }) {
       <p className="eyebrow">Kracht per oefening</p>
       <div className="hscroll" style={{ gap: 8 }}>
         {list.map((x) => (
-          <button key={x} className={`chip-btn${x === id ? ' on' : ''}`} aria-pressed={x === id} onClick={() => setSel(x)}>{EXERCISE_BY_ID[x]?.name ?? x}</button>
+          <button key={x} className={`chip chip-btn${x === id ? ' on' : ''}`} aria-pressed={x === id} onClick={() => setSel(x)}>{EXERCISE_BY_ID[x]?.name ?? x}</button>
         ))}
       </div>
       <div className="row between" style={{ alignItems: 'flex-end' }}>
