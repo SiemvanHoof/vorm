@@ -8,7 +8,7 @@ import { MuscleMap } from './MuscleMap'
 /** Samenvatting na de workout: hero met spierkaart, chips, 'Voltooid · datum', week/dag en Quick stats. */
 export function WorkoutSummaryView({ workout, s, onClose }: { workout: Workout; s: WorkoutSummary; onClose: () => void }) {
   const muscles = new Set<Muscle>(); const helpers = new Set<Muscle>()
-  for (const e of workout.exercises) {
+  for (const e of workout.exercises.filter((x) => x.sets.some((st) => st.done))) {
     const ex = EXERCISE_BY_ID[e.exerciseId]
     ex.primary.forEach((m) => muscles.add(m)); ex.secondary.forEach((m) => helpers.add(m))
   }
@@ -24,11 +24,11 @@ export function WorkoutSummaryView({ workout, s, onClose }: { workout: Workout; 
         <div className="stack" style={{ gap: 10, padding: '0 18px 16px', position: 'relative' }}>
           <h1 className="h-l">{workout.session}</h1>
           <div className="chips">
-            {chip(<IconBolt size={14} />, `${s.exercises} oefeningen`)}
+            {chip(<IconBolt size={14} />, `${s.exercises} ${s.exercises === 1 ? 'oefening' : 'oefeningen'}`)}
             {chip(<IconClock size={14} />, `${s.minutes} min`)}
             {s.prs.length > 0 && chip(<IconTrophy size={14} />, `${s.prs.length} ${s.prs.length === 1 ? 'nieuw record' : 'nieuwe records'}`)}
             {pct !== null && chip(<IconTrend size={14} />, `${pct >= 0 ? '+' : ''}${pct}% volume`)}
-            {chip(<IconWeight size={14} />, `${formatNumber(Math.round(s.volume))} kg totaal`)}
+            {s.volume > 0 && chip(<IconWeight size={14} />, `${formatNumber(Math.round(s.volume))} kg totaal`)}
           </div>
         </div>
         <div className="summary-done">Voltooid · {date}</div>
