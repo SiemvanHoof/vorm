@@ -341,3 +341,11 @@ p { margin: 0; }
 .stat-big { width: 160px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; }
 .stat-big .head { font-size: 30px; }
 .stat-big .head b { font-weight: 750; }
+
+/* Stats */
+.day-input { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; flex: 1; min-width: 0; }
+.day-input input { background: none; border: 0; outline: 0; color: var(--text); font: 750 28px var(--font-head); width: 100%; min-width: 0; padding: 0; }
+.day-input input::placeholder { color: var(--text-3); }
+.notice { border-radius: 18px; padding: 12px 14px; font-size: 14px; line-height: 1.45; background: rgba(242,184,75,.12); border: 1px solid rgba(242,184,75,.35); }
+.notice.good { background: rgba(60,207,122,.1); border-color: rgba(60,207,122,.3); }
+.big-num { font: 750 34px var(--font-head); line-height: 1; }
