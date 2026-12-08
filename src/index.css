@@ -9,6 +9,11 @@
   --success: #3ccf7a;
   --warning: #f2b84b;
 
+  /* Status */
+  --done: #3ccf7a;
+  --current: #f2b84b;
+  --missed: #e0303a;
+
   --text: #ffffff;
   --text-2: rgba(255, 255, 255, 0.62);
   --text-3: rgba(255, 255, 255, 0.4);
@@ -113,6 +118,7 @@ p { margin: 0; }
   background: var(--glass); color: var(--text); border-color: var(--glass-border);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
 }
+.btn-accent { background: linear-gradient(180deg, #d8202c, #a5121c); color: #fff; box-shadow: 0 8px 24px rgba(200, 20, 30, .35); }
 .btn-small { min-height: var(--tap); padding: 0 16px; font-size: 14px; white-space: nowrap; }
 .btn-block { width: 100%; }
 .icon-btn {
