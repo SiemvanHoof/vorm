@@ -1,7 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { BodyFatArt } from '../components/BodyFatArt'
-import { DayPicker, MultiChips, NumberField, Options, Stepper } from '../components/form'
+import { ChipChoice, DayPicker, MultiChips, Options, Stepper } from '../components/form'
 import { DislikePicker } from '../components/DislikePicker'
+import { GenderCards } from '../components/GenderCards'
+import { RulerSlider } from '../components/RulerSlider'
+import { WheelPicker } from '../components/WheelPicker'
 import { setSetting } from '../db'
 import {
   BODY_FAT_RANGES, MAX_AGE, MIN_AGE, WEEKDAYS_LONG, bmi, deficitAllowed, inRange,
@@ -38,7 +41,7 @@ const STEPS: Step[] = [
     help: 'Je leeftijd telt mee in de berekening van wat je lichaam in rust verbruikt.',
     valid: (p) => inRange(p.age, MIN_AGE, MAX_AGE),
     render: (p, set) => <>
-      <NumberField value={p.age} onChange={(v) => set('age', v)} unit="jaar" min={MIN_AGE} max={MAX_AGE} />
+      <WheelPicker value={p.age} onChange={(v) => set('age', v)} unit="jaar" label="Leeftijd" startAt={18} min={MIN_AGE} max={MAX_AGE} />
       {p.age !== null && p.age < 18 && p.age >= MIN_AGE && (
         <p className="info-box">Onder de 18 maakt VORM geen plan om af te vallen; je lichaam groeit nog. Je krijgt wel een plan voor spieropbouw.</p>
       )}
@@ -48,13 +51,13 @@ const STEPS: Step[] = [
     id: 'sex', title: 'Wat is je geslacht?',
     help: 'Nodig voor de rekenformule van je verbruik. Mannen en vrouwen verbruiken gemiddeld iets anders.',
     valid: (p) => p.sex !== null,
-    render: (p, set) => <Options value={p.sex} onChange={(v) => { set('sex', v); set('bodyFat', null) }}
-      options={[{ value: 'man', label: 'Man' }, { value: 'vrouw', label: 'Vrouw' }]} />,
+    render: (p, set) => <GenderCards value={p.sex} onChange={(v) => { if (v !== p.sex) { set('sex', v); set('bodyFat', null) } }} />,
   },
   {
     id: 'height', title: 'Hoe lang ben je?',
     valid: (p) => inRange(p.heightCm, 120, 230),
-    render: (p, set) => <NumberField value={p.heightCm} onChange={(v) => set('heightCm', v)} unit="centimeter" min={120} max={230} />,
+    help: 'Scroll het wiel of tik op het getal om het te typen.',
+    render: (p, set) => <WheelPicker value={p.heightCm} onChange={(v) => set('heightCm', v)} unit="cm" label="Lengte" startAt={175} min={120} max={230} />,
   },
   {
     id: 'weight', title: 'Hoeveel weeg je?',
@@ -63,7 +66,7 @@ const STEPS: Step[] = [
     render: (p, set) => {
       const b = p.weightKg && p.heightCm ? bmi(p.weightKg, p.heightCm) : null
       return <>
-        <NumberField value={p.weightKg} onChange={(v) => set('weightKg', v)} unit="kilogram" min={35} max={250} step={0.5} decimals={1} />
+        <RulerSlider value={p.weightKg} onChange={(v) => set('weightKg', v)} unit="kg" label="Gewicht" startAt={70} min={35} max={250} />
         {b !== null && b < 18.5 && (
           <p className="info-box">Je BMI is {formatNumber(b, 1)}, dat is onder 18,5 (ondergewicht). Overleg met een huisarts of diëtist voordat je met een voedingsplan begint.</p>
         )}
@@ -86,7 +89,7 @@ const STEPS: Step[] = [
     valid: (p) => p.goal !== null && (p.goal === 'spiermassa' || deficitAllowed(p.age)),
     render: (p, set) => {
       const ok = deficitAllowed(p.age)
-      return <Options value={p.goal} onChange={(v) => set('goal', v)} options={[
+      return <ChipChoice value={p.goal} onChange={(v) => set('goal', v)} options={[
         { value: 'spiermassa', label: 'Spiermassa opbouwen', desc: 'Iets meer eten dan je verbruikt (bulk). Snelste spiergroei.' },
         { value: 'vetverlies', label: 'Vet verliezen', desc: ok ? 'Minder eten dan je verbruikt (cut), spieren behouden.' : 'Niet beschikbaar onder de 18.', disabled: !ok },
         { value: 'recomp', label: 'Allebei tegelijk (recomp)', desc: ok ? 'Licht tekort: langzaam vet eraf, spieren erbij. Werkt vooral bij beginners.' : 'Niet beschikbaar onder de 18.', disabled: !ok },
@@ -311,27 +314,27 @@ export function Questionnaire({ initial, startStep = 0, onDone, onExit }: {
 
   return (
     <div className="screen" style={{ minHeight: '100dvh', paddingBottom: 'calc(var(--safe-bottom) + 110px)' }}>
-      <div className="row" style={{ gap: 12 }}>
-        <button className="icon-btn" aria-label="Terug" onClick={() => (i === 0 ? onExit() : setI(i - 1))}>←</button>
-        <div className="progress" style={{ flex: 1 }} role="progressbar" aria-valuemin={0} aria-valuemax={steps.length + 1} aria-valuenow={i + 1}>
-          <span style={{ width: `${((i + 1) / (steps.length + 1)) * 100}%` }} />
-        </div>
-        <span className="faint small" style={{ minWidth: 40, textAlign: 'right' }}>{Math.min(i + 1, steps.length + 1)}/{steps.length + 1}</span>
+      <div className="progress thin" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length + 1} aria-valuenow={i + 1} aria-label={`Vraag ${Math.min(i + 1, steps.length + 1)} van ${steps.length + 1}`}>
+        <span style={{ width: `${((i + 1) / (steps.length + 1)) * 100}%` }} />
       </div>
+      <p className="faint small" style={{ textAlign: 'center', marginTop: -6 }}>{Math.min(i + 1, steps.length + 1)} van {steps.length + 1}</p>
 
-      <div key={isSummary ? 'summary' : step.id} className="stack" style={{ gap: 18, marginTop: 12, animation: 'fade-in .3s ease both' }}>
-        <h1 className="h-l">{isSummary ? 'Klopt dit?' : step.title}</h1>
-        {!isSummary && step.help && <p className="muted">{step.help}</p>}
+      <div key={isSummary ? 'summary' : step.id} className="stack" style={{ gap: 18, marginTop: 8, animation: 'fade-in .3s ease both' }}>
+        <div className="stack q-head">
+          <h1 className="h-l">{isSummary ? 'Klopt dit?' : step.title}</h1>
+          {!isSummary && step.help && <p className="muted">{step.help}</p>}
+        </div>
         {isSummary ? <Summary p={p} /> : step.render(p, set)}
         {isSummary && <p className="muted small">Iets aanpassen? Gebruik de terugknop.</p>}
       </div>
 
       <div style={{ position: 'fixed', left: 0, right: 0, bottom: 0, padding: '16px 20px calc(var(--safe-bottom) + 16px)',
         background: 'linear-gradient(0deg, var(--bg) 60%, transparent)' }}>
-        <div style={{ maxWidth: 440, margin: '0 auto' }}>
-          <button className="btn btn-primary btn-block" disabled={!canNext}
+        <div className="row between" style={{ maxWidth: 440, margin: '0 auto', gap: 12 }}>
+          <button className="icon-btn q-back" aria-label={i === 0 ? 'Stoppen' : 'Vorige vraag'} onClick={() => (i === 0 ? onExit() : setI(i - 1))}>←</button>
+          <button className={`btn ${isSummary ? 'btn-accent' : 'btn-secondary'} q-next`} disabled={!canNext}
             onClick={() => (isSummary ? onDone({ ...p, completedAt: new Date().toISOString() }) : setI(i + 1))}>
-            {isSummary ? 'Klopt, maak mijn plan' : 'Volgende'}
+            {isSummary ? 'Klopt, maak mijn plan' : 'Volgende'} <span aria-hidden>→</span>
           </button>
         </div>
       </div>
