@@ -311,27 +311,27 @@ export function Questionnaire({ initial, startStep = 0, onDone, onExit }: {
 
   return (
     <div className="screen" style={{ minHeight: '100dvh', paddingBottom: 'calc(var(--safe-bottom) + 110px)' }}>
-      <div className="row" style={{ gap: 12 }}>
-        <button className="icon-btn" aria-label="Terug" onClick={() => (i === 0 ? onExit() : setI(i - 1))}>←</button>
-        <div className="progress" style={{ flex: 1 }} role="progressbar" aria-valuemin={0} aria-valuemax={steps.length + 1} aria-valuenow={i + 1}>
-          <span style={{ width: `${((i + 1) / (steps.length + 1)) * 100}%` }} />
-        </div>
-        <span className="faint small" style={{ minWidth: 40, textAlign: 'right' }}>{Math.min(i + 1, steps.length + 1)}/{steps.length + 1}</span>
+      <div className="progress thin" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length + 1} aria-valuenow={i + 1} aria-label={`Vraag ${Math.min(i + 1, steps.length + 1)} van ${steps.length + 1}`}>
+        <span style={{ width: `${((i + 1) / (steps.length + 1)) * 100}%` }} />
       </div>
+      <p className="faint small" style={{ textAlign: 'center', marginTop: -6 }}>{Math.min(i + 1, steps.length + 1)} van {steps.length + 1}</p>
 
-      <div key={isSummary ? 'summary' : step.id} className="stack" style={{ gap: 18, marginTop: 12, animation: 'fade-in .3s ease both' }}>
-        <h1 className="h-l">{isSummary ? 'Klopt dit?' : step.title}</h1>
-        {!isSummary && step.help && <p className="muted">{step.help}</p>}
+      <div key={isSummary ? 'summary' : step.id} className="stack" style={{ gap: 18, marginTop: 8, animation: 'fade-in .3s ease both' }}>
+        <div className="stack q-head">
+          <h1 className="h-l">{isSummary ? 'Klopt dit?' : step.title}</h1>
+          {!isSummary && step.help && <p className="muted">{step.help}</p>}
+        </div>
         {isSummary ? <Summary p={p} /> : step.render(p, set)}
         {isSummary && <p className="muted small">Iets aanpassen? Gebruik de terugknop.</p>}
       </div>
 
       <div style={{ position: 'fixed', left: 0, right: 0, bottom: 0, padding: '16px 20px calc(var(--safe-bottom) + 16px)',
         background: 'linear-gradient(0deg, var(--bg) 60%, transparent)' }}>
-        <div style={{ maxWidth: 440, margin: '0 auto' }}>
-          <button className="btn btn-primary btn-block" disabled={!canNext}
+        <div className="row between" style={{ maxWidth: 440, margin: '0 auto', gap: 12 }}>
+          <button className="icon-btn q-back" aria-label={i === 0 ? 'Stoppen' : 'Vorige vraag'} onClick={() => (i === 0 ? onExit() : setI(i - 1))}>←</button>
+          <button className={`btn ${isSummary ? 'btn-accent' : 'btn-secondary'} q-next`} disabled={!canNext}
             onClick={() => (isSummary ? onDone({ ...p, completedAt: new Date().toISOString() }) : setI(i + 1))}>
-            {isSummary ? 'Klopt, maak mijn plan' : 'Volgende'}
+            {isSummary ? 'Klopt, maak mijn plan' : 'Volgende'} <span aria-hidden>→</span>
           </button>
         </div>
       </div>

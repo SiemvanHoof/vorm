@@ -387,3 +387,11 @@ p { margin: 0; }
 .wdot.today { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
 .wdot-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: -1px; margin-right: 3px; }
 .wdot-mini.gedaan { background: var(--done); } .wdot-mini.gemist { background: var(--missed); } .wdot-mini.gepland { border: 1.5px solid rgba(255,255,255,.5); }
+
+/* Vragenlijst */
+.progress.thin { height: 4px; }
+.q-head { gap: 8px; text-align: center; align-items: center; padding: 0 6px; }
+.q-head p { max-width: 340px; font-size: 15px; }
+.q-back { width: 52px; height: 52px; font-size: 20px; flex-shrink: 0; }
+.q-next { min-width: 150px; }
+.q-next:disabled { opacity: .45; }
