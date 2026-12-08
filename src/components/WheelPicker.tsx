@@ -1,0 +1,65 @@
+import { useEffect, useRef, useState } from 'react'
+import { parseDecimal } from '../logic/profile'
+
+const ITEM = 56
+const VISIBLE = 5
+
+/**
+ * Draaiwiel: verticaal scrollen, het getal in het midden is gekozen.
+ * Op het getal in het kader tikken = zelf typen.
+ */
+export function WheelPicker({ value, onChange, min, max, unit, label }: {
+  value: number | null; onChange: (v: number) => void; min: number; max: number; unit: string; label: string
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [top, setTop] = useState(0)
+  const [text, setText] = useState(value === null ? '' : String(value))
+  const typing = useRef(false)
+  const timer = useRef<number>()
+  const values = Array.from({ length: max - min + 1 }, (_, i) => min + i)
+  const start = value ?? Math.round((min + max) / 2)
+
+  const scrollToValue = (v: number, smooth = false) => {
+    ref.current?.scrollTo({ top: (v - min) * ITEM, behavior: smooth ? 'smooth' : 'auto' })
+  }
+  useEffect(() => { scrollToValue(start); setTop((start - min) * ITEM) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!typing.current) setText(value === null ? '' : String(value)) }, [value])
+
+  const onScroll = () => {
+    const el = ref.current!
+    setTop(el.scrollTop)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => {
+      const v = Math.min(max, Math.max(min, min + Math.round(el.scrollTop / ITEM)))
+      if (v !== value) onChange(v)
+    }, 90)
+  }
+
+  return (
+    <div className="wheel" style={{ height: ITEM * VISIBLE }}>
+      <div ref={ref} className="wheel-scroll" onScroll={onScroll} role="listbox" aria-label={label}>
+        <div style={{ height: ITEM * 2 }} />
+        {values.map((v, i) => {
+          const d = Math.abs(i * ITEM - top) / ITEM
+          return (
+            <button key={v} type="button" className="wheel-item" role="option" aria-selected={v === value} tabIndex={-1}
+              style={{ height: ITEM, opacity: Math.max(0.12, 1 - d * 0.32), transform: `scale(${Math.max(0.7, 1 - d * 0.1)})` }}
+              onClick={() => { scrollToValue(v, true); onChange(v) }}>{v}</button>
+          )
+        })}
+        <div style={{ height: ITEM * 2 }} />
+      </div>
+      <label className="wheel-frame" style={{ top: ITEM * 2 - 6, height: ITEM + 12 }}>
+        <input className="big-input" inputMode="numeric" value={text} aria-label={`${label} (typen)`}
+          onFocus={() => { typing.current = true }}
+          onChange={(e) => {
+            setText(e.target.value)
+            const n = parseDecimal(e.target.value)
+            if (n !== null && n >= min && n <= max) { onChange(Math.round(n)); scrollToValue(Math.round(n)) }
+          }}
+          onBlur={() => { typing.current = false; setText(value === null ? '' : String(value)) }} />
+        <span className="muted small">{unit}</span>
+      </label>
+    </div>
+  )
+}

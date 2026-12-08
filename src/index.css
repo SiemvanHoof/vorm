@@ -395,3 +395,12 @@ p { margin: 0; }
 .q-back { width: 52px; height: 52px; font-size: 20px; flex-shrink: 0; }
 .q-next { min-width: 150px; }
 .q-next:disabled { opacity: .45; }
+.wheel { position: relative; width: 220px; margin: 0 auto; }
+.wheel-scroll { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain;
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+.wheel-scroll::-webkit-scrollbar { display: none; }
+.wheel-item { display: flex; width: 100%; align-items: center; justify-content: center; scroll-snap-align: center; border: 0; background: none; color: var(--text);
+  font: 650 26px var(--font-head); cursor: pointer; transition: opacity .1s; }
+.wheel-frame { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 18px;
+  border-radius: 20px; background: #24201d; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.wheel-frame .big-input { width: 110px; font-size: 40px; padding: 0; text-align: right; }
