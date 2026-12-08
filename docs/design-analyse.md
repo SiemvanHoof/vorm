@@ -19,9 +19,9 @@ Op verzoek van Siem: dezelfde stijl, maar oranje in plaats van bordeauxrood. Tok
 |---|---|---|
 | Achtergrond: bijna zwart met diepe rode diagonale vlakken (zacht, groot, schuin) | Achtergrond met schuine oranje lichtbanen | [x] |
 | Kaarten: donkergrijs glas, ronde hoeken ~24px, dunne lichte rand | Hebben we al; contrast iets hoger (donkerder vlak, lichtere rand) | [ ] |
-| Primaire actie in **verzadigd rood** (Start workout, Done, Create) | Rode pill-knop als variant `btn-accent` voor de belangrijkste actie per scherm | [ ] |
+| Primaire actie in **verzadigd rood** (Start workout, Done, Create) | Oranje pill-knop `btn-accent` voor de belangrijkste actie per scherm | [x] |
 | Secundaire knop: donker glas met dunne rand | Hebben we al | [x] |
-| Status-kleuren: groen = voltooid, amber/geel = huidige, rood = gemist | Vast kleurenschema in tokens (`--done`, `--current`, `--missed`) | [ ] |
+| Status-kleuren: groen = voltooid, amber/geel = huidige, rood = gemist | Vast kleurenschema in tokens (`--done`, `--current`, `--missed`) | [x] |
 | Kleine hoofdletter-kopjes (`QUICK STATS`, `NEXT WORKOUT`) met ruime letterafstand | Hebben we (`.eyebrow`); overal consequent gebruiken | [ ] |
 | Iconen gevuld in de navigatie, label eronder; actieve tab wit | Navigatie-iconen gevuld bij actief, lijn bij inactief | [ ] |
 
@@ -51,10 +51,10 @@ Op verzoek van Siem: dezelfde stijl, maar oranje in plaats van bordeauxrood. Tok
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Begroeting met avatar, naam, "Ready to train?" en bel-icoon | Begroeting met naam (optioneel invullen in Profiel) + initialen-avatar | [ ] |
-| Kaart "NEXT WORKOUT" met beeld, badge "In 2 days", chips oefeningen/minuten, naam + "Week 3 · Day 3" | Kaart volgende training met eigen illustratie, badge "Vandaag / Over 2 dagen", chips | [ ] |
-| "YOUR TRAINING SUMMARY": weekrij met dagletters en status-bolletjes (✓ groen, maan = rust, rood = gemist) | Weekoverzicht met statusbolletjes per dag (gym, voetbal, rust, gemist) | [ ] |
-| "3/4 Completed this week" + "85% On Track" | Teller workouts deze week + % op schema | [ ] |
+| Begroeting met avatar, naam, "Ready to train?" en bel-icoon | Begroeting met naam (optioneel invullen in Profiel) + initialen-avatar | [x] |
+| Kaart "NEXT WORKOUT" met beeld, badge "In 2 days", chips oefeningen/minuten, naam + "Week 3 · Day 3" | Kaart volgende training met spierkaart als beeld, badge "Vandaag / Over 2 dagen", chips | [x] |
+| "YOUR TRAINING SUMMARY": weekrij met dagletters en status-bolletjes (✓ groen, maan = rust, rood = gemist) | Weekoverzicht met statusbolletjes per dag (gym, voetbal, rust, gemist) | [x] |
+| "3/4 Completed this week" + "85% On Track" | Teller workouts deze week + % op schema | [x] |
 
 ## 5. Workout vóór de start
 

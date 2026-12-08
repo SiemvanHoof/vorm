@@ -30,3 +30,7 @@ export const IconTrend = (p: P) => <Base {...p}><path d="M3 17l6-6 4 4 8-8M15 7h
 export const IconClock = (p: P) => <Base {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Base>
 export const IconBolt = (p: P) => <Base {...p}><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></Base>
 export const IconWeight = (p: P) => <Base {...p}><path d="M6 7h12l2 13H4zM9 7a3 3 0 0 1 6 0" /></Base>
+export const IconMoon = (p: P) => <Base {...p}><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></Base>
+export const IconBall = (p: P) => <Base {...p}><circle cx="12" cy="12" r="9" /><path d="m12 7 4 3-1.5 4.5h-5L8 10zM12 7V3M16 10l4-1M14.5 14.5l2 4M9.5 14.5l-2 4M8 10 4 9" /></Base>
+export const IconX = (p: P) => <Base {...p} strokeWidth={3}><path d="M6 6l12 12M18 6 6 18" /></Base>
+export const IconArrowUpRight = (p: P) => <Base {...p}><path d="M7 17 17 7M8 7h9v9" /></Base>

@@ -39,6 +39,13 @@ export function Profiel({ profile, onRedo, onReset, onChange }: { profile: Profi
 
       <section className="glass stack">
         <h2 className="h-s">Je gegevens</h2>
+        {profile && (
+          <label className="stack" style={{ gap: 6 }}>
+            <span className="muted small">Je voornaam (voor de begroeting op Home, mag leeg)</span>
+            <input className="text-input" defaultValue={profile.name ?? ''} placeholder="Bijv. Siem" maxLength={30} autoComplete="given-name"
+              onBlur={(e) => onChange({ ...profile, name: e.target.value.trim() || undefined })} />
+          </label>
+        )}
         {profile ? (
           <div className="chips">
             <span className="chip">{profile.age} jaar</span>
