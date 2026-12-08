@@ -25,3 +25,8 @@ export const IconUpload = (p: P) => <Base {...p}><path d="M12 21V9M7 14l5-5 5 5M
 export const IconBeer = (p: P) => <Base {...p}><path d="M6 8h10v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 3-4c1 0 1.5.5 2 1 .5-.5 1.5-1 2.5-1A2.5 2.5 0 0 1 16 8" /></Base>
 export const IconFood = (p: P) => <Base {...p}><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 0-3.5 2.5-3.5 6v4H17" /></Base>
 export const IconPencil = (p: P) => <Base {...p}><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" /></Base>
+export const IconTrophy = (p: P) => <Base {...p}><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z" /></Base>
+export const IconTrend = (p: P) => <Base {...p}><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></Base>
+export const IconClock = (p: P) => <Base {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Base>
+export const IconBolt = (p: P) => <Base {...p}><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></Base>
+export const IconWeight = (p: P) => <Base {...p}><path d="M6 7h12l2 13H4zM9 7a3 3 0 0 1 6 0" /></Base>

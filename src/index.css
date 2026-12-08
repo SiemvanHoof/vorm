@@ -331,3 +331,13 @@ p { margin: 0; }
 .round-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255,255,255,.1); color: var(--text); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
 
 .set-row .set-input::placeholder { font-size: 12px; letter-spacing: -.02em; }
+
+/* Samenvatting na de workout */
+.summary-hero { position: relative; border-radius: 28px; overflow: hidden; border: 1px solid var(--glass-border);
+  background: radial-gradient(120% 80% at 70% 10%, rgba(224,48,58,.45), transparent 60%), linear-gradient(170deg, #5a1015 0%, #2a0b0d 55%, #151012 100%); }
+.summary-art { display: grid; place-items: center; padding: 26px 0 4px; opacity: .95; }
+.summary-chip { background: rgba(0,0,0,.28); border-color: rgba(255,255,255,.14); min-height: 34px; }
+.summary-done { background: linear-gradient(180deg, #ffffff, #f1e4e4); color: #141416; text-align: center; padding: 10px; font: 700 13px var(--font-head); }
+.stat-big { width: 160px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; }
+.stat-big .head { font-size: 30px; }
+.stat-big .head b { font-weight: 750; }
