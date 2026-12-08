@@ -48,7 +48,7 @@ export function WeekSummary({ dots, onOpen }: { dots: WeekDot[]; onOpen: () => v
           <span><span className="wdot-mini gedaan" /> getraind</span>
           <span><span className="wdot-mini gepland" /> gepland</span>
           <span><span className="wdot-mini gemist" /> gemist</span>
-          <span>⚽ sport</span><span>☾ rust</span>
+          <span className="row" style={{ gap: 3 }}><IconBall size={11} /> sport</span><span className="row" style={{ gap: 3 }}><IconMoon size={11} /> rust</span>
         </div>
       </div>
     </section>
