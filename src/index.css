@@ -431,3 +431,15 @@ p { margin: 0; }
 .ex-row { position: relative; display: flex; gap: 12px; align-items: center; padding: 10px 14px 10px 10px; overflow: hidden; }
 .ex-row.done { border-color: rgba(60,207,122,.35); }
 .ex-row-badge { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 3px 8px; border-radius: 0 0 12px 0; background: var(--done); color: #0b2a17; font-size: 11px; font-weight: 700; z-index: 1; }
+
+/* Plan: cyclus */
+.cycle-card { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 28px; border: 1px solid var(--glass-border);
+  background: radial-gradient(90% 80% at 85% 0%, rgba(var(--accent-rgb), .4), transparent 60%), linear-gradient(165deg, #5a2507, #20110a 70%); }
+.cycle-segs { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; }
+.cycle-segs span { height: 8px; border-radius: 2px; background: rgba(255,255,255,.14); }
+.cycle-segs span.on { background: var(--accent); }
+.cycle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cons-grid { display: grid; gap: 6px; }
+.cons-cell { height: 30px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); color: #0b2a17; }
+.cons-cell.klaar, .cons-cell.record { background: var(--done); border-color: transparent; }
+.cons-cell.gemist { background: rgba(239,68,68,.16); border-color: rgba(239,68,68,.3); }
