@@ -21,11 +21,13 @@ export function Chart({ dots = [], line = [], bars = [], band, unit = '', decima
   const pad = (hi - lo || 1) * 0.15
   if (!bars.length) lo -= pad
   hi += pad
-  const x = (t: number) => padL + ((t - t0) / (t1 - t0)) * (W - padL - padR)
+  // Bij staven een halve staafbreedte ruimte aan beide kanten, zodat ze niet over de getallen vallen
+  const inset = bars.length ? 12 : 0
+  const x = (t: number) => padL + inset + ((t - t0) / (t1 - t0)) * (W - padL - padR - inset * 2)
   const y = (v: number) => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB)
   const ticks = [hi - pad * 0.5, (hi + lo) / 2, lo + (bars.length ? 0 : pad * 0.5)]
   const date = (t: number) => new Date(t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })
-  const barW = Math.max(4, Math.min(18, ((W - padL - padR) / Math.max(bars.length, 1)) * 0.6))
+  const barW = Math.max(4, Math.min(16, ((W - padL - padR - 24) / Math.max(bars.length, 1)) * 0.6))
   const path = line.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ')
 
   return (
