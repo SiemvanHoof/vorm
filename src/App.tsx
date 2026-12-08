@@ -84,7 +84,7 @@ export default function App() {
       {mode === 'app' && (
         <>
           <main key={tab}>
-            {tab === 'home' && <Home profile={profile} nutrition={nutrition} onTrain={() => go('train')} onQuestionnaire={() => startQuestionnaire()} />}
+            {tab === 'home' && <Home profile={profile} plan={plan} nutrition={nutrition} onTrain={() => go('train')} onPlan={() => go('plan')} onProfile={() => go('profiel')} onQuestionnaire={() => startQuestionnaire()} />}
             {tab === 'plan' && <Plan profile={profile} plan={plan} onSwap={swap} />}
             {tab === 'eten' && <Eten profile={profile} nutrition={nutrition} onProfile={(p) => { setProfile(p); setSetting('profile', p) }} />}
             {tab === 'train' && <Train profile={profile} plan={plan} onSwap={swap} />}

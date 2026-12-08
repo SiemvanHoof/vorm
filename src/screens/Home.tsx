@@ -1,56 +1,63 @@
-import { IconTrain } from '../components/Icons'
+import { Greeting } from '../components/home/Greeting'
+import { NextWorkoutCard } from '../components/home/NextWorkoutCard'
+import { WeekSummary } from '../components/home/WeekSummary'
 import { NumbersCard } from '../components/NumbersCard'
 import { OutCard } from '../components/OutCard'
-import type { Nutrition } from '../state/useNutrition'
+import { StatCard } from '../components/ui'
 import { planFromProfile } from '../logic/energy'
-import { ScreenHeader, SegBar, StatCard } from '../components/ui'
-import type { Profile } from '../logic/profile'
 import { formatNumber } from '../logic/format'
+import { nextWorkout, weekDots, weekProgress, weekStart } from '../logic/home'
+import type { TrainingPlan } from '../logic/plan'
+import type { Profile } from '../logic/profile'
+import { avgAround, isoDay, planWeek } from '../logic/stats'
+import type { Nutrition } from '../state/useNutrition'
+import { useTracking } from '../state/useTracking'
 
-function greeting() {
-  const h = new Date().getHours()
-  if (h < 6) return 'Goedenacht'
-  if (h < 12) return 'Goedemorgen'
-  if (h < 18) return 'Goedemiddag'
-  return 'Goedenavond'
-}
+export function Home({ profile, plan, nutrition, onTrain, onPlan, onProfile, onQuestionnaire }: {
+  profile: Profile | null; plan: TrainingPlan | null; nutrition: Nutrition
+  onTrain: () => void; onPlan: () => void; onProfile: () => void; onQuestionnaire: () => void
+}) {
+  const t = useTracking()
+  const energy = profile ? planFromProfile(profile) : null
+  const now = new Date()
 
-export function Home({ profile, nutrition, onTrain, onQuestionnaire }: { profile: Profile | null; nutrition: Nutrition; onTrain: () => void; onQuestionnaire: () => void }) {
-  const plan = profile ? planFromProfile(profile) : null
-  const today = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })
-  return (
-    <div className="screen">
-      <ScreenHeader eyebrow={today} title={greeting()} />
-
-      <section className="glass hero stack" style={{ gap: 14 }}>
-        <div className="row between">
-          <span className="chip accent">Vandaag</span>
-          <span className="faint small">Week 1 · Dag 1</span>
-        </div>
-        {profile ? <>
-          <h2 className="h-m">Je profiel is klaar ✓</h2>
-          <p className="muted small">Je trainingsschema staat onder Plan, je weekmenu onder Eten.</p>
-          <SegBar total={7} done={3} />
-          <button className="btn btn-primary" onClick={onTrain}><IconTrain size={20} /> Naar training</button>
-        </> : <>
+  if (!profile) {
+    return (
+      <div className="screen">
+        <Greeting profile={null} onProfile={onProfile} />
+        <section className="glass hero stack" style={{ gap: 14 }}>
           <h2 className="h-m">Nog geen plan</h2>
           <p className="muted small">Beantwoord een paar vragen (± 3 minuten), dan maakt VORM een plan dat bij jou past.</p>
-          <button className="btn btn-primary" onClick={onQuestionnaire}>Vragenlijst invullen</button>
-        </>}
-      </section>
+          <button className="btn btn-accent" onClick={onQuestionnaire}>Vragenlijst invullen</button>
+        </section>
+      </div>
+    )
+  }
 
-      {profile && <NumbersCard profile={profile} />}
-      {profile && <OutCard n={nutrition} />}
+  const dots = plan ? weekDots(plan.week, t.workouts, now) : []
+  const next = plan && t.ready ? nextWorkout(plan, t.workouts, now) : null
+  const progress = weekProgress(dots)
+  const weighIns = t.days.filter((d) => d.kg !== undefined).map((d) => ({ date: d.date, kg: d.kg! }))
+  const avg = avgAround(weighIns, isoDay(Date.now()))
+
+  return (
+    <div className="screen">
+      <Greeting profile={profile} onProfile={onProfile} />
+      {next && <NextWorkoutCard next={next} week={planWeek(t.planStart, next.date)} day={next.date < weekStart(now) + 7 * 86_400_000 ? progress.done + 1 : 1} onOpen={onTrain} />}
+      {plan && <WeekSummary dots={dots} onOpen={onPlan} />}
+
+      <NumbersCard profile={profile} />
+      <OutCard n={nutrition} />
 
       <div className="row between">
         <h2 className="h-s">Quick stats</h2>
         <span className="faint small">deze week</span>
       </div>
       <div className="hscroll">
-        <StatCard label="Gewicht" value={profile?.weightKg ? formatNumber(profile.weightKg, 1) : '—'} unit="kg" />
-        <StatCard label="Kcal-doel" value={plan ? formatNumber(Math.round(plan.target.kcal)) : '—'} />
-        <StatCard label="Eiwit-doel" value={plan ? formatNumber(Math.round(plan.macros.proteinG)) : '—'} unit="g" />
-        <StatCard label="Workouts" value="0" unit="/ —" />
+        <StatCard label={avg ? 'Gewicht (gem. 7 dagen)' : 'Gewicht'} value={formatNumber(avg?.avg ?? profile.weightKg ?? 0, 1)} unit="kg" />
+        <StatCard label="Kcal-doel" value={energy ? formatNumber(Math.round(energy.target.kcal)) : '—'} />
+        <StatCard label="Eiwit-doel" value={energy ? formatNumber(Math.round(energy.macros.proteinG)) : '—'} unit="g" />
+        <StatCard label="Workouts" value={String(progress.done)} unit={`/ ${progress.planned}`} />
       </div>
     </div>
   )
