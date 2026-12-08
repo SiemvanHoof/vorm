@@ -420,3 +420,5 @@ p { margin: 0; }
   background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-2); font: 650 15px var(--font-head); transition: transform .15s, background .2s; }
 .gender-card:active { transform: scale(.97); }
 .gender-card.on { color: #fff; border-color: rgba(var(--accent-rgb), .8); background: linear-gradient(155deg, var(--accent), var(--accent-2) 60%, #7a3208); box-shadow: 0 16px 40px rgba(var(--accent-rgb), .3); }
+.chip-lg { min-height: 46px; padding: 0 18px; font-size: 15px; font-weight: 600; }
+.chip-btn:disabled { opacity: .35; cursor: not-allowed; }

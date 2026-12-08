@@ -150,3 +150,23 @@ export function ChipInput({ value, onChange, suggestions, placeholder }: {
     </div>
   )
 }
+
+/** Keuze als chips (gecentreerd), met de uitleg van de gekozen optie eronder. */
+export function ChipChoice<T extends string>({ value, onChange, options }: {
+  value: T | null; onChange: (v: T) => void
+  options: { value: T; label: string; desc?: string; disabled?: boolean }[]
+}) {
+  const sel = options.find((o) => o.value === value)
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="chips" style={{ justifyContent: 'center' }} role="radiogroup">
+        {options.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={value === o.value} disabled={o.disabled}
+            className={`chip chip-btn chip-lg${value === o.value ? ' on' : ''}`} onClick={() => onChange(o.value)}>{o.label}</button>
+        ))}
+      </div>
+      {sel?.desc && <p className="glass small" style={{ textAlign: 'center', animation: 'fade-in .25s ease both' }}>{sel.desc}</p>}
+      {options.some((o) => o.disabled) && <p className="faint small" style={{ textAlign: 'center' }}>{options.filter((o) => o.disabled).map((o) => `${o.label}: ${o.desc}`).join(' · ')}</p>}
+    </div>
+  )
+}

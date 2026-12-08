@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { BodyFatArt } from '../components/BodyFatArt'
-import { DayPicker, MultiChips, Options, Stepper } from '../components/form'
+import { ChipChoice, DayPicker, MultiChips, Options, Stepper } from '../components/form'
 import { DislikePicker } from '../components/DislikePicker'
 import { GenderCards } from '../components/GenderCards'
 import { RulerSlider } from '../components/RulerSlider'
@@ -89,7 +89,7 @@ const STEPS: Step[] = [
     valid: (p) => p.goal !== null && (p.goal === 'spiermassa' || deficitAllowed(p.age)),
     render: (p, set) => {
       const ok = deficitAllowed(p.age)
-      return <Options value={p.goal} onChange={(v) => set('goal', v)} options={[
+      return <ChipChoice value={p.goal} onChange={(v) => set('goal', v)} options={[
         { value: 'spiermassa', label: 'Spiermassa opbouwen', desc: 'Iets meer eten dan je verbruikt (bulk). Snelste spiergroei.' },
         { value: 'vetverlies', label: 'Vet verliezen', desc: ok ? 'Minder eten dan je verbruikt (cut), spieren behouden.' : 'Niet beschikbaar onder de 18.', disabled: !ok },
         { value: 'recomp', label: 'Allebei tegelijk (recomp)', desc: ok ? 'Licht tekort: langzaam vet eraf, spieren erbij. Werkt vooral bij beginners.' : 'Niet beschikbaar onder de 18.', disabled: !ok },
