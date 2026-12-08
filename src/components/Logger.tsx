@@ -73,6 +73,7 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
   const [finish, setFinish] = useState(false)
   const [confirmDel, setConfirmDel] = useState(false)
   const [menu, setMenu] = useState(false)
+  const [exMenu, setExMenu] = useState<number | null>(null)
 
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
 
@@ -137,15 +138,17 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
             {(allDone || i === currentIdx) && (
               <div className="ex-strip">{allDone ? '✓ Klaar' : '⚡ Bezig'}</div>
             )}
-            <button className="row" onClick={() => setInfo(i)} style={{ background: 'none', border: 0, color: 'inherit', padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}>
+            <div className="row" style={{ alignItems: 'flex-start' }}>
+            <button className="row" onClick={() => setInfo(i)} style={{ flex: 1, background: 'none', border: 0, color: 'inherit', padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}>
               <ExerciseImage id={e.exerciseId} size={64} />
               <span className="stack" style={{ gap: 2, flex: 1 }}>
                 <span className="h-s">{ex.name}</span>
                 <span className="faint small">{[...ex.primary, ...ex.secondary].map((m) => MUSCLE_NAME[m]).join(' · ')}</span>
                 <span className="muted small">{e.reps.min}–{e.reps.max} reps · RPE {e.rpe.min}–{e.rpe.max} · rust {formatDuration(e.restSec)}</span>
               </span>
-              <span className="faint" aria-hidden>ⓘ</span>
             </button>
+            <button className="icon-btn" style={{ width: 36, height: 36, background: 'transparent', border: 0 }} aria-label={`Menu ${ex.name}`} onClick={() => setExMenu(i)}>⋮</button>
+            </div>
             {e.advice && <p className="small muted" style={{ borderLeft: '2px solid var(--accent)', paddingLeft: 10 }}>{e.advice}</p>}
             <input className="note-input" placeholder="Notitie, bijv. stoelhoogte 4" value={e.note}
               onChange={(ev) => updateEx(i, (x) => ({ ...x, note: ev.target.value }))} />
@@ -187,11 +190,6 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
               <span><b style={{ color: 'var(--text)' }}>WRK</b> werkset</span>
               <span><b style={{ color: typeColor.DS }}>DS</b> dropset</span>
             </div>
-            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-              <button className="btn btn-secondary btn-small" onClick={() => addSet(i, 'WRK')}>+ Set</button>
-              <button className="btn btn-secondary btn-small" onClick={() => addSet(i, 'DS')}>+ Dropset</button>
-              <button className="btn btn-secondary btn-small" onClick={() => setInfo(i)}>Wisselen</button>
-            </div>
           </section>
         )
       })}
@@ -200,6 +198,11 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
 
       {rest && <RestTimer rest={rest} onChange={setRest} nextLabel={nextUndone()} />}
       <UitlegSheet open={uitleg} onClose={() => setUitleg(false)} />
+      <Sheet open={exMenu !== null} title={exMenu !== null ? EXERCISE_BY_ID[workout.exercises[exMenu].exerciseId].name : ''} onClose={() => setExMenu(null)}>
+        <button className="option" onClick={() => { if (exMenu !== null) addSet(exMenu, 'WRK'); setExMenu(null) }}>+ Werkset toevoegen</button>
+        <button className="option" onClick={() => { if (exMenu !== null) addSet(exMenu, 'DS'); setExMenu(null) }}>+ Dropset toevoegen (direct ~25% lichter door)</button>
+        <button className="option" onClick={() => { setInfo(exMenu); setExMenu(null) }}>Uitleg en wisselen voor een andere oefening</button>
+      </Sheet>
       <Sheet open={menu} title={workout.session} onClose={() => setMenu(false)}>
         <button className="option" onClick={() => { setMenu(false); setUitleg(true) }}>Wat betekenen WU, WRK, DS en RPE?</button>
         <button className="option" onClick={() => { setMenu(false); setFinish(true) }}>Workout afronden of weggooien</button>
