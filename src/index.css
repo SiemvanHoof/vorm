@@ -290,3 +290,11 @@ p { margin: 0; }
 .flag-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #f5f3f3; color: #141416; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
 .flag-btn:active { transform: scale(.95); }
 .segbar.thin > span { height: 4px; }
+
+/* Statusstrook per oefening */
+.ex-card { overflow: hidden; }
+.ex-strip { margin: -18px -18px 2px; padding: 8px 18px; font: 700 13px var(--font-head); letter-spacing: .02em; }
+.ex-card.is-current { border-color: rgba(242,184,75,.45); }
+.ex-card.is-current .ex-strip { background: rgba(242,184,75,.16); color: var(--current); }
+.ex-card.is-done { border-color: rgba(60,207,122,.4); }
+.ex-card.is-done .ex-strip { background: rgba(60,207,122,.16); color: var(--done); }

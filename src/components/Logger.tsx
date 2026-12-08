@@ -111,6 +111,7 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
     return { ...e, sets: [...e.sets, set] }
   })
 
+  const currentIdx = workout.exercises.findIndex((e) => e.sets.some((x) => !x.done))
   const segs = workout.exercises.map((e) => e.sets.every((s) => s.done) ? 'done' : e.sets.some((s) => s.done) ? 'active' : '')
 
   return (
@@ -129,9 +130,13 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
 
       {workout.exercises.map((e, i) => {
         const ex = EXERCISE_BY_ID[e.exerciseId]
+        const allDone = e.sets.length > 0 && e.sets.every((x) => x.done)
         let workNo = 0
         return (
-          <section key={i} className="glass stack" style={{ gap: 12 }}>
+          <section key={i} className={`glass stack ex-card ${allDone ? 'is-done' : i === currentIdx ? 'is-current' : ''}`} style={{ gap: 12 }}>
+            {(allDone || i === currentIdx) && (
+              <div className="ex-strip">{allDone ? '✓ Klaar' : '⚡ Bezig'}</div>
+            )}
             <button className="row" onClick={() => setInfo(i)} style={{ background: 'none', border: 0, color: 'inherit', padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}>
               <ExerciseImage id={e.exerciseId} size={64} />
               <span className="stack" style={{ gap: 2, flex: 1 }}>
