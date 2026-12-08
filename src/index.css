@@ -303,3 +303,11 @@ p { margin: 0; }
 .note-pill { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.04); color: var(--text-2); }
 .note-pill input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 14px; }
 .note-pill:focus-within { border-color: rgba(224,48,58,.5); }
+
+/* Losse vakjes in de settabel */
+.set-row { background: transparent !important; padding: 2px 0 !important; min-height: 50px; }
+.set-row .set-input { height: 42px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); text-align: center; }
+.set-row.done .set-input { background: rgba(60,207,122,.08); border-color: rgba(60,207,122,.25); }
+.set-type { position: relative; width: 64px; height: 42px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); font-size: 13px; font-weight: 700; cursor: pointer; }
+.set-type select { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 16px; }
+.set-type-code { font-size: 11px; opacity: .85; }

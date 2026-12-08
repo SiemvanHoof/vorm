@@ -183,10 +183,16 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
                 const label = s.type === 'WRK' ? `${++workNo}` : s.type
                 return (
                   <div role="row" key={si} className={`row set-row ${s.done ? 'done' : ''}`} style={{ gap: 8 }}>
-                    <button className="head small" title={s.type === 'WU' ? 'warming-up' : s.type === 'DS' ? 'dropset' : 'werkset'}
-                      style={{ width: 40, fontWeight: 700, color: typeColor[s.type], background: 'none', border: 0, textAlign: 'left', padding: 0 }}>
-                      {s.type === 'WRK' ? <>{label}<span className="faint" style={{ fontSize: 10, marginLeft: 2 }}>WRK</span></> : label}
-                    </button>
+                    <label className="set-type" style={{ color: typeColor[s.type] }} title="Soort set">
+                      <span className="head">{s.type === 'WRK' ? label : ''}</span>
+                      <select value={s.type} aria-label={`Soort set ${si + 1}`} onChange={(ev) => updateSet(i, si, { type: ev.target.value as SetType })}>
+                        <option value="WU">WU · warming-up</option>
+                        <option value="WRK">WRK · werkset</option>
+                        <option value="DS">DS · dropset</option>
+                      </select>
+                      <span className="set-type-code">{s.type}</span>
+                      <span aria-hidden className="faint" style={{ fontSize: 10 }}>⌄</span>
+                    </label>
                     <span className="row" style={{ flex: 1, gap: 2 }}>
                       <NumIn value={s.kg} decimal label="Kilogram" placeholder={s.prevKg !== undefined ? formatNumber(s.prevKg, s.prevKg % 1 ? 1 : 0) : 'kg'} onChange={(v) => updateSet(i, si, { kg: v })} />
                       <Delta now={s.kg} prev={s.prevKg} />
