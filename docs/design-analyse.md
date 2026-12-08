@@ -18,21 +18,21 @@ Op verzoek van Siem: dezelfde stijl, maar oranje in plaats van bordeauxrood. Tok
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
 | Achtergrond: bijna zwart met diepe rode diagonale vlakken (zacht, groot, schuin) | Achtergrond met schuine oranje lichtbanen | [x] |
-| Kaarten: donkergrijs glas, ronde hoeken ~24px, dunne lichte rand | Hebben we al; contrast iets hoger (donkerder vlak, lichtere rand) | [ ] |
+| Kaarten: donkergrijs glas, ronde hoeken ~24px, dunne lichte rand | Contrast iets hoger (donkerder vlak, lichtere rand) | [x] |
 | Primaire actie in **verzadigd rood** (Start workout, Done, Create) | Oranje pill-knop `btn-accent` voor de belangrijkste actie per scherm | [x] |
 | Secundaire knop: donker glas met dunne rand | Hebben we al | [x] |
 | Status-kleuren: groen = voltooid, amber/geel = huidige, rood = gemist | Vast kleurenschema in tokens (`--done`, `--current`, `--missed`) | [x] |
-| Kleine hoofdletter-kopjes (`QUICK STATS`, `NEXT WORKOUT`) met ruime letterafstand | Hebben we (`.eyebrow`); overal consequent gebruiken | [ ] |
-| Iconen gevuld in de navigatie, label eronder; actieve tab wit | Navigatie-iconen gevuld bij actief, lijn bij inactief | [ ] |
+| Kleine hoofdletter-kopjes (`QUICK STATS`, `NEXT WORKOUT`) met ruime letterafstand | `.eyebrow` op Home, Train, Plan, Stats en samenvatting | [x] |
+| Iconen gevuld in de navigatie, label eronder; actieve tab wit | Actieve tab: oranje gevuld icoon, label wit | [x] |
 
 ## 2. Welkomstscherm
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Hero vult bovenste ~65% tot onder de statusbalk | Hero-illustratie groter, tot bovenrand | [ ] |
-| Subtiel raster (dunne lijnen) over de hero | Dun lijnraster over de hero | [ ] |
-| Zwevende labels op de hero ("Personalized Plans", "250+ Exercises") | Eigen labels: "Persoonlijk plan", "110+ oefeningen", "139 recepten" | [ ] |
-| Groot woordmerk-logo, slogan eronder | VORM-woordmerk groter met eigen logo | [ ] |
+| Hero vult bovenste ~65% tot onder de statusbalk | Hero ~58% van het scherm, tot de bovenrand | [x] |
+| Subtiel raster (dunne lijnen) over de hero | Dun lijnraster over de hero | [x] |
+| Zwevende labels op de hero ("Personalized Plans", "250+ Exercises") | Labels met echte aantallen uit de app (oefeningen, recepten, producten) | [x] |
+| Groot woordmerk-logo, slogan eronder | VORM-woordmerk groter met eigen logo | [x] |
 | Twee knoppen onder elkaar: licht + donker glas | Hebben we | [x] |
 
 ## 3. Vragenlijst (onboarding)
