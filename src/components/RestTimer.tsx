@@ -47,7 +47,7 @@ export function RestTimer({ rest, onChange, nextLabel, info }: { rest: RestState
 
   return createPortal(big ? (
     <div className="sheet-backdrop" style={{ alignItems: 'center' }} onClick={() => setBig(false)}>
-      <div className="glass strong stack" style={{ width: 'min(360px, 90vw)', alignItems: 'center', gap: 18, padding: 28, borderRadius: 32, background: 'linear-gradient(180deg, #2a1214, #141011)' }} onClick={(e) => e.stopPropagation()}>
+      <div className="glass strong stack" style={{ width: 'min(360px, 90vw)', alignItems: 'center', gap: 18, padding: 28, borderRadius: 32, background: 'linear-gradient(180deg, #2a1a12, #14100e)' }} onClick={(e) => e.stopPropagation()}>
         <p className="eyebrow">Rust</p>
         {info && (
           <div className="stack" style={{ alignItems: 'center', gap: 8 }}>

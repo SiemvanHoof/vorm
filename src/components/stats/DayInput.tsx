@@ -15,14 +15,14 @@ export function DayInput({ label, unit, value, min, max, onSave }: {
     setErr(false); onSave(Math.round(n * 10) / 10)
   }
   return (
-    <label className="day-input glass" style={err ? { borderColor: 'var(--accent)' } : undefined}>
+    <label className="day-input glass" style={err ? { borderColor: 'var(--danger)' } : undefined}>
       <span className="muted small">{label}</span>
       <span className="row" style={{ gap: 6, alignItems: 'baseline' }}>
         <input inputMode="decimal" value={text} placeholder="–" aria-label={label}
           onChange={(e) => setText(e.target.value)} onBlur={save} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} />
         <span className="muted small">{unit}</span>
       </span>
-      {err && <span className="small" style={{ color: 'var(--accent)' }}>Tussen {min} en {max}</span>}
+      {err && <span className="small" style={{ color: 'var(--danger)' }}>Tussen {min} en {max}</span>}
     </label>
   )
 }

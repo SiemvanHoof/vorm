@@ -14,7 +14,7 @@ const typeColor: Record<SetType, string> = { WU: 'var(--warning)', WRK: 'var(--t
 function Delta({ now, prev }: { now: number | null; prev?: number }) {
   if (now === null || prev === undefined) return <span style={{ width: 14, flexShrink: 0 }} />
   if (now > prev) return <IconArrowUp size={14} style={{ color: 'var(--success)', flexShrink: 0 }} />
-  if (now < prev) return <IconArrowDown size={14} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+  if (now < prev) return <IconArrowDown size={14} style={{ color: 'var(--missed)', flexShrink: 0 }} />
   return <span style={{ width: 14, flexShrink: 0 }} />
 }
 
@@ -63,7 +63,7 @@ export function UitlegSheet({ open, onClose }: { open: boolean; onClose: () => v
       <p className="eyebrow">Tekens</p>
       <dl className="def">
         <dt style={{ color: 'var(--success)' }}>↑</dt><dd>Meer dan vorige keer (gewicht of herhalingen). Zo groei je.</dd>
-        <dt style={{ color: 'var(--accent)' }}>↓</dt><dd>Minder dan vorige keer. Eén keer is normaal; twee keer achter elkaar → de app stelt een stap lichter voor.</dd>
+        <dt style={{ color: 'var(--missed)' }}>↓</dt><dd>Minder dan vorige keer. Eén keer is normaal; twee keer achter elkaar → de app stelt een stap lichter voor.</dd>
         <dt>◯</dt><dd>Tik als je de set gedaan hebt. De rust-timer start vanzelf.</dd>
       </dl>
       <p className="eyebrow">Hoe je sterker wordt</p>
@@ -253,7 +253,7 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
       <Sheet open={finish} title="Workout afronden?" onClose={() => { setFinish(false); setConfirmDel(false) }}>
         <p className="muted">Je hebt {done} van de {total} sets afgevinkt. Alleen afgevinkte sets worden opgeslagen.</p>
         <button className="btn btn-primary btn-block" onClick={() => { setFinish(false); onFinish() }}>Afronden en opslaan</button>
-        <button className="btn btn-secondary btn-block" style={confirmDel ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : undefined}
+        <button className="btn btn-secondary btn-block" style={confirmDel ? { borderColor: 'var(--danger)', color: 'var(--danger)' } : undefined}
           onClick={() => { if (confirmDel) { setFinish(false); onDiscard() } else setConfirmDel(true) }}>
           {confirmDel ? 'Zeker weten? Tik nog een keer' : 'Workout weggooien'}
         </button>
