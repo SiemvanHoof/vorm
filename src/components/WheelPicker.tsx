@@ -21,17 +21,25 @@ export function WheelPicker({ value, onChange, min, max, unit, label, startAt }:
   const values = Array.from({ length: max - min + 1 }, (_, i) => min + i)
   const start = value ?? startAt ?? Math.round((min + max) / 2)
 
+  /** Scrollen door de app zelf (begin, typen, tikken) mag geen waarde invullen. */
+  const ignoreUntil = useRef(0)
   const scrollToValue = (v: number, smooth = false) => {
+    ignoreUntil.current = Date.now() + (smooth ? 700 : 150)
     ref.current?.scrollTo({ top: (v - min) * ITEM, behavior: smooth ? 'smooth' : 'auto' })
   }
-  useEffect(() => { scrollToValue(start); setTop((start - min) * ITEM) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    scrollToValue(start); setTop((start - min) * ITEM)
+    return () => window.clearTimeout(timer.current) // geen meting meer na het weggaan
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!typing.current) setText(value === null ? '' : String(value)) }, [value])
 
   const onScroll = () => {
     const el = ref.current!
     setTop(el.scrollTop)
     window.clearTimeout(timer.current)
+    if (Date.now() < ignoreUntil.current) return
     timer.current = window.setTimeout(() => {
+      if (!el.isConnected) return
       const v = Math.min(max, Math.max(min, min + Math.round(el.scrollTop / ITEM)))
       if (v !== value) onChange(v)
     }, 90)

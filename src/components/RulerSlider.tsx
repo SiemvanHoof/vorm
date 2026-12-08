@@ -17,7 +17,9 @@ export function RulerSlider({ value, onChange, min, max, unit, label, startAt }:
   const ticks = Math.round((max - min) * 10)
   const start = value ?? startAt ?? Math.round((min + max) / 2)
 
-  const scrollTo = (v: number) => { if (ref.current) ref.current.scrollLeft = Math.round((v - min) * 10) * GAP }
+  /** Scrollen door de app zelf (begin, typen) mag geen waarde invullen. */
+  const ignoreUntil = useRef(0)
+  const scrollTo = (v: number) => { if (ref.current) { ignoreUntil.current = Date.now() + 150; ref.current.scrollLeft = Math.round((v - min) * 10) * GAP } }
   useEffect(() => { scrollTo(start) }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!typing.current) setText(value === null ? '' : formatNumber(value, 1))
@@ -26,7 +28,8 @@ export function RulerSlider({ value, onChange, min, max, unit, label, startAt }:
   }, [value]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const onScroll = () => {
-    const el = ref.current!
+    const el = ref.current
+    if (!el || Date.now() < ignoreUntil.current) return
     const v = Math.min(max, Math.max(min, Math.round(min * 10 + el.scrollLeft / GAP) / 10))
     if (v !== value) { fromScroll.current = true; onChange(v) }
   }
