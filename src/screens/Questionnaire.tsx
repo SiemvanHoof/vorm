@@ -1,7 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { BodyFatArt } from '../components/BodyFatArt'
-import { DayPicker, MultiChips, NumberField, Options, Stepper } from '../components/form'
+import { DayPicker, MultiChips, Options, Stepper } from '../components/form'
 import { DislikePicker } from '../components/DislikePicker'
+import { GenderCards } from '../components/GenderCards'
+import { RulerSlider } from '../components/RulerSlider'
+import { WheelPicker } from '../components/WheelPicker'
 import { setSetting } from '../db'
 import {
   BODY_FAT_RANGES, MAX_AGE, MIN_AGE, WEEKDAYS_LONG, bmi, deficitAllowed, inRange,
@@ -38,7 +41,7 @@ const STEPS: Step[] = [
     help: 'Je leeftijd telt mee in de berekening van wat je lichaam in rust verbruikt.',
     valid: (p) => inRange(p.age, MIN_AGE, MAX_AGE),
     render: (p, set) => <>
-      <NumberField value={p.age} onChange={(v) => set('age', v)} unit="jaar" min={MIN_AGE} max={MAX_AGE} />
+      <WheelPicker value={p.age} onChange={(v) => set('age', v)} unit="jaar" label="Leeftijd" min={MIN_AGE} max={MAX_AGE} />
       {p.age !== null && p.age < 18 && p.age >= MIN_AGE && (
         <p className="info-box">Onder de 18 maakt VORM geen plan om af te vallen; je lichaam groeit nog. Je krijgt wel een plan voor spieropbouw.</p>
       )}
@@ -48,13 +51,13 @@ const STEPS: Step[] = [
     id: 'sex', title: 'Wat is je geslacht?',
     help: 'Nodig voor de rekenformule van je verbruik. Mannen en vrouwen verbruiken gemiddeld iets anders.',
     valid: (p) => p.sex !== null,
-    render: (p, set) => <Options value={p.sex} onChange={(v) => { set('sex', v); set('bodyFat', null) }}
-      options={[{ value: 'man', label: 'Man' }, { value: 'vrouw', label: 'Vrouw' }]} />,
+    render: (p, set) => <GenderCards value={p.sex} onChange={(v) => { if (v !== p.sex) { set('sex', v); set('bodyFat', null) } }} />,
   },
   {
     id: 'height', title: 'Hoe lang ben je?',
     valid: (p) => inRange(p.heightCm, 120, 230),
-    render: (p, set) => <NumberField value={p.heightCm} onChange={(v) => set('heightCm', v)} unit="centimeter" min={120} max={230} />,
+    help: 'Scroll het wiel of tik op het getal om het te typen.',
+    render: (p, set) => <WheelPicker value={p.heightCm} onChange={(v) => set('heightCm', v)} unit="cm" label="Lengte" min={120} max={230} />,
   },
   {
     id: 'weight', title: 'Hoeveel weeg je?',
@@ -63,7 +66,7 @@ const STEPS: Step[] = [
     render: (p, set) => {
       const b = p.weightKg && p.heightCm ? bmi(p.weightKg, p.heightCm) : null
       return <>
-        <NumberField value={p.weightKg} onChange={(v) => set('weightKg', v)} unit="kilogram" min={35} max={250} step={0.5} decimals={1} />
+        <RulerSlider value={p.weightKg} onChange={(v) => set('weightKg', v)} unit="kg" label="Gewicht" min={35} max={250} />
         {b !== null && b < 18.5 && (
           <p className="info-box">Je BMI is {formatNumber(b, 1)}, dat is onder 18,5 (ondergewicht). Overleg met een huisarts of diëtist voordat je met een voedingsplan begint.</p>
         )}
