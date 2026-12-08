@@ -182,7 +182,7 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
               {e.sets.map((s, si) => {
                 const label = s.type === 'WRK' ? `${++workNo}` : s.type
                 return (
-                  <div role="row" key={si} className={`row set-row ${s.done ? 'done' : ''}`} style={{ gap: 8 }}>
+                  <div role="row" key={si} className={`row set-row ${s.done ? 'done' : ''} ${i === currentIdx && si === e.sets.findIndex((x) => !x.done) ? 'next' : ''}`} style={{ gap: 8 }}>
                     <label className="set-type" style={{ color: typeColor[s.type] }} title="Soort set">
                       <span className="head">{s.type === 'WRK' ? label : ''}</span>
                       <select value={s.type} aria-label={`Soort set ${si + 1}`} onChange={(ev) => updateSet(i, si, { type: ev.target.value as SetType })}>

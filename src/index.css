@@ -159,7 +159,7 @@ p { margin: 0; }
   display: grid; place-items: center; color: #141416; cursor: pointer;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
-.check.on { background: var(--success); border-color: var(--success); animation: pop 0.3s ease; }
+.check.on { background: #f5f3f3; border-color: #f5f3f3; color: #141416; animation: pop 0.3s ease; }
 
 /* Zwevende navigatie */
 .tabbar {
@@ -311,3 +311,7 @@ p { margin: 0; }
 .set-type { position: relative; width: 64px; height: 42px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); font-size: 13px; font-weight: 700; cursor: pointer; }
 .set-type select { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 16px; }
 .set-type-code { font-size: 11px; opacity: .85; }
+
+/* Afvinkrondje in de logger: groter tikvlak, volgende set licht op */
+.set-row .check { width: 40px; height: 40px; flex-shrink: 0; }
+.set-row.next .check { border-color: rgba(255,255,255,.75); box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
