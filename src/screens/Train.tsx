@@ -8,7 +8,8 @@ import { EXERCISE_BY_ID, availableFrom, injuredJoints } from '../logic/exercises
 import { formatDuration, formatNumber } from '../logic/format'
 import type { Session, TrainingPlan } from '../logic/plan'
 import { WEEKDAYS_LONG, type Profile } from '../logic/profile'
-import { createWorkout, deloadSuggested, progress, workoutVolume, type Workout } from '../logic/workout'
+import { createWorkout, deloadSuggested, summarize, workoutVolume, type Workout } from '../logic/workout'
+import { WorkoutSummaryView } from '../components/WorkoutSummaryView'
 
 const DAY_MS = 86_400_000
 
@@ -17,14 +18,17 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
   const [history, setHistory] = useState<Workout[]>([])
   const [deloadUntil, setDeloadUntil] = useState(0)
   const [since, setSince] = useState(Date.now())
-  const [justDone, setJustDone] = useState<Workout | null>(null)
+  const [viewing, setViewing] = useState<Workout | null>(null)
+  const [planStart, setPlanStart] = useState(Date.now())
 
   useEffect(() => {
     (async () => {
       setActive(await getSetting<Workout | null>('activeWorkout', null))
       setHistory(await db.workouts.orderBy('startedAt').toArray())
       setDeloadUntil(await getSetting('deloadUntil', 0))
-      setSince(await getSetting('lastDeload', await getSetting('planStart', Date.now())))
+      const ps = await getSetting('planStart', Date.now())
+      setPlanStart(ps)
+      setSince(await getSetting('lastDeload', ps))
     })()
   }, [])
 
@@ -38,7 +42,7 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
   const injured = injuredJoints(profile.injuries)
 
   const save = (w: Workout | null) => { setActive(w); setSetting('activeWorkout', w) }
-  const start = (s: Session) => { setJustDone(null); save(createWorkout(s, history, Date.now() < deloadUntil)) }
+  const start = (s: Session) => { setViewing(null); save(createWorkout(s, history, Date.now() < deloadUntil)) }
 
   if (active) {
     return <Logger workout={active} onChange={save} available={available} injured={injured}
@@ -48,10 +52,14 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
         const w: Workout = { ...active, finishedAt: Date.now(), exercises: active.exercises.map((e) => ({ ...e, sets: e.sets.filter((s) => s.done) })).filter((e) => e.sets.length) }
         const id = await db.workouts.add(w)
         setHistory([...history, { ...w, id }])
-        setJustDone(w)
+        setViewing({ ...w, id })
         save(null)
         scrollTo({ top: 0 })
       }} />
+  }
+
+  if (viewing) {
+    return <div className="screen"><WorkoutSummaryView workout={viewing} s={summarize(viewing, history.filter((h) => h.id !== viewing.id), planStart)} onClose={() => setViewing(null)} /></div>
   }
 
   const todayIdx = (new Date().getDay() + 6) % 7
@@ -68,13 +76,6 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
     <div className="screen">
       <ScreenHeader eyebrow="Training" title="Train" />
 
-      {justDone && (
-        <section className="glass hero stack" style={{ gap: 8, animation: 'fade-in .4s ease both' }}>
-          <span className="chip accent" style={{ alignSelf: 'flex-start' }}>Voltooid ✓</span>
-          <h2 className="h-m">{justDone.session}</h2>
-          <p className="muted small">{progress(justDone).done} {progress(justDone).done === 1 ? 'set' : 'sets'} · {formatNumber(workoutVolume(justDone))} kg volume · {formatDuration((justDone.finishedAt! - justDone.startedAt) / 1000)}</p>
-        </section>
-      )}
 
       {suggestDeload && (
         <section className="glass stack" style={{ borderColor: 'rgba(242,184,75,.4)' }}>
@@ -124,13 +125,13 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
         <h2 className="h-s">Laatste workouts</h2>
         <div className="stack" style={{ gap: 8 }}>
           {recent.map((w) => (
-            <div key={w.id} className="glass row between" style={{ padding: 14 }}>
+            <button key={w.id} className="glass row between" style={{ padding: 14, color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer', width: '100%' }} onClick={() => setViewing(w)}>
               <span className="stack" style={{ gap: 2 }}>
                 <span style={{ fontWeight: 600 }}>{w.session}</span>
                 <span className="faint small">{new Date(w.startedAt).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
               </span>
-              <span className="muted small">{formatNumber(workoutVolume(w))} kg</span>
-            </div>
+              <span className="muted small">{formatNumber(workoutVolume(w))} kg ›</span>
+            </button>
           ))}
         </div>
       </>}
