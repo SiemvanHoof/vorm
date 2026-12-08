@@ -5,15 +5,17 @@ import { parseDecimal } from '../logic/profile'
 const GAP = 10 // px per 0,1
 
 /** Liniaal: horizontaal schuiven in stappen van 0,1. Het getal in het kader kun je ook zelf typen. */
-export function RulerSlider({ value, onChange, min, max, unit, label }: {
+export function RulerSlider({ value, onChange, min, max, unit, label, startAt }: {
   value: number | null; onChange: (v: number) => void; min: number; max: number; unit: string; label: string
+  /** Waar het wiel/de liniaal begint zolang er nog niets gekozen is (vult niets in) */
+  startAt?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [text, setText] = useState(value === null ? '' : formatNumber(value, 1))
   const typing = useRef(false)
   const fromScroll = useRef(false)
   const ticks = Math.round((max - min) * 10)
-  const start = value ?? Math.round((min + max) / 2)
+  const start = value ?? startAt ?? Math.round((min + max) / 2)
 
   const scrollTo = (v: number) => { if (ref.current) ref.current.scrollLeft = Math.round((v - min) * 10) * GAP }
   useEffect(() => { scrollTo(start) }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -32,7 +34,7 @@ export function RulerSlider({ value, onChange, min, max, unit, label }: {
   return (
     <div className="stack" style={{ gap: 18, alignItems: 'center' }}>
       <label className="ruler-value">
-        <input className="big-input" inputMode="decimal" value={text} aria-label={`${label} (typen)`}
+        <input className="big-input" inputMode="decimal" value={text} placeholder="–" aria-label={`${label} (typen)`}
           onFocus={() => { typing.current = true }}
           onChange={(e) => {
             setText(e.target.value)

@@ -8,8 +8,10 @@ const VISIBLE = 5
  * Draaiwiel: verticaal scrollen, het getal in het midden is gekozen.
  * Op het getal in het kader tikken = zelf typen.
  */
-export function WheelPicker({ value, onChange, min, max, unit, label }: {
+export function WheelPicker({ value, onChange, min, max, unit, label, startAt }: {
   value: number | null; onChange: (v: number) => void; min: number; max: number; unit: string; label: string
+  /** Waar het wiel/de liniaal begint zolang er nog niets gekozen is (vult niets in) */
+  startAt?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [top, setTop] = useState(0)
@@ -17,7 +19,7 @@ export function WheelPicker({ value, onChange, min, max, unit, label }: {
   const typing = useRef(false)
   const timer = useRef<number | undefined>(undefined)
   const values = Array.from({ length: max - min + 1 }, (_, i) => min + i)
-  const start = value ?? Math.round((min + max) / 2)
+  const start = value ?? startAt ?? Math.round((min + max) / 2)
 
   const scrollToValue = (v: number, smooth = false) => {
     ref.current?.scrollTo({ top: (v - min) * ITEM, behavior: smooth ? 'smooth' : 'auto' })
@@ -50,7 +52,7 @@ export function WheelPicker({ value, onChange, min, max, unit, label }: {
         <div style={{ height: ITEM * 2 }} />
       </div>
       <label className="wheel-frame" style={{ top: ITEM * 2 - 6, height: ITEM + 12 }}>
-        <input className="big-input" inputMode="numeric" value={text} aria-label={`${label} (typen)`}
+        <input className="big-input" inputMode="numeric" value={text} placeholder="–" aria-label={`${label} (typen)`}
           onFocus={() => { typing.current = true }}
           onChange={(e) => {
             setText(e.target.value)
