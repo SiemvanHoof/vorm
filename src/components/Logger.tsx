@@ -18,6 +18,21 @@ function Delta({ now, prev }: { now: number | null; prev?: number }) {
   return <span style={{ width: 14, flexShrink: 0 }} />
 }
 
+/** Trend t.o.v. vorige keer over alle werksets met een vorige waarde: +1 hoger, −1 lager, 0 gelijk/onbekend. */
+function trend(sets: LoggedSet[], key: 'kg' | 'reps'): number {
+  const prevKey = key === 'kg' ? 'prevKg' : 'prevReps'
+  const pairs = sets.filter((x) => x.type === 'WRK' && x[key] !== null && x[prevKey] !== undefined)
+  if (!pairs.length) return 0
+  const diff = pairs.reduce((a, x) => a + (x[key]! - x[prevKey]!), 0)
+  return Math.sign(diff)
+}
+
+function TrendIcon({ t }: { t: number }) {
+  if (t > 0) return <IconArrowUp size={12} style={{ color: 'var(--done)' }} />
+  if (t < 0) return <IconArrowDown size={12} style={{ color: 'var(--missed)' }} />
+  return null
+}
+
 function NumIn({ value, onChange, placeholder, label, decimal }: { value: number | null; onChange: (v: number | null) => void; placeholder?: string; label: string; decimal?: boolean }) {
   const [txt, setTxt] = useState(value === null ? '' : String(value).replace('.', ','))
   useEffect(() => { setTxt(value === null ? '' : String(value).replace('.', ',')) }, [value])
@@ -158,7 +173,10 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
 
             <div role="table" className="stack" style={{ gap: 6 }}>
               <div role="row" className="row faint small" style={{ fontWeight: 600, letterSpacing: '.06em', gap: 8 }}>
-                <span style={{ width: 40 }}>SET</span><span style={{ flex: 1 }}>KG</span><span style={{ flex: 1 }}>REPS</span><span style={{ width: 48 }}>RPE</span>
+                <span style={{ width: 64 }}>SET</span>
+                <span className="row" style={{ flex: 1, gap: 4 }}>KG <TrendIcon t={trend(e.sets, 'kg')} /></span>
+                <span className="row" style={{ flex: 1, gap: 4 }}>REPS <TrendIcon t={trend(e.sets, 'reps')} /></span>
+                <span style={{ width: 48 }}>RPE</span>
                 <button className="icon-btn" style={{ width: 32, height: 32, fontSize: 14, fontWeight: 700 }} onClick={() => setUitleg(true)} aria-label="Uitleg over de kolommen">?</button>
               </div>
               {e.sets.map((s, si) => {
