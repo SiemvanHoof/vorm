@@ -46,7 +46,7 @@ export function WeightCard({ t, profile, onProfile }: { t: Tracking; profile: Pr
             <p className="eyebrow">Gemiddelde 7 dagen</p>
             <p className="big-num">{cur ? kg(cur.avg) : '–'}</p>
           </div>
-          {check?.changeKg != null && <span className="chip">{signed(check.changeKg)} / week</span>}
+          {check?.changeKg != null && <span className="chip" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>{signed(check.changeKg)} / week</span>}
         </div>
         {recent.length > 0
           ? <Chart label="Gewicht: bolletjes zijn wegingen, de lijn is het 7-daags gemiddelde" dots={recent.map((w) => ({ t: Date.parse(w.date), v: w.kg }))} line={avg.map((a) => ({ t: Date.parse(a.date), v: a.avg }))} unit="" />

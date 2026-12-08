@@ -12,10 +12,10 @@ export function SleepCard({ days }: { days: DayLog[] }) {
     <section className="glass stack" style={{ gap: 10 }}>
       <div className="row between" style={{ alignItems: 'flex-end' }}>
         <div className="stack" style={{ gap: 4 }}>
-          <p className="eyebrow">Slaap · gemiddelde 7 dagen</p>
+          <p className="eyebrow">Slaap · 7 dagen</p>
           <p className="big-num">{avg !== null ? formatNumber(avg, 1) : '–'} <span className="muted small">uur</span></p>
         </div>
-        {avg !== null && <span className="chip" style={{ color: avg >= SLEEP_ADVICE.min ? 'var(--done)' : 'var(--current)' }}>{avg >= SLEEP_ADVICE.min ? 'Goed bezig' : 'Te weinig'}</span>}
+        {avg !== null && <span className="chip" style={{ whiteSpace: 'nowrap', flexShrink: 0, color: avg >= SLEEP_ADVICE.min ? 'var(--done)' : 'var(--current)' }}>{avg >= SLEEP_ADVICE.min ? 'Goed bezig' : 'Te weinig'}</span>}
       </div>
       {s.length > 0
         ? <Chart label="Slaap per nacht" bars={s.map((d) => ({ t: Date.parse(d.date), v: d.sleepH! }))} band={SLEEP_ADVICE} unit="u" decimals={0} height={140} />

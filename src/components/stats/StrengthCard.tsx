@@ -29,10 +29,10 @@ export function StrengthCard({ workouts }: { workouts: Workout[] }) {
       </div>
       <div className="row between" style={{ alignItems: 'flex-end' }}>
         <div className="stack" style={{ gap: 4 }}>
-          <p className="muted small">Geschatte max (1 herhaling)</p>
+          <p className="muted small">Geschatte max</p>
           <p className="big-num">{formatNumber(last.oneRm, 1)} <span className="muted small">kg</span></p>
         </div>
-        {s.length > 1 && <span className="chip" style={{ color: diff >= 0 ? 'var(--done)' : 'var(--current)' }}>{diff >= 0 ? '+' : '−'}{formatNumber(Math.abs(diff), 1)} kg sinds de start</span>}
+        {s.length > 1 && <span className="chip" style={{ whiteSpace: 'nowrap', flexShrink: 0, color: diff >= 0 ? 'var(--done)' : 'var(--current)' }}>{diff >= 0 ? '+' : '−'}{formatNumber(Math.abs(diff), 1)} kg sinds start</span>}
       </div>
       <Chart label={`Geschatte max van ${EXERCISE_BY_ID[id]?.name}`} line={s.map((p) => ({ t: p.t, v: p.oneRm }))} dots={s.map((p) => ({ t: p.t, v: p.oneRm }))} />
       <p className="faint" style={{ fontSize: 12 }}>Beste set laatst: {formatNumber(last.kg, last.kg % 1 ? 1 : 0)} kg × {last.reps}. De max is een schatting met de formule van Epley; je hoeft hem nooit echt te tillen.</p>
