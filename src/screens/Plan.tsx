@@ -8,12 +8,15 @@ import { focusMuscles, weeklyVolume, type TrainingPlan } from '../logic/plan'
 import { WEEKDAYS_LONG, type Profile } from '../logic/profile'
 import { weeklySetTarget } from '../logic/training'
 import { Oefeningen } from './Oefeningen'
+import { CycleCard } from '../components/plan/CycleCard'
+import { useTracking } from '../state/useTracking'
 
 const SPORT_LABEL = { voetbaltraining: 'Voetbal', voetbalwedstrijd: 'Wedstrijd', tennis: 'Tennis', hardlopen: 'Hardlopen' } as const
 
 export function Plan({ profile, plan, onSwap }: { profile: Profile | null; plan: TrainingPlan | null; onSwap: (key: string, id: string) => void }) {
   const [sheet, setSheet] = useState<{ session: string; index: number } | null>(null)
   const [view, setView] = useState<'schema' | 'oefeningen'>('schema')
+  const t = useTracking()
   if (!profile || !plan) {
     return <div className="screen"><ScreenHeader eyebrow="Deze week" title="Plan" />
       <EmptyState icon={<IconPlan />} title="Nog geen plan" text="Vul eerst de vragenlijst in, dan staat hier je weekschema." /></div>
@@ -38,11 +41,14 @@ export function Plan({ profile, plan, onSwap }: { profile: Profile | null; plan:
         ))}
       </div>
       {view === 'oefeningen' ? <Oefeningen available={available} injured={injured} /> : <>
+      {t.ready && <CycleCard profile={profile} plan={plan} workouts={t.workouts} planStart={t.planStart} />}
+
+      <h2 className="h-m" style={{ marginTop: 8 }}>Deze week</h2>
 
       <section className="stack" style={{ gap: 8 }}>
         {plan.week.map((d) => (
           <div key={d.day} className={`glass ${d.day === todayIdx ? 'strong' : ''}`}
-            style={{ padding: 14, borderColor: d.day === todayIdx ? 'rgba(255,122,26,.5)' : undefined }}>
+            style={{ padding: 14, borderColor: d.day === todayIdx ? 'rgba(var(--accent-rgb),.5)' : undefined }}>
             <div className="row between">
               <span style={{ fontWeight: 650, textTransform: 'capitalize' }}>{WEEKDAYS_LONG[d.day]}{d.day === todayIdx && <span className="faint small"> · vandaag</span>}</span>
               <div className="chips" style={{ justifyContent: 'flex-end' }}>
