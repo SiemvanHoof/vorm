@@ -26,7 +26,8 @@ export function weekDots(week: DayPlan[], workouts: Workout[], now: Date): WeekD
   const doneDays = new Set(workouts.filter((w) => w.finishedAt && w.startedAt >= monday && w.startedAt < monday + 7 * DAY)
     .map((w) => dayIndex(w.startedAt, monday)))
   const plannedPast = week.filter((d) => d.session && d.day < today).map((d) => d.day as number)
-  const doneBefore = [...doneDays].filter((d) => d < today).length
+  // Een training vandaag maakt een eerder gemiste dag goed
+  const doneBefore = [...doneDays].filter((d) => d <= today).length
   let deficit = Math.max(0, plannedPast.length - doneBefore)
   const missed = new Set<number>()
   for (const d of [...plannedPast].reverse()) {
@@ -49,7 +50,9 @@ export function weekDots(week: DayPlan[], workouts: Workout[], now: Date): WeekD
 export function weekProgress(dots: WeekDot[]) {
   const planned = dots.filter((d) => d.session).length
   const done = dots.filter((d) => d.status === 'gedaan').length
-  const dueSoFar = dots.filter((d) => d.session && (!d.isToday ? d.date < (dots.find((x) => x.isToday)?.date ?? 0) : d.status === 'gedaan')).length
+  const todayDate = dots.find((x) => x.isToday)?.date ?? 0
+  // Telt mee: geplande dagen vóór vandaag, en vandaag als je al getraind hebt
+  const dueSoFar = dots.filter((d) => d.session && (d.date < todayDate || (d.isToday && d.status === 'gedaan'))).length
   const onSchedule = dueSoFar === 0 ? null : Math.min(100, Math.round((done / dueSoFar) * 100))
   return { planned, done, onSchedule }
 }
