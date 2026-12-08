@@ -15,7 +15,7 @@ export function WheelPicker({ value, onChange, min, max, unit, label }: {
   const [top, setTop] = useState(0)
   const [text, setText] = useState(value === null ? '' : String(value))
   const typing = useRef(false)
-  const timer = useRef<number>()
+  const timer = useRef<number | undefined>(undefined)
   const values = Array.from({ length: max - min + 1 }, (_, i) => min + i)
   const start = value ?? Math.round((min + max) / 2)
 
