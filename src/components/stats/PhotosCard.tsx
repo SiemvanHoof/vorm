@@ -57,7 +57,7 @@ export function PhotosCard({ photos, onAdd, onDelete }: { photos: ProgressPhoto[
 
       <Sheet open={!!view} title={view ? date(view.date) : ''} onClose={() => { setView(null); setConfirm(false) }}>
         {view && <img src={view.dataUrl} alt="" style={{ width: '100%', borderRadius: 18, display: 'block' }} />}
-        <button className="btn btn-secondary btn-block" style={confirm ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : undefined}
+        <button className="btn btn-secondary btn-block" style={confirm ? { borderColor: 'var(--danger)', color: 'var(--danger)' } : undefined}
           onClick={() => { if (!confirm) { setConfirm(true); return } if (view?.id) onDelete(view.id); setView(null); setConfirm(false) }}>
           {confirm ? 'Zeker weten? Tik nog een keer' : 'Foto verwijderen'}
         </button>

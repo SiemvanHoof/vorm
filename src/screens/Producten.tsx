@@ -67,7 +67,7 @@ export function Producten({ dislikes, onDislikes }: { dislikes: string[]; onDisl
             ))}
           </div>
           <p className="faint small" style={{ textAlign: 'center', marginTop: -6 }}>per 100 g{f.unit ? ` · 1 ${f.unit.name} ≈ ${f.unit.g} g` : ''}</p>
-          {f.allergens.length > 0 && <div className="chips">{f.allergens.map((a) => <span key={a} className="chip" style={{ borderColor: 'rgba(242,184,75,.5)' }}>Bevat: {a}</span>)}</div>}
+          {f.allergens.length > 0 && <div className="chips">{f.allergens.map((a) => <span key={a} className="chip" style={{ borderColor: 'rgba(255,209,102,.5)' }}>Bevat: {a}</span>)}</div>}
           <p className="muted small">{usedIn[f.id] ? `Zit in ${usedIn[f.id]} ${usedIn[f.id] === 1 ? 'recept' : 'recepten'}.` : 'Wordt gebruikt als aanvulling.'}{f.pantry ? ' Staat meestal in de voorraadkast.' : ''}</p>
           <button className={`btn btn-block ${disliked ? 'btn-primary' : 'btn-secondary'}`} onClick={() => {
             if (disliked) {

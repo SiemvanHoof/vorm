@@ -42,7 +42,7 @@ export function Plan({ profile, plan, onSwap }: { profile: Profile | null; plan:
       <section className="stack" style={{ gap: 8 }}>
         {plan.week.map((d) => (
           <div key={d.day} className={`glass ${d.day === todayIdx ? 'strong' : ''}`}
-            style={{ padding: 14, borderColor: d.day === todayIdx ? 'rgba(224,48,58,.5)' : undefined }}>
+            style={{ padding: 14, borderColor: d.day === todayIdx ? 'rgba(255,122,26,.5)' : undefined }}>
             <div className="row between">
               <span style={{ fontWeight: 650, textTransform: 'capitalize' }}>{WEEKDAYS_LONG[d.day]}{d.day === todayIdx && <span className="faint small"> · vandaag</span>}</span>
               <div className="chips" style={{ justifyContent: 'flex-end' }}>

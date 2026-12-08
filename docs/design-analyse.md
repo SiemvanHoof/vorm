@@ -9,11 +9,15 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 
 ---
 
+## 0. Kleurenpalet (8 december)
+
+Op verzoek van Siem: dezelfde stijl, maar oranje in plaats van bordeauxrood. Tokens: `--accent` #ff7a1a, `--accent-2` #c24e05, gloed `--glow-1/2/3` (#7a3208 → #1a0f09). Rood (`--danger`, `--missed`) alleen voor gemist en weggooien; geel (`--current`) voor bezig; groen voor klaar.
+
 ## 1. Algemene stijl
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Achtergrond: bijna zwart met diepe rode diagonale vlakken (zacht, groot, schuin) | Achtergrond krijgt schuine rode vlakken i.p.v. alleen ronde gloed | [ ] |
+| Achtergrond: bijna zwart met diepe rode diagonale vlakken (zacht, groot, schuin) | Achtergrond met schuine oranje lichtbanen | [x] |
 | Kaarten: donkergrijs glas, ronde hoeken ~24px, dunne lichte rand | Hebben we al; contrast iets hoger (donkerder vlak, lichtere rand) | [ ] |
 | Primaire actie in **verzadigd rood** (Start workout, Done, Create) | Rode pill-knop als variant `btn-accent` voor de belangrijkste actie per scherm | [ ] |
 | Secundaire knop: donker glas met dunne rand | Hebben we al | [x] |

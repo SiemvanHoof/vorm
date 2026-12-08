@@ -32,7 +32,7 @@ export function OutCard({ n }: { n: Nutrition }) {
       <button className="glass row between" onClick={() => setOpen(true)}
         style={{ color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer', padding: 16, width: '100%' }}>
         <span className="row" style={{ gap: 12 }}>
-          <span className="badge" style={{ width: 44, height: 44, borderRadius: 14, display: 'grid', placeItems: 'center', background: 'rgba(224,48,58,.15)', color: 'var(--accent)' }}><IconBeer /></span>
+          <span className="badge" style={{ width: 44, height: 44, borderRadius: 14, display: 'grid', placeItems: 'center', background: 'rgba(255,122,26,.15)', color: 'var(--accent)' }}><IconBeer /></span>
           <span className="stack" style={{ gap: 2 }}>
             <span style={{ fontWeight: 650 }}>{entry ? 'Uitgaan vanavond' : 'Uitgaan'}</span>
             <span className="muted small">{total ? `${total} drankjes gelogd · ± ${formatNumber(drinksKcal(counts))} kcal` : entry ? 'Tik om je drankjes bij te houden' : 'Drankjes loggen met + en −'}</span>
