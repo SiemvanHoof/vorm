@@ -416,3 +416,7 @@ p { margin: 0; }
 .tick.major { height: 44px; background: rgba(255,255,255,.85); }
 .tick em { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font: 600 12px var(--font-body); font-style: normal; color: var(--text-2); }
 .ruler-needle { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 0; height: 0; border: 8px solid transparent; border-bottom: 10px solid var(--accent); }
+.gender-card { width: 170px; height: 170px; border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer;
+  background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-2); font: 650 15px var(--font-head); transition: transform .15s, background .2s; }
+.gender-card:active { transform: scale(.97); }
+.gender-card.on { color: #fff; border-color: rgba(var(--accent-rgb), .8); background: linear-gradient(155deg, var(--accent), var(--accent-2) 60%, #7a3208); box-shadow: 0 16px 40px rgba(var(--accent-rgb), .3); }
