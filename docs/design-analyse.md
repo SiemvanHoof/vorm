@@ -82,11 +82,11 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Hero-kaart met terugknop, titel | Hero met eigen illustratie | [ ] |
-| Chips: ⚡ oefeningen, ⏱ minuten, 🏆 nieuwe PR's, 📈 +% volume, 🏋 totaal kg | Chips met eigen iconen | [ ] |
-| Witte balk onderaan de hero: "Completed · Nov 16" | "Voltooid · datum"-balk | [ ] |
-| "Week 3 • Day 2" | Week/dag | [ ] |
-| "QUICK STATS": horizontaal scrollende kaarten (Total Time, Total Volume + trendicoon) | Quick stats-kaarten | [ ] |
+| Hero-kaart met terugknop, titel | Hero met spierkaart van wat je getraind hebt | [x] |
+| Chips: ⚡ oefeningen, ⏱ minuten, 🏆 nieuwe PR's, 📈 +% volume, 🏋 totaal kg | Chips met eigen iconen | [x] |
+| Witte balk onderaan de hero: "Completed · Nov 16" | "Voltooid · datum"-balk | [x] |
+| "Week 3 • Day 2" | Week/dag | [x] |
+| "QUICK STATS": horizontaal scrollende kaarten (Total Time, Total Volume + trendicoon) | Quick stats-kaarten | [x] |
 
 ## 8. Plan / trainingscyclus
 
