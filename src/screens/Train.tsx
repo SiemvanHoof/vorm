@@ -105,7 +105,7 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
             </div>
           })}
         </div>
-        <button className="btn btn-primary" onClick={() => start(nextSession)}><IconTrain size={20} /> Start workout</button>
+        <button className="btn btn-accent" onClick={() => start(nextSession)}><IconTrain size={20} /> Start workout</button>
       </section>
 
       <h2 className="h-s">Andere sessie starten</h2>
