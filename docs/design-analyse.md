@@ -39,11 +39,11 @@ Op verzoek van Siem: dezelfde stijl, maar oranje in plaats van bordeauxrood. Tok
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Titel + uitleg gecentreerd bovenaan | Titel en uitleg centreren | [ ] |
-| Geslacht: twee grote vierkante kaarten met ♂/♀, gekozen = rood gevuld | Grote keuzekaarten met icoon | [ ] |
-| Lengte: verticale draaiwiel-kiezer, gekozen getal groot in een kader | Draaiwiel-kiezer voor lengte (en leeftijd) | [ ] |
-| Gewicht: groot getal in kader + horizontale liniaal-schuif | Liniaal-schuif voor gewicht (stappen 0,1 kg) | [ ] |
-| Doel: chips naast elkaar, gecentreerd, gekozen = rood gevuld | Doel als chips met korte uitleg eronder | [ ] |
+| Titel + uitleg gecentreerd bovenaan | Titel en uitleg centreren | [x] |
+| Geslacht: twee grote vierkante kaarten met ♂/♀, gekozen = rood gevuld | Grote keuzekaarten met icoon | [x] |
+| Lengte: verticale draaiwiel-kiezer, gekozen getal groot in een kader | Draaiwiel-kiezer voor lengte (en leeftijd) | [x] |
+| Gewicht: groot getal in kader + horizontale liniaal-schuif | Liniaal-schuif voor gewicht (stappen 0,1 kg) | [x] |
+| Doel: chips naast elkaar, gecentreerd, gekozen = rood gevuld | Doel als chips met korte uitleg eronder | [x] |
 | Onderaan: ronde terugknop links, "Next →" pill rechts | Navigatie onderaan: ← links, Volgende → rechts | [ ] |
 | Abonnement/proefperiode-scherm | **Niet overnemen** (VORM is gratis, geen account) | — |
 
