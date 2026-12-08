@@ -44,7 +44,7 @@ Op verzoek van Siem: dezelfde stijl, maar oranje in plaats van bordeauxrood. Tok
 | Lengte: verticale draaiwiel-kiezer, gekozen getal groot in een kader | Draaiwiel-kiezer voor lengte (en leeftijd) | [x] |
 | Gewicht: groot getal in kader + horizontale liniaal-schuif | Liniaal-schuif voor gewicht (stappen 0,1 kg) | [x] |
 | Doel: chips naast elkaar, gecentreerd, gekozen = rood gevuld | Doel als chips met korte uitleg eronder | [x] |
-| Onderaan: ronde terugknop links, "Next →" pill rechts | Navigatie onderaan: ← links, Volgende → rechts | [ ] |
+| Onderaan: ronde terugknop links, "Next →" pill rechts | Navigatie onderaan: ← links, Volgende → rechts | [x] |
 | Abonnement/proefperiode-scherm | **Niet overnemen** (VORM is gratis, geen account) | — |
 
 ## 4. Home
@@ -60,10 +60,10 @@ Op verzoek van Siem: dezelfde stijl, maar oranje in plaats van bordeauxrood. Tok
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Hero met titel, chips (oefeningen, minuten), grote rode "Start workout"-knop | Sessie-detailscherm met hero, chips en rode startknop | [ ] |
-| "Week 3 · Day 2" | Week/dag van je schema | [ ] |
-| Lijst oefeningkaarten met afbeelding, naam, spieren, "4 sets · 8 reps · 70kg · 90s rest" | Oefeningkaarten met spierkaart-afbeelding en samenvatting | [ ] |
-| Badge "Completed" (groen) op afgeronde oefeningen | Groene badge bij afgeronde oefeningen | [ ] |
+| Hero met titel, chips (oefeningen, minuten), grote rode "Start workout"-knop | Sessie-detailscherm met hero, chips en rode startknop | [x] |
+| "Week 3 · Day 2" | Week/dag van je schema | [x] |
+| Lijst oefeningkaarten met afbeelding, naam, spieren, "4 sets · 8 reps · 70kg · 90s rest" | Oefeningkaarten met spierkaart-afbeelding en samenvatting | [x] |
+| Badge "Completed" (groen) op afgeronde oefeningen | Groene badge bij afgeronde oefeningen | [x] |
 
 ## 6. Workout-logger
 
@@ -96,11 +96,11 @@ Op verzoek van Siem: dezelfde stijl, maar oranje in plaats van bordeauxrood. Tok
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Maandkalender bovenaan met status per dag | Kalenderrij met status per dag | [ ] |
-| Kaart "Current" cyclus: naam (Hypertrophy), "Week 3 of 6", rode segmenten, "48% completed", start/eind | Cyclus-kaart: "Opbouw" met week X van 6 tot de deload, voortgang en data | [ ] |
-| Detail: Focus, Volume-trend, Intensiteit (progressie, RPE, herhalingen), Duur, Schema | Cyclus-detail met onze echte regels (RPE 7–9, 6–10 / 10–20 reps, dubbele progressie) | [ ] |
+| Maandkalender bovenaan met status per dag | Weekbolletjes met status per dag (op Home) | [x] |
+| Kaart "Current" cyclus: naam (Hypertrophy), "Week 3 of 6", rode segmenten, "48% completed", start/eind | Cyclus-kaart: "Opbouw" met week X van 6 tot de deload, voortgang en data | [x] |
+| Detail: Focus, Volume-trend, Intensiteit (progressie, RPE, herhalingen), Duur, Schema | Cyclus-detail met onze echte regels (RPE 7–9, 6–10 / 10–20 reps, dubbele progressie) | [x] |
 | Lijst "All Cycles" met tabs | **Niet nodig**: VORM maakt zelf je cyclus | — |
-| "Consistency": raster weken × dagen met ✓ en 🏆 | Consistentie-raster (weken × trainingen), 🏆 bij een PR | [ ] |
+| "Consistency": raster weken × dagen met ✓ en 🏆 | Consistentie-raster (weken × trainingen), 🏆 bij een PR | [x] |
 
 ## 9. Oefeningenbibliotheek
 
