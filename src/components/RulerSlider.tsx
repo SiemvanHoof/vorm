@@ -18,8 +18,8 @@ export function RulerSlider({ value, onChange, min, max, unit, label, startAt }:
   const start = value ?? startAt ?? Math.round((min + max) / 2)
 
   /** Scrollen door de app zelf (begin, typen) mag geen waarde invullen. */
-  const ignoreUntil = useRef(0)
-  const scrollTo = (v: number) => { if (ref.current) { ignoreUntil.current = Date.now() + 150; ref.current.scrollLeft = Math.round((v - min) * 10) * GAP } }
+  const target = useRef<number | null>(null)
+  const scrollTo = (v: number) => { if (ref.current) { target.current = Math.round((v - min) * 10) * GAP; ref.current.scrollLeft = target.current } }
   useEffect(() => { scrollTo(start) }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!typing.current) setText(value === null ? '' : formatNumber(value, 1))
@@ -29,7 +29,10 @@ export function RulerSlider({ value, onChange, min, max, unit, label, startAt }:
 
   const onScroll = () => {
     const el = ref.current
-    if (!el || Date.now() < ignoreUntil.current) return
+    if (!el) return
+    // Staat de liniaal op de plek waar de app hem zelf heen zette? Dan niets invullen.
+    if (target.current !== null && Math.abs(el.scrollLeft - target.current) < 1) return
+    target.current = null
     const v = Math.min(max, Math.max(min, Math.round(min * 10 + el.scrollLeft / GAP) / 10))
     if (v !== value) { fromScroll.current = true; onChange(v) }
   }
