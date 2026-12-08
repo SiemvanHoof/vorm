@@ -25,9 +25,9 @@
   --text-3: rgba(255, 255, 255, 0.4);
 
   /* Glas */
-  --glass: rgba(255, 255, 255, 0.07);
+  --glass: rgba(255, 255, 255, 0.065);
   --glass-strong: rgba(255, 255, 255, 0.11);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.12);
   --blur: blur(22px) saturate(140%);
 
   /* Vorm */
@@ -191,6 +191,8 @@ p { margin: 0; }
   border-radius: 22px; min-width: 0; cursor: pointer; transition: color 0.2s, background 0.2s;
 }
 .tab.active { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+/* Actieve tab: icoon gevuld in oranje, zoals in het design */
+.tab.active svg { color: var(--accent); fill: rgba(var(--accent-rgb), .28); }
 .tab.active svg { color: var(--accent); }
 
 /* Lege-staat */
