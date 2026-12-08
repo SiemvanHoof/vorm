@@ -349,3 +349,5 @@ p { margin: 0; }
 .notice { border-radius: 18px; padding: 12px 14px; font-size: 14px; line-height: 1.45; background: rgba(242,184,75,.12); border: 1px solid rgba(242,184,75,.35); }
 .notice.good { background: rgba(60,207,122,.1); border-color: rgba(60,207,122,.3); }
 .big-num { font: 750 34px var(--font-head); line-height: 1; }
+.bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: inherit; transition: width .5s ease; }
