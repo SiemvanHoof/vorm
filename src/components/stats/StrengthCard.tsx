@@ -35,7 +35,7 @@ export function StrengthCard({ workouts }: { workouts: Workout[] }) {
         {s.length > 1 && <span className="chip" style={{ whiteSpace: 'nowrap', flexShrink: 0, color: diff >= 0 ? 'var(--done)' : 'var(--current)' }}>{diff >= 0 ? '+' : '−'}{formatNumber(Math.abs(diff), 1)} kg sinds start</span>}
       </div>
       <Chart label={`Geschatte max van ${EXERCISE_BY_ID[id]?.name}`} line={s.map((p) => ({ t: p.t, v: p.oneRm }))} dots={s.map((p) => ({ t: p.t, v: p.oneRm }))} />
-      <p className="faint" style={{ fontSize: 12 }}>Beste set laatst: {formatNumber(last.kg, last.kg % 1 ? 1 : 0)} kg × {last.reps}. De max is een schatting met de formule van Epley; je hoeft hem nooit echt te tillen.</p>
+      <p className="faint" style={{ fontSize: 12 }}>Beste set laatst: {formatNumber(last.kg, last.kg % 1 ? 1 : 0)} kg × {last.reps}. De max is een schatting van wat je precies 1 keer zou kunnen tillen (formule van Epley). Je hoeft dat nooit echt te proberen.</p>
     </section>
   )
 }
