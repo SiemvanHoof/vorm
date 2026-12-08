@@ -424,9 +424,10 @@ p { margin: 0; }
 .chip-btn:disabled { opacity: .35; cursor: not-allowed; }
 
 /* Sessie vóór de start */
-.session-hero { position: relative; border-radius: 28px; overflow: hidden; border: 1px solid var(--glass-border); min-height: 420px;
+.session-hero { position: relative; border-radius: 28px; overflow: hidden; border: 1px solid var(--glass-border); min-height: 450px;
   background: radial-gradient(90% 60% at 70% 15%, rgba(var(--accent-rgb), .45), transparent 65%), linear-gradient(170deg, #6b2c08 0%, #2b1407 50%, #14100d 100%); }
-.session-art { position: absolute; top: 40px; left: 0; right: 0; display: grid; place-items: center; }
+.session-art { position: absolute; top: 56px; left: 0; right: 0; height: 200px; display: grid; place-items: center; }
+.session-art svg { max-height: 100%; width: auto; }
 .session-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(transparent, rgba(0,0,0,.72) 40%); }
 .ex-row { position: relative; display: flex; gap: 12px; align-items: center; padding: 10px 14px 10px 10px; overflow: hidden; }
 .ex-row.done { border-color: rgba(60,207,122,.35); }
