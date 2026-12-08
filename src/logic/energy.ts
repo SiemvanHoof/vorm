@@ -109,7 +109,9 @@ export function planFromProfile(p: Profile, gymDays: Weekday[] = defaultGymDays(
   const rmr = rmrKcal(p.weightKg, p.heightCm, p.age, p.sex)
   const factor = weeklyActivityFactor(gymDays, p.sports)
   const t = tdee(rmr, factor)
-  const target = calorieTarget({ goal: p.goal, tdee: t, rmr, weightKg: p.weightKg, experience: p.experience, age: p.age })
+  const base = calorieTarget({ goal: p.goal, tdee: t, rmr, weightKg: p.weightKg, experience: p.experience, age: p.age })
+  // Wekelijkse aanpassingen erbij, nooit onder je RMR
+  const target = p.kcalAdjust ? { ...base, kcal: Math.max(rmr, base.kcal + p.kcalAdjust) } : base
   const effectiveGoal: Goal = target.minorAdjusted ? 'spiermassa' : p.goal
   const m = macros(target.kcal, p.weightKg, effectiveGoal !== 'spiermassa', p.mealsPerDay)
   return { rmr, factor, tdee: t, target, macros: m, effectiveGoal }
