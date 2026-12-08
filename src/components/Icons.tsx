@@ -24,3 +24,4 @@ export const IconDownload = (p: P) => <Base {...p}><path d="M12 3v12M7 10l5 5 5-
 export const IconUpload = (p: P) => <Base {...p}><path d="M12 21V9M7 14l5-5 5 5M4 3h16" /></Base>
 export const IconBeer = (p: P) => <Base {...p}><path d="M6 8h10v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 3-4c1 0 1.5.5 2 1 .5-.5 1.5-1 2.5-1A2.5 2.5 0 0 1 16 8" /></Base>
 export const IconFood = (p: P) => <Base {...p}><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 0-3.5 2.5-3.5 6v4H17" /></Base>
+export const IconPencil = (p: P) => <Base {...p}><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" /></Base>

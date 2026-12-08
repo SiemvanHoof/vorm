@@ -5,7 +5,7 @@ import { parseDecimal } from '../logic/profile'
 import { progress, type LoggedExercise, type LoggedSet, type SetType, type Workout } from '../logic/workout'
 import { ExerciseSheet } from './ExerciseSheet'
 import { ExerciseImage } from './ExerciseImage'
-import { IconArrowDown, IconArrowUp, IconCheck, IconFlag } from './Icons'
+import { IconArrowDown, IconArrowUp, IconCheck, IconFlag, IconPencil } from './Icons'
 import { RestTimer, type RestState } from './RestTimer'
 import { Sheet } from './Sheet'
 
@@ -150,8 +150,11 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
             <button className="icon-btn" style={{ width: 36, height: 36, background: 'transparent', border: 0 }} aria-label={`Menu ${ex.name}`} onClick={() => setExMenu(i)}>⋮</button>
             </div>
             {e.advice && <p className="small muted" style={{ borderLeft: '2px solid var(--accent)', paddingLeft: 10 }}>{e.advice}</p>}
-            <input className="note-input" placeholder="Notitie, bijv. stoelhoogte 4" value={e.note}
-              onChange={(ev) => updateEx(i, (x) => ({ ...x, note: ev.target.value }))} />
+            <label className="note-pill">
+              <IconPencil size={18} />
+              <input placeholder="Notitie, bijv. stoelhoogte 4 of 'voelde sterk'" value={e.note}
+                onChange={(ev) => updateEx(i, (x) => ({ ...x, note: ev.target.value }))} />
+            </label>
 
             <div role="table" className="stack" style={{ gap: 6 }}>
               <div role="row" className="row faint small" style={{ fontWeight: 600, letterSpacing: '.06em', gap: 8 }}>
