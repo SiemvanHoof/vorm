@@ -18,7 +18,7 @@ function beep() {
 }
 
 /** Vaste rust-timer-balk onderaan, uitklapbaar. */
-export function RestTimer({ rest, onChange, nextLabel }: { rest: RestState; onChange: (r: RestState | null) => void; nextLabel?: string }) {
+export function RestTimer({ rest, onChange, nextLabel, info }: { rest: RestState; onChange: (r: RestState | null) => void; nextLabel?: string; info?: { name: string; done: number; total: number; since?: number } }) {
   const [, tick] = useState(0)
   const [big, setBig] = useState(false)
   const fired = useRef(false)
@@ -49,6 +49,15 @@ export function RestTimer({ rest, onChange, nextLabel }: { rest: RestState; onCh
     <div className="sheet-backdrop" style={{ alignItems: 'center' }} onClick={() => setBig(false)}>
       <div className="glass strong stack" style={{ width: 'min(360px, 90vw)', alignItems: 'center', gap: 18, padding: 28, borderRadius: 32, background: 'linear-gradient(180deg, #2a1214, #141011)' }} onClick={(e) => e.stopPropagation()}>
         <p className="eyebrow">Rust</p>
+        {info && (
+          <div className="stack" style={{ alignItems: 'center', gap: 8 }}>
+            <p className="h-s">{info.name}</p>
+            <div className="row" style={{ gap: 22 }}>
+              <div style={{ textAlign: 'center' }}><p className="head" style={{ fontSize: 22, fontWeight: 750 }}>{info.done}/{info.total}</p><p className="faint small">sets</p></div>
+              {info.since && <div style={{ textAlign: 'center' }}><p className="head" style={{ fontSize: 22, fontWeight: 750, fontVariantNumeric: 'tabular-nums' }}>{formatDuration((Date.now() - info.since) / 1000)}</p><p className="faint small">oefening</p></div>}
+            </div>
+          </div>
+        )}
         <div style={{ position: 'relative', width: 220, height: 220 }}>
           <svg width="220" height="220" viewBox="0 0 220 220" style={{ transform: 'rotate(-90deg)' }}>
             <circle cx="110" cy="110" r={R} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="10" />

@@ -108,10 +108,19 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
     return undefined
   }
 
+  /** Voor de uitgeklapte timer: huidige oefening, sets klaar en tijd sinds de eerste afgevinkte set. */
+  const restInfo = () => {
+    const idx = workout.exercises.findIndex((e) => e.sets.some((x) => !x.done))
+    const e = workout.exercises[idx >= 0 ? idx : workout.exercises.length - 1]
+    if (!e) return undefined
+    const first = Math.min(...e.sets.filter((x) => x.doneAt).map((x) => x.doneAt!))
+    return { name: EXERCISE_BY_ID[e.exerciseId].name, done: e.sets.filter((x) => x.done).length, total: e.sets.length, since: Number.isFinite(first) ? first : undefined }
+  }
+
   const toggle = (i: number, si: number) => {
     const s = workout.exercises[i].sets[si]
     const willBeDone = !s.done
-    updateSet(i, si, { done: willBeDone })
+    updateSet(i, si, { done: willBeDone, doneAt: willBeDone ? Date.now() : undefined })
     if (willBeDone && s.type !== 'DS') {
       const sec = s.type === 'WU' ? 60 : workout.exercises[i].restSec
       setRest({ endsAt: Date.now() + sec * 1000, pausedLeft: null, total: sec })
@@ -223,7 +232,7 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
 
       <button className="btn btn-primary btn-block" onClick={() => setFinish(true)}><IconFlag size={18} /> Workout afronden</button>
 
-      {rest && <RestTimer rest={rest} onChange={setRest} nextLabel={nextUndone()} />}
+      {rest && <RestTimer rest={rest} onChange={setRest} nextLabel={nextUndone()} info={restInfo()} />}
       <UitlegSheet open={uitleg} onClose={() => setUitleg(false)} />
       <Sheet open={exMenu !== null} title={exMenu !== null ? EXERCISE_BY_ID[workout.exercises[exMenu].exerciseId].name : ''} onClose={() => setExMenu(null)}>
         <button className="option" onClick={() => { if (exMenu !== null) addSet(exMenu, 'WRK'); setExMenu(null) }}>+ Werkset toevoegen</button>
