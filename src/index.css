@@ -9,6 +9,11 @@
   --success: #3ccf7a;
   --warning: #f2b84b;
 
+  /* Status */
+  --done: #3ccf7a;
+  --current: #f2b84b;
+  --missed: #e0303a;
+
   --text: #ffffff;
   --text-2: rgba(255, 255, 255, 0.62);
   --text-3: rgba(255, 255, 255, 0.4);
@@ -113,6 +118,7 @@ p { margin: 0; }
   background: var(--glass); color: var(--text); border-color: var(--glass-border);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
 }
+.btn-accent { background: linear-gradient(180deg, #d8202c, #a5121c); color: #fff; box-shadow: 0 8px 24px rgba(200, 20, 30, .35); }
 .btn-small { min-height: var(--tap); padding: 0 16px; font-size: 14px; white-space: nowrap; }
 .btn-block { width: 100%; }
 .icon-btn {
@@ -153,7 +159,7 @@ p { margin: 0; }
   display: grid; place-items: center; color: #141416; cursor: pointer;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
-.check.on { background: var(--success); border-color: var(--success); animation: pop 0.3s ease; }
+.check.on { background: #f5f3f3; border-color: #f5f3f3; color: #141416; animation: pop 0.3s ease; }
 
 /* Zwevende navigatie */
 .tabbar {
@@ -279,3 +285,49 @@ p { margin: 0; }
 
 /* Getekend productbeeld dat de tegel vult */
 .product-art-fill { width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; }
+
+/* Logger-kop */
+.flag-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #f5f3f3; color: #141416; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.flag-btn:active { transform: scale(.95); }
+.segbar.thin > span { height: 4px; }
+
+/* Statusstrook per oefening */
+.ex-card { overflow: hidden; }
+.ex-strip { margin: -18px -18px 2px; padding: 8px 18px; font: 700 13px var(--font-head); letter-spacing: .02em; }
+.ex-card.is-current { border-color: rgba(242,184,75,.45); }
+.ex-card.is-current .ex-strip { background: rgba(242,184,75,.16); color: var(--current); }
+.ex-card.is-done { border-color: rgba(60,207,122,.4); }
+.ex-card.is-done .ex-strip { background: rgba(60,207,122,.16); color: var(--done); }
+
+/* Notitie-pil */
+.note-pill { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.04); color: var(--text-2); }
+.note-pill input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 14px; }
+.note-pill:focus-within { border-color: rgba(224,48,58,.5); }
+
+/* Losse vakjes in de settabel */
+.set-row { background: transparent !important; padding: 2px 0 !important; min-height: 50px; }
+.set-row .set-input { height: 42px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); text-align: center; }
+.set-row.done .set-input { background: rgba(60,207,122,.08); border-color: rgba(60,207,122,.25); }
+.set-type { position: relative; width: 64px; height: 42px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); font-size: 13px; font-weight: 700; cursor: pointer; }
+.set-type select { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 16px; }
+.set-type-code { font-size: 11px; opacity: .85; }
+
+/* Afvinkrondje in de logger: groter tikvlak, volgende set licht op */
+.set-row .check { width: 40px; height: 40px; flex-shrink: 0; }
+.set-row.next .check { border-color: rgba(255,255,255,.75); box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
+
+/* Rust-balk */
+.rest-bar {
+  position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--safe-bottom) + 96px); z-index: 40;
+  width: min(440px, calc(100% - 24px)); min-height: 64px; padding: 8px 10px 8px 16px; border-radius: 26px;
+  display: flex; align-items: center; gap: 10px; overflow: hidden;
+  background: rgba(40, 32, 33, .92); border: 1px solid var(--glass-border);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  animation: fade-in .25s ease both;
+}
+.rest-bar-progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); transition: width .25s linear; }
+.rest-time { font-size: 26px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.text-btn { background: none; border: 0; padding: 8px 0; min-height: 44px; color: var(--text); font: 600 13px var(--font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; white-space: nowrap; }
+.round-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255,255,255,.1); color: var(--text); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+
+.set-row .set-input::placeholder { font-size: 12px; letter-spacing: -.02em; }

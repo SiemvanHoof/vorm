@@ -18,7 +18,7 @@ function beep() {
 }
 
 /** Vaste rust-timer-balk onderaan, uitklapbaar. */
-export function RestTimer({ rest, onChange, nextLabel }: { rest: RestState; onChange: (r: RestState | null) => void; nextLabel?: string }) {
+export function RestTimer({ rest, onChange, nextLabel, info }: { rest: RestState; onChange: (r: RestState | null) => void; nextLabel?: string; info?: { name: string; done: number; total: number; since?: number } }) {
   const [, tick] = useState(0)
   const [big, setBig] = useState(false)
   const fired = useRef(false)
@@ -49,6 +49,15 @@ export function RestTimer({ rest, onChange, nextLabel }: { rest: RestState; onCh
     <div className="sheet-backdrop" style={{ alignItems: 'center' }} onClick={() => setBig(false)}>
       <div className="glass strong stack" style={{ width: 'min(360px, 90vw)', alignItems: 'center', gap: 18, padding: 28, borderRadius: 32, background: 'linear-gradient(180deg, #2a1214, #141011)' }} onClick={(e) => e.stopPropagation()}>
         <p className="eyebrow">Rust</p>
+        {info && (
+          <div className="stack" style={{ alignItems: 'center', gap: 8 }}>
+            <p className="h-s">{info.name}</p>
+            <div className="row" style={{ gap: 22 }}>
+              <div style={{ textAlign: 'center' }}><p className="head" style={{ fontSize: 22, fontWeight: 750 }}>{info.done}/{info.total}</p><p className="faint small">sets</p></div>
+              {info.since && <div style={{ textAlign: 'center' }}><p className="head" style={{ fontSize: 22, fontWeight: 750, fontVariantNumeric: 'tabular-nums' }}>{formatDuration((Date.now() - info.since) / 1000)}</p><p className="faint small">oefening</p></div>}
+            </div>
+          </div>
+        )}
         <div style={{ position: 'relative', width: 220, height: 220 }}>
           <svg width="220" height="220" viewBox="0 0 220 220" style={{ transform: 'rotate(-90deg)' }}>
             <circle cx="110" cy="110" r={R} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="10" />
@@ -66,18 +75,14 @@ export function RestTimer({ rest, onChange, nextLabel }: { rest: RestState; onCh
       </div>
     </div>
   ) : (
-    <div className="glass strong" style={{ position: 'fixed', left: 0, right: 0, margin: '0 auto', bottom: 'calc(var(--safe-bottom) + 96px)',
-      width: 'min(440px, calc(100% - 24px))', padding: 10, borderRadius: 24, zIndex: 40, animation: 'fade-in .25s ease both', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', left: 0, bottom: 0, height: 3, width: `${pct * 100}%`, background: 'var(--accent)', transition: 'width .25s linear' }} />
-      <div className="row between">
-        <button className="btn btn-secondary btn-small" onClick={() => onChange(null)}>Rust overslaan</button>
-        <button onClick={() => setBig(true)} aria-label="Timer uitklappen"
-          style={{ background: 'none', border: 0, color: 'inherit', cursor: 'pointer', minHeight: 44, display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span className="head" style={{ fontSize: 24, fontWeight: 750, fontVariantNumeric: 'tabular-nums', opacity: paused ? 0.5 : 1 }}>{formatDuration(left)}</span>
-          <span className="faint">⌃</span>
-        </button>
-        {controls}
-      </div>
+    <div className="rest-bar">
+      <div className="rest-bar-progress" style={{ width: `${pct * 100}%` }} />
+      <button className="text-btn" onClick={() => onChange(null)}>Rust overslaan</button>
+      <span className="head rest-time" style={{ opacity: paused ? 0.5 : 1 }}>{formatDuration(left)}</span>
+      <button className="text-btn" onClick={add15} aria-label="15 seconden erbij">+15 sec</button>
+      <span style={{ flex: 1 }} />
+      <button className="round-btn" onClick={toggle} aria-label={paused ? 'Hervatten' : 'Pauze'}>{paused ? '▶' : '❚❚'}</button>
+      <button className="round-btn" onClick={() => setBig(true)} aria-label="Timer uitklappen">▲</button>
     </div>
   ), document.body)
 }

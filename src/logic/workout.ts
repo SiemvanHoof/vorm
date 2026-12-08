@@ -11,6 +11,8 @@ export interface LoggedSet {
   reps: number | null
   rpe: number | null
   done: boolean
+  /** Tijdstip van afvinken (ms) */
+  doneAt?: number
   /** Waarden van dezelfde set vorige keer (voor de pijltjes) */
   prevKg?: number
   prevReps?: number
