@@ -444,3 +444,19 @@ p { margin: 0; }
 .cons-cell { height: 30px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); color: #0b2a17; }
 .cons-cell.klaar, .cons-cell.record { background: var(--done); border-color: transparent; }
 .cons-cell.gemist { background: rgba(239,68,68,.16); border-color: rgba(239,68,68,.3); }
+
+/* Welkomstscherm */
+.welcome { min-height: 100dvh; display: flex; flex-direction: column; max-width: 480px; margin: 0 auto; animation: fade-in .4s ease both; }
+.welcome-hero { position: relative; height: 58dvh; min-height: 360px; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(var(--accent-rgb), .35), transparent 70%); }
+.welcome-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 32px 32px; mask-image: radial-gradient(80% 70% at 50% 50%, #000, transparent); -webkit-mask-image: radial-gradient(80% 70% at 50% 50%, #000, transparent); }
+.welcome-art { position: relative; width: 100%; padding-top: calc(var(--safe-top) + 40px); }
+.welcome-brand { position: absolute; top: calc(var(--safe-top) + 18px); left: 20px; display: flex; align-items: center; gap: 12px; }
+.welcome-brand .head { font-size: 26px; font-weight: 800; letter-spacing: .2em; }
+.float-label { position: absolute; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(20,16,13,.55); border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); animation: float-in .5s ease both, bob 5s ease-in-out infinite; }
+.welcome-body { gap: 14px; padding: 8px 20px calc(var(--safe-bottom) + 28px); margin-top: auto; }
+@keyframes float-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes bob { 50% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .float-label { animation: none; } }
