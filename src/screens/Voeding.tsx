@@ -139,7 +139,7 @@ export function Voeding({ profile, n }: { profile: Profile; n: Nutrition }) {
                 <span className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
                   <span className="eyebrow">{MEAL_LABEL[meal.type]} · {recipe.minutes} min</span>
                   {busy && recipe.togo && meal.type !== 'avond' && <span className="chip" style={{ minHeight: 20, fontSize: 11, borderColor: 'rgba(60,207,122,.5)' }}>Meenemen</span>}
-                  {busy && recipe.prep && <span className="chip" style={{ minHeight: 20, fontSize: 11, borderColor: 'rgba(242,184,75,.5)' }}>Avond ervoor</span>}
+                  {busy && recipe.prep && <span className="chip" style={{ minHeight: 20, fontSize: 11, borderColor: 'rgba(255,209,102,.5)' }}>Avond ervoor</span>}
                 </span>
                 <span className="h-s">{recipe.name}</span>
                 <span className="faint small">{r(mm.kcal)} kcal · {r(mm.p)} g eiwit</span>
@@ -155,7 +155,7 @@ export function Voeding({ profile, n }: { profile: Profile; n: Nutrition }) {
                     <ProductArt food={i.food} size={48} />
                     <span style={{ flex: 1 }}>{f.name}{i.extra && <span className="chip" style={{ minHeight: 20, fontSize: 11, marginLeft: 6 }}>extra</span>}
                       {i.replaced && <span className="faint"> (i.p.v. {i.replaced})</span>}{open && <span className="faint" style={{ display: 'block', fontSize: 12 }}>{f.jumbo}</span>}</span>
-                    {badge && <span className="chip" style={{ minHeight: 22, fontSize: 11, color: 'var(--warning)', borderColor: 'rgba(242,184,75,.4)' }}>{badge}</span>}
+                    {badge && <span className="chip" style={{ minHeight: 22, fontSize: 11, color: 'var(--warning)', borderColor: 'rgba(255,209,102,.4)' }}>{badge}</span>}
                     <span className="muted" style={{ minWidth: 64, textAlign: 'right' }}>{amount}</span>
                   </div>
                 )

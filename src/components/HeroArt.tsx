@@ -4,9 +4,9 @@ export function HeroArt() {
     <svg viewBox="0 0 390 360" width="100%" style={{ display: 'block' }} aria-hidden>
       <defs>
         <radialGradient id="h-glow" cx="50%" cy="45%" r="55%">
-          <stop offset="0" stopColor="#E0303A" stopOpacity="0.75" />
-          <stop offset="0.45" stopColor="#6B0F14" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#0D0D0F" stopOpacity="0" />
+          <stop offset="0" stopColor="#FF7A1A" stopOpacity="0.75" />
+          <stop offset="0.45" stopColor="#7A3208" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#0E0C0B" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="h-plate" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#3A3A40" />

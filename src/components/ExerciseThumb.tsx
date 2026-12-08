@@ -24,7 +24,7 @@ const GLYPH: Record<Pattern, string> = {
 export function ExerciseThumb({ pattern, size = 56 }: { pattern: Pattern; size?: number }) {
   return (
     <div style={{ width: size, height: size, borderRadius: size * 0.29, flexShrink: 0,
-      background: 'linear-gradient(140deg, #6B0F14, #1A0A0B)', border: '1px solid rgba(255,255,255,.1)',
+      background: 'linear-gradient(140deg, #7A3208, #1A0F09)', border: '1px solid rgba(255,255,255,.1)',
       display: 'grid', placeItems: 'center' }} aria-hidden>
       <svg width={size * 0.54} height={size * 0.54} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d={GLYPH[pattern]} />

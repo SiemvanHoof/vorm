@@ -78,7 +78,7 @@ export function Train({ profile, plan, onSwap }: { profile: Profile | null; plan
 
 
       {suggestDeload && (
-        <section className="glass stack" style={{ borderColor: 'rgba(242,184,75,.4)' }}>
+        <section className="glass stack" style={{ borderColor: 'rgba(255,209,102,.4)' }}>
           <h3 className="h-s">Tijd voor een deload-week?</h3>
           <p className="muted small">Je traint al een tijd zwaar of je prestaties dalen. Een week met de helft van de sets laat je lichaam herstellen, daarna word je weer sterker.</p>
           <button className="btn btn-secondary btn-small" onClick={async () => {

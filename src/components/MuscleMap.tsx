@@ -47,7 +47,7 @@ const BACK: Region[] = [
 
 export const MAPPED_MUSCLES: Muscle[] = [...new Set([...FRONT, ...BACK].map((r) => r.muscle).filter((m): m is Muscle => !!m))]
 
-const PRIMARY = '#ff3b3b', SECONDARY = '#b4484a', BASE = '#4a4a52', SKIN = '#3a3a40'
+const PRIMARY = '#ff7a1a', SECONDARY = '#b8622a', BASE = '#4a4a52', SKIN = '#3a3a40'
 
 export function MuscleMap({ primary, secondary = [], size = 120 }: { primary: Muscle[]; secondary?: Muscle[]; size?: number }) {
   const fill = (m: Muscle | null) => (m === null ? SKIN : primary.includes(m) ? PRIMARY : secondary.includes(m) ? SECONDARY : BASE)
