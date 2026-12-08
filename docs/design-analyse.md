@@ -65,18 +65,18 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 
 | Wat we zien | Wat VORM ermee doet | Status |
 |---|---|---|
-| Kop: ronde menuknop (⋮) links, titel, "37:12 · 38%" eronder, **witte ronde vlagknop** rechts | Kop zo indelen; vlagknop wit gevuld | [ ] |
-| Dunne gesegmenteerde voortgangsbalk (wit) | Hebben we; dunner maken | [ ] |
-| Oefeningkaart met gekleurde kopstrook: "⚡ Current" (amber) / "Completed" (groen) | Statusstrook per oefening: Bezig / Klaar | [ ] |
-| Afbeelding: figuur met rood gemarkeerde spieren | **Eigen spierkaart-illustratie** (voor/achter, primair rood, secundair lichter) | [ ] |
-| ⋮-menu per oefening | Menu met Wisselen, Uitleg, Set toevoegen | [ ] |
-| Notitie als pill met potlood-icoon en › | Notitie-pill | [ ] |
-| Kolomkoppen KG/REPS met klein trend-pijltje (groen/rood) | Trendpijl in de kolomkop t.o.v. vorige keer | [ ] |
-| Cellen als losse afgeronde vakjes; set-type als dropdown "1 WU ⌄" | Settype kiesbaar per set (WU/WRK/DS) via dropdown | [ ] |
-| Afvinkcirkel: wit gevuld met zwart vinkje als klaar | Afvink-stijl: wit gevuld | [ ] |
+| Kop: ronde menuknop (⋮) links, titel, "37:12 · 38%" eronder, **witte ronde vlagknop** rechts | Kop zo indelen; vlagknop wit gevuld | [x] |
+| Dunne gesegmenteerde voortgangsbalk (wit) | Hebben we; dunner maken | [x] |
+| Oefeningkaart met gekleurde kopstrook: "⚡ Current" (amber) / "Completed" (groen) | Statusstrook per oefening: Bezig / Klaar | [x] |
+| Afbeelding: figuur met rood gemarkeerde spieren | **Eigen spierkaart-illustratie** (voor/achter, primair rood, secundair lichter) | [x] |
+| ⋮-menu per oefening | Menu met Wisselen, Uitleg, Set toevoegen | [x] |
+| Notitie als pill met potlood-icoon en › | Notitie-pill | [x] |
+| Kolomkoppen KG/REPS met klein trend-pijltje (groen/rood) | Trendpijl in de kolomkop t.o.v. vorige keer | [x] |
+| Cellen als losse afgeronde vakjes; set-type als dropdown "1 WU ⌄" | Settype kiesbaar per set (WU/WRK/DS) via dropdown | [x] |
+| Afvinkcirkel: wit gevuld met zwart vinkje als klaar | Afvink-stijl: wit gevuld | [x] |
 | Superset-labels A1/B1 met gekleurde bolletjes | Later: supersets (optioneel) | [ ] |
-| Rust-balk: "Skip Rest" (onderstreept), grote tijd, "+15 sec" (onderstreept), pauzeknop, uitklapknop ▲ | Rust-balk zo opmaken (tekstknoppen onderstreept) | [ ] |
-| Uitgeklapt: oefening + "2/3 Sets", "8:42 Exercise" | Uitgeklapte timer met set-teller en tijd van de oefening | [ ] |
+| Rust-balk: "Skip Rest" (onderstreept), grote tijd, "+15 sec" (onderstreept), pauzeknop, uitklapknop ▲ | Rust-balk zo opmaken (tekstknoppen onderstreept) | [x] |
+| Uitgeklapt: oefening + "2/3 Sets", "8:42 Exercise" | Uitgeklapte timer met set-teller en tijd van de oefening | [x] |
 
 ## 7. Samenvatting na de workout
 
