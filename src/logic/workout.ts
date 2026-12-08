@@ -114,3 +114,51 @@ export function deloadSuggested(sinceMs: number, workouts: Workout[], sessionNam
     .sort((a, b) => a.startedAt - b.startedAt).map(workoutVolume)
   return shouldDeload(weeks, perf)
 }
+
+export interface WorkoutSummary {
+  exercises: number
+  sets: number
+  minutes: number
+  volume: number
+  /** Verandering in volume t.o.v. de vorige keer dezelfde sessie, in % (null als er geen vorige keer is) */
+  volumeChangePct: number | null
+  /** Oefeningen met een nieuw record (hoogste geschatte 1RM ooit) */
+  prs: { exerciseId: string; oneRm: number }[]
+  /** Beste set van deze workout (hoogste geschatte 1RM) */
+  bestSet: { exerciseId: string; kg: number; reps: number; oneRm: number } | null
+  week: number
+  day: number
+}
+
+/** Samenvatting van een afgeronde workout t.o.v. alle eerdere workouts. */
+export function summarize(w: Workout, earlier: Workout[], planStart: number): WorkoutSummary {
+  const before = earlier.filter((x) => x.finishedAt && x.startedAt < w.startedAt)
+  const workSets = w.exercises.flatMap((e) => e.sets.filter((s) => s.done && s.type === 'WRK' && s.kg && s.reps).map((s) => ({ e, s })))
+  const prs = [...new Set(w.exercises.map((e) => e.exerciseId))].flatMap((id) => {
+    const now = best1RM(id, [w])
+    const prev = best1RM(id, before)
+    return now > 0 && now > prev && prev > 0 ? [{ exerciseId: id, oneRm: now }] : []
+  })
+  let bestSet: WorkoutSummary['bestSet'] = null
+  for (const { e, s } of workSets) {
+    const one = epley1RM(s.kg!, s.reps!)
+    if (!bestSet || one > bestSet.oneRm) bestSet = { exerciseId: e.exerciseId, kg: s.kg!, reps: s.reps!, oneRm: one }
+  }
+  const last = [...before].filter((x) => x.session === w.session).sort((a, b) => b.startedAt - a.startedAt)[0]
+  const vol = workoutVolume(w)
+  const lastVol = last ? workoutVolume(last) : 0
+  const week = Math.floor((w.startedAt - planStart) / WEEK_MS) + 1
+  const weekStart = planStart + (week - 1) * WEEK_MS
+  const day = before.filter((x) => x.startedAt >= weekStart).length + 1
+  return {
+    exercises: w.exercises.filter((e) => e.sets.some((s) => s.done)).length,
+    sets: w.exercises.reduce((a, e) => a + e.sets.filter((s) => s.done).length, 0),
+    minutes: Math.max(1, Math.round(((w.finishedAt ?? Date.now()) - w.startedAt) / 60000)),
+    volume: vol,
+    volumeChangePct: lastVol > 0 ? Math.round(((vol - lastVol) / lastVol) * 100) : null,
+    prs,
+    bestSet,
+    week: Math.max(1, week),
+    day,
+  }
+}
