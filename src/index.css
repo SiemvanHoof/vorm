@@ -285,3 +285,8 @@ p { margin: 0; }
 
 /* Getekend productbeeld dat de tegel vult */
 .product-art-fill { width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; }
+
+/* Logger-kop */
+.flag-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #f5f3f3; color: #141416; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.flag-btn:active { transform: scale(.95); }
+.segbar.thin > span { height: 4px; }

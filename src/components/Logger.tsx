@@ -72,6 +72,7 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
   const [info, setInfo] = useState<number | null>(null)
   const [finish, setFinish] = useState(false)
   const [confirmDel, setConfirmDel] = useState(false)
+  const [menu, setMenu] = useState(false)
 
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
 
@@ -114,19 +115,16 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
 
   return (
     <div className="screen" style={{ paddingBottom: 'calc(var(--safe-bottom) + 210px)' }}>
-      <header className="stack" style={{ gap: 12 }}>
-        <div className="row between">
-          <div className="stack" style={{ gap: 2 }}>
-            <span className="eyebrow">{workout.deload ? 'Deload-week' : 'Training'}</span>
-            <h1 className="h-l">{workout.session}</h1>
+      <header className="stack" style={{ gap: 14 }}>
+        <div className="row" style={{ gap: 12 }}>
+          <button className="icon-btn" style={{ width: 48, height: 48 }} aria-label="Menu" onClick={() => setMenu(true)}>⋮</button>
+          <div className="stack" style={{ gap: 2, flex: 1, minWidth: 0 }}>
+            <h1 className="h-l" style={{ fontSize: 26 }}>{workout.session}</h1>
+            <span className="muted small" style={{ fontVariantNumeric: 'tabular-nums' }}>{formatDuration((now - workout.startedAt) / 1000)} · {pct}%{workout.deload ? ' · deload' : ''}</span>
           </div>
-          <button className="icon-btn" aria-label="Workout afronden" onClick={() => setFinish(true)}><IconFlag size={20} /></button>
+          <button className="flag-btn" aria-label="Workout afronden" onClick={() => setFinish(true)}><IconFlag size={22} /></button>
         </div>
-        <div className="row between small">
-          <span className="muted">⏱ {formatDuration((now - workout.startedAt) / 1000)}</span>
-          <span className="muted">{pct}% voltooid</span>
-        </div>
-        <div className="segbar">{segs.map((c, k) => <span key={k} className={c} />)}</div>
+        <div className="segbar thin">{segs.map((c, k) => <span key={k} className={c} />)}</div>
       </header>
 
       {workout.exercises.map((e, i) => {
@@ -197,6 +195,10 @@ export function Logger({ workout, onChange, onFinish, onDiscard, available, inju
 
       {rest && <RestTimer rest={rest} onChange={setRest} nextLabel={nextUndone()} />}
       <UitlegSheet open={uitleg} onClose={() => setUitleg(false)} />
+      <Sheet open={menu} title={workout.session} onClose={() => setMenu(false)}>
+        <button className="option" onClick={() => { setMenu(false); setUitleg(true) }}>Wat betekenen WU, WRK, DS en RPE?</button>
+        <button className="option" onClick={() => { setMenu(false); setFinish(true) }}>Workout afronden of weggooien</button>
+      </Sheet>
       <ExerciseSheet open={info !== null} onClose={() => setInfo(null)} exerciseId={info !== null ? workout.exercises[info].exerciseId : null}
         available={available} injured={injured}
         onSwap={(id) => {
