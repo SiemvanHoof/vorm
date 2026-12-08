@@ -41,11 +41,22 @@ export function weeklyAdjustment(opts: {
   const raw = Math.max(-MAX_WEEKLY_ADJUST, Math.min(MAX_WEEKLY_ADJUST, idealTarget - currentTarget))
   const newTarget = Math.max(rmr, currentTarget + raw)
   const change = Math.round(newTarget - currentTarget)
-  const kg = (n: number) => `${n >= 0 ? '+' : ''}${n.toFixed(2).replace('.', ',')} kg`
+  const kg = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(2).replace('.', ',')} kg`
+  const abs = (n: number) => `${Math.abs(n).toFixed(2).replace('.', ',')} kg`
+  const wantGain = plannedChangeKg.max > 0
+  const dir = `${Math.abs(change)} kcal ${change > 0 ? 'omhoog' : 'omlaag'}`
   let uitleg: string
-  if (change === 0) uitleg = `Je gewicht veranderde ${kg(weeklyChangeKg)} per week, precies zoals gepland; je doel blijft gelijk.`
-  else if (weeklyChangeKg > plannedChangeKg.max) uitleg = `Je kwam ${kg(weeklyChangeKg)} per week aan, sneller dan gepland, dus je doel gaat ${Math.abs(change)} kcal omlaag.`
-  else if (weeklyChangeKg < plannedChangeKg.min) uitleg = `Je gewicht veranderde ${kg(weeklyChangeKg)} per week, ${weeklyChangeKg < 0 && plannedChangeKg.max < 0 ? 'sneller afvallen' : 'langzamer'} dan gepland, dus je doel gaat ${Math.abs(change)} kcal omhoog.`
-  else uitleg = `Je verbruik blijkt ${change > 0 ? 'hoger' : 'lager'} dan geschat, dus je doel gaat ${Math.abs(change)} kcal ${change > 0 ? 'omhoog' : 'omlaag'}.`
+  if (change === 0) uitleg = `Je gewicht veranderde ${kg(weeklyChangeKg)} per week, zoals gepland; je doel blijft gelijk.`
+  else if (weeklyChangeKg > plannedChangeKg.max) uitleg = wantGain
+    ? `Je kwam ${abs(weeklyChangeKg)} per week aan, sneller dan gepland. Dan komt er ook meer vet bij, dus je doel gaat ${dir}.`
+    : weeklyChangeKg >= 0
+      ? `Je gewicht ging niet omlaag (${kg(weeklyChangeKg)} per week), dus je doel gaat ${dir}.`
+      : `Je viel ${abs(weeklyChangeKg)} per week af, langzamer dan gepland, dus je doel gaat ${dir}.`
+  else if (weeklyChangeKg < plannedChangeKg.min) uitleg = wantGain
+    ? weeklyChangeKg <= 0
+      ? `Je wilt aankomen, maar je gewicht ging ${abs(weeklyChangeKg)} per week omlaag. Je doel gaat ${dir}.`
+      : `Je kwam ${abs(weeklyChangeKg)} per week aan, langzamer dan gepland, dus je doel gaat ${dir}.`
+    : `Je viel ${abs(weeklyChangeKg)} per week af, sneller dan gepland, dus je doel gaat ${dir}.`
+  else uitleg = `Je verbruik blijkt ${change > 0 ? 'hoger' : 'lager'} dan geschat, dus je doel gaat ${dir}.`
   return { newTarget, change, uitleg }
 }

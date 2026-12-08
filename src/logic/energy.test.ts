@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { calorieTarget, cutDeficit, dayActivity, macros, rmrKcal, weeklyActivityFactor } from './energy'
-import type { SportType, Weekday } from './profile'
+import { calorieTarget, cutDeficit, dayActivity, macros, planFromProfile, rmrKcal, weeklyActivityFactor } from './energy'
+import { emptyProfile, type SportType, type Weekday } from './profile'
 
 const noSports: Record<SportType, Weekday[]> = { voetbaltraining: [], voetbalwedstrijd: [], tennis: [], hardlopen: [] }
 
@@ -85,5 +85,18 @@ describe("macro's", () => {
   it('kcal kloppen: 4·E + 9·V + 4·K = doel', () => {
     const m = macros(2600, 70, false, 4)
     expect(m.proteinG * 4 + m.fatG * 9 + m.carbsG * 4).toBeCloseTo(2600)
+  })
+})
+
+describe('wekelijkse aanpassing in het plan', () => {
+  const p = { ...emptyProfile(), age: 19, sex: 'man' as const, heightCm: 182, weightKg: 75, goal: 'vetverlies' as const, experience: 'beginner' as const }
+  it('telt op bij het doel en verandert de macro\'s mee', () => {
+    const a = planFromProfile(p)!; const b = planFromProfile({ ...p, kcalAdjust: -150 })!
+    expect(b.target.kcal).toBeCloseTo(a.target.kcal - 150)
+    expect(b.macros.carbsG).toBeLessThan(a.macros.carbsG)
+  })
+  it('nooit onder je RMR', () => {
+    const b = planFromProfile({ ...p, kcalAdjust: -5000 })!
+    expect(b.target.kcal).toBe(b.rmr)
   })
 })

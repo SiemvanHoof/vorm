@@ -49,6 +49,8 @@ export interface Profile {
   /** Max. minuten voor ontbijt op school-/werkdagen */
   busyBreakfastMax?: number
   completedAt?: string
+  /** Opgetelde wekelijkse aanpassingen van je kcal-doel (vanaf week 3, max. ±150 per week) */
+  kcalAdjust?: number
 }
 
 /** Standaard streefdatum: 1 juni van de eerstvolgende zomer. */

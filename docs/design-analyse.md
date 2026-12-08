@@ -117,6 +117,18 @@ Elk punt hieronder = eigen commit. Afvinken in dezelfde commit.
 | School- en werkdagen: snel ontbijt, lunch en tussendoor om mee te nemen, herinnering de avond ervoor | [x] |
 | Upfront-producten (AH en upfront.nl) als handige optie op school- en werkdagen | [x] |
 
+## 11. Stats (stap 6 van de spec)
+
+| Wat | Status |
+|---|---|
+| Dagelijks wegen + gewichtslijn: bolletjes per weging, lijn = 7-daags gemiddelde | [x] |
+| Wekelijkse check vanaf week 3: max. ±150 kcal, uitleg in één zin, nooit onder RMR, waarschuwing bij > 1% per week afvallen | [x] |
+| Kracht per oefening (geschatte max per workout) | [x] |
+| Sets per spier deze week t.o.v. het schema | [x] |
+| Slaap per nacht met adviesband 7–9 uur | [x] |
+| Na 4 weken: weken met en zonder uitgaan vergelijken | [x] |
+| Metingen (meetlint) en voortgangsfoto's, alleen lokaal | [x] |
+
 ## Werkwijze in git
 
 - Elke wijziging, hoe klein ook, is een eigen commit (`feat:`, `fix:`, `style:`, `docs:`, `test:`, `refactor:`).

@@ -88,7 +88,7 @@ export default function App() {
             {tab === 'plan' && <Plan profile={profile} plan={plan} onSwap={swap} />}
             {tab === 'eten' && <Eten profile={profile} nutrition={nutrition} onProfile={(p) => { setProfile(p); setSetting('profile', p) }} />}
             {tab === 'train' && <Train profile={profile} plan={plan} onSwap={swap} />}
-            {tab === 'stats' && <Stats />}
+            {tab === 'stats' && <Stats profile={profile} plan={plan} outPlan={nutrition.outPlan} onProfile={(p) => { setProfile(p); setSetting('profile', p) }} />}
             {tab === 'profiel' && <Profiel profile={profile} onRedo={() => startQuestionnaire(true)}
               onChange={(p) => { setProfile(p); setSetting('profile', p) }}
               onReset={async () => { await setSetting('welcomed', false); setMode('welcome') }} />}

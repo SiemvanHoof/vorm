@@ -7,9 +7,19 @@ export interface Setting {
   value: unknown
 }
 
+/** Eén regel per dag: ochtendgewicht en/of slaap. */
+export interface DayLog { date: string; kg?: number; sleepH?: number }
+/** Omtrekmetingen in cm. */
+export interface Measurement { date: string; waist?: number; chest?: number; arm?: number; thigh?: number; hips?: number }
+/** Voortgangsfoto, verkleind opgeslagen als data-URL (blijft op je telefoon). */
+export interface ProgressPhoto { id?: number; date: string; dataUrl: string }
+
 export const db = new Dexie('vorm') as Dexie & {
   settings: EntityTable<Setting, 'key'>
   workouts: EntityTable<Workout, 'id'>
+  days: EntityTable<DayLog, 'date'>
+  measurements: EntityTable<Measurement, 'date'>
+  photos: EntityTable<ProgressPhoto, 'id'>
 }
 
 db.version(1).stores({
@@ -18,6 +28,13 @@ db.version(1).stores({
 db.version(2).stores({
   settings: 'key',
   workouts: '++id, session, startedAt',
+})
+db.version(3).stores({
+  settings: 'key',
+  workouts: '++id, session, startedAt',
+  days: 'date',
+  measurements: 'date',
+  photos: '++id, date',
 })
 
 export async function getSetting<T>(key: string, fallback: T): Promise<T> {
